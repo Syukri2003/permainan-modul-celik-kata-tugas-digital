@@ -672,18 +672,19 @@ function noiseBurst(when, dur, type, f0, f1, vol){
   src.start(when);
 }
 /* ---- Muzik latar: rentak arcade ceria (C major, 8 bar, 8 not kelapan/bar) ---- */
-const STEP_MS = 128;            /* ~117 bpm — lagu 2: G major, rentak kayuhan */
+const STEP_MS = 142;            /* ~105 bpm — lagu 3: D major, ceria & lembut */
 const MELODY = [
-  74,76,79,74, 71,74,76,74,     /* G  */
-  78,81,86,81, 78,81,83,81,     /* D  */
-  76,79,83,79, 76,79,81,79,     /* Em */
-  76,79,84,79, 76,79,74,0,      /* C  */
-  71,74,79,74, 71,74,76,74,     /* G  */
-  81,78,86,81, 83,81,78,74,     /* D  */
-  76,79,83,79, 83,79,76,74,     /* Em */
-  76,79,84,86, 84,79,76,74      /* C  */
+  69,0,74,74, 76,74,73,74,      /* D  */
+  71,0,74,78, 76,74,71,0,       /* Bm */
+  67,71,74,79, 78,74,71,74,     /* G  */
+  69,73,76,81, 79,76,73,76,     /* A  */
+  78,0,81,78, 76,74,76,78,      /* D  */
+  74,78,83,78, 81,78,74,0,      /* Bm */
+  83,81,79,74, 71,74,79,83,     /* G  */
+  81,79,76,73, 74,76,73,0       /* A  */
 ];
-const BASS = [43,38,40,36, 43,38,40,36];
+const BASS = [50,47,43,45, 50,47,43,45];
+const CHORD = [[0,4,7],[0,3,7],[0,4,7],[0,4,7]];   /* D, Bm, G, A */
 
 function kick(t, vol){
   if (!ac) return null;
@@ -701,29 +702,30 @@ function bgmTick(){
   const t = ac.currentTime + 0.02;
   const step = seqStep % 64, beat = step % 8, bar = Math.floor(step / 8);
   const root = BASS[bar];
+  const ch = CHORD[bar % 4];
   const n = MELODY[step];
   if (n){
-    tone(midiHz(n), t, 0.19, 'triangle', 0.05);
-    tone(midiHz(n + 12), t, 0.11, 'sine', 0.013);
+    tone(midiHz(n), t, 0.26, 'triangle', 0.055);
+    tone(midiHz(n - 12), t, 0.2, 'sine', 0.02);
+    tone(midiHz(n), t + 0.22, 0.22, 'sine', 0.015);   /* gema lembut */
   }
-  /* pad kord lembut di awal bar */
+  /* pad kord di awal bar */
   if (beat === 0){
-    [root + 12, root + 16, root + 19].forEach(m => tone(midiHz(m), t, 0.85, 'sine', 0.02));
-    tone(midiHz(root), t, 0.42, 'triangle', 0.085);
+    for (let i = 0; i < ch.length; i++) tone(midiHz(root + 12 + ch[i]), t, 1.05, 'sine', 0.017);
+    tone(midiHz(root), t, 0.5, 'triangle', 0.085);
   }
-  if (beat === 3) tone(midiHz(root + 7), t, 0.2, 'triangle', 0.045);
-  if (beat === 4) tone(midiHz(root + 12), t, 0.24, 'triangle', 0.05);
-  /* perkusi ringan */
-  /* loceng basikal: ding-ding di awal frasa */
-  if (beat === 0 && (bar === 0 || bar === 4)){
-    tone(2093, t, 0.14, 'sine', 0.05); tone(2093, t + 0.14, 0.2, 'sine', 0.04);
-    tone(3136, t, 0.09, 'sine', 0.018); tone(3136, t + 0.14, 0.12, 'sine', 0.014);
-  }
-  if (beat === 0) kick(t, 0.15); else if (beat === 4) kick(t, 0.12);
-  if (beat === 2 || beat === 6) noiseBurst(t, 0.09, 'bandpass', 2000, 800, 0.035);
-  if (beat === 1 || beat === 3 || beat === 5 || beat === 7) noiseBurst(t, 0.035, 'highpass', 6500, 9500, 0.014);
+  /* arpeggio lembut */
+  if (beat === 2) tone(midiHz(root + 12 + ch[1]), t, 0.3, 'sine', 0.022);
+  if (beat === 4) tone(midiHz(root + 12 + ch[2]), t, 0.34, 'sine', 0.024);
+  if (beat === 6) tone(midiHz(root + 12 + ch[1]), t, 0.26, 'sine', 0.02);
+  if (beat === 3 || beat === 7) tone(midiHz(root + 7), t, 0.18, 'triangle', 0.032);
+  /* perkusi lembut */
+  if (beat === 0) kick(t, 0.13); else if (beat === 4) kick(t, 0.1);
+  if (beat === 2 || beat === 6) noiseBurst(t, 0.08, 'bandpass', 2200, 900, 0.026);
+  if (beat === 1 || beat === 3 || beat === 5 || beat === 7) noiseBurst(t, 0.03, 'highpass', 7000, 9500, 0.011);
   seqStep++;
 }
+
 function startBGM(){
   if (!soundOn) return;
   initAudio(); if (!ac) return;
@@ -1394,7 +1396,7 @@ const V = { w: 0, h: 0, dpr: 1, gy: 0 };
 const CP = [];    /* checkpoint (10) */
 const OBS = [];   /* halangan di trek */
 const G = { dist: 0, speed: 0, base: 150, max: 345, h: 0, vh: 0, onGround: true, paused: true, pedaling: false,
-            stun: 0, camX: 0, time: 0, last: 0, flash: 0, padPedal: false, easy: false };
+            stun: 0, camX: 0, time: 0, last: 0, flash: 0, padPedal: false, easy: false, jumpBuf: 0 };
 const PICK = [];   /* loceng emas (bonus) */
 const PAD = { prevA: false, connected: false };
 const CP_COL = ['#2f6fe0', '#7d54e8', '#f08c1a'];
@@ -1483,8 +1485,9 @@ function setPedal(on){
   const b = $('#btn-pedal'); if (b) b.classList.toggle('down', !!on);
 }
 function jump(){
-  if ($('#ride-ui').hidden || G.paused || !G.onGround) return;
-  G.onGround = false; G.vh = 690; sfxHop();
+  if ($('#ride-ui').hidden || G.paused) return;
+  if (G.onGround){ G.onGround = false; G.vh = 720; G.jumpBuf = 0; sfxHop(); }
+  else if (G.vh < 0) G.jumpBuf = 0.16;   /* buffer: lompat sebaik mendarat */
 }
 
 /* ---- aliran enjin ---- */
@@ -1493,7 +1496,7 @@ function resetRide(){
   G.pedaling = false; G.stun = 0; G.flash = 0; G.camX = -V.w * 0.27;
   for (const o of OBS) o.hit = false;
   for (const pk of PICK){ pk.got = false; pk.t = -9; }
-  G.padPedal = false;
+  G.padPedal = false; G.jumpBuf = 0;
   hideRideMsg(); setPedal(false);
 }
 function arriveCheckpoint(){
@@ -1513,33 +1516,37 @@ function stepRide(dt){
   G.time += dt;
   if (G.flash > 0) G.flash = Math.max(0, G.flash - dt * 2.2);
   if (G.stun > 0) G.stun = Math.max(0, G.stun - dt);
+  if (G.jumpBuf > 0) G.jumpBuf = Math.max(0, G.jumpBuf - dt);
   const riding = !$('#ride-ui').hidden && !G.paused;
   const target = (riding && G.stun <= 0) ? ((G.pedaling || G.padPedal) ? G.max : G.base) : 0;
   if (G.speed < target) G.speed = Math.min(target, G.speed + 640 * dt);
   else if (G.speed > target) G.speed = Math.max(target, G.speed - 820 * dt);
   if (riding && !G.onGround){
-    G.h += G.vh * dt; G.vh -= 2100 * dt;
-    if (G.h <= 0){ G.h = 0; G.vh = 0; G.onGround = true; }
+    G.h += G.vh * dt; G.vh -= 2000 * dt;
+    if (G.h <= 0){
+      G.h = 0; G.vh = 0; G.onGround = true;
+      if (G.jumpBuf > 0){ G.jumpBuf = 0; G.onGround = false; G.vh = 720; sfxHop(); }
+    }
   }
   if (riding && G.speed > 0){
     const prev = G.dist;
     G.dist += G.speed * dt;
     if (G.easy && riding && G.onGround && G.stun <= 0){
-      const lead = G.speed * 0.32 + 20;
+      const lead = G.speed * 0.33 + 26;
       for (const o of OBS){
         if (o.hit || (o.k % 2) === 1) continue;
         if (o.x > G.dist && o.x - G.dist < lead){ jump(); break; }
       }
     }
-    if (G.onGround && G.h < 20){
+    if (G.onGround && G.h < 12){
       for (const o of OBS){
-        if (o.hit || (G.easy && (o.k % 2) === 1) || o.x <= prev - 30 || o.x > G.dist + 36) continue;
-        if (Math.abs(G.dist - o.x) < 28){
-          o.hit = true; G.speed = 0; G.stun = 0.55; G.flash = 1;
+        if (o.hit || (G.easy && (o.k % 2) === 1) || o.x <= prev - 22 || o.x > G.dist + 26) continue;
+        if (Math.abs(G.dist - o.x) < 19){
+          o.hit = true; G.speed = Math.min(G.speed, 95); G.stun = 0.3; G.flash = 1;
           G.pedaling = false;
           const b = $('#btn-pedal'); if (b) b.classList.remove('down');
           sfxBump();
-          showRideMsg(o.type === 'rock' ? 'Aduh! Langgar batu. Kayuh lagi!' : 'Awas! Langgar kon. Kayuh lagi!');
+          showRideMsg(o.type === 'rock' ? 'Aduh! Tersentuh batu — kayuh lagi!' : 'Awas! Tersentuh kon — kayuh lagi!');
         }
       }
     }
