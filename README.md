@@ -3,22 +3,35 @@
 Laman modul pembelajaran **Bahasa Melayu Tingkatan 2 — Celik Kata Tugas** bersama permainan mini.
 
 - **Laman modul:** https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/
-- **Permainan mini — Kata Bantu Ragam:** https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-bantu-ragam.html
+- **Permainan mini:** lihat senarai di bawah — setiap topik satu permainan dengan konsep berbeza.
 
 ## Senarai permainan
 
-| Topik | Permainan | Pautan |
-|---|---|---|
-| Kata Bantu — **Ragam** | Kayuhan Kapten Piko: Kata Bantu Ragam | [permainan/kata-bantu-ragam.html](permainan/kata-bantu-ragam.html) · [Main](https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-bantu-ragam.html) |
-| Kata Bantu — **Aspek** | Misi Merentas Masa | https://piko-misi-merentas-masa.stormysandpiper8.chatgpt.site/ (hos luar; dipaut dari halaman Aspek dalam modul) |
+Setiap topik ada **permainan dengan konsep berbeza** (satu konsep = satu topik; jangan ulang mekanik).
+
+| Topik | Permainan (konsep) | Fail | Main |
+|---|---|---|---|
+| Kata Bantu — **Ragam** | Kayuhan Kapten Piko (basikal 2D: kayuh, lompat halangan, checkpoint soalan) | [permainan/kata-bantu-ragam.html](permainan/kata-bantu-ragam.html) | [Main](https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-bantu-ragam.html) |
+| Kata Bantu — **Aspek** | Misi Merentas Masa (hos luar) | — | https://piko-misi-merentas-masa.stormysandpiper8.chatgpt.site/ |
+| Kata Penguat | Misi Penguat: Kolam Lili (katak Piko melompat ke daun lili jawapan) | [permainan/kata-penguat-kolam-lili.html](permainan/kata-penguat-kolam-lili.html) | [Main](https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-penguat-kolam-lili.html) |
+| Kata Penegas | Misi Penegas: Stack It! (4 jubin jawapan → menara gula-gula) | [permainan/kata-penegas-stackit.html](permainan/kata-penegas-stackit.html) | [Main](https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-penegas-stackit.html) |
+| Kata Nafi | *belum ada* | — | — |
+| Kata Pemeri | *belum ada* | — | — |
+| Kata Sendi Nama | *belum ada* | — | — |
+| Kata Arah | *belum ada* | — | — |
+| Kata Bilangan | *belum ada* | — | — |
+| Kata Adverba | *belum ada* | — | — |
+| Kata Penekan / Pembenda | *belum ada* | — | — |
 
 ## Struktur fail
 
 ```
 index.html                        <- laman modul (muka depan + semua topik)
 permainan/
-  kata-bantu-ragam.html           <- Permainan mini: Kayuhan Kapten Piko — Kata Bantu Ragam
-  (letak fail game baharu di sini)
+  kata-bantu-ragam.html           <- Kayuhan Kapten Piko (Kata Bantu Ragam)
+  kata-penguat-kolam-lili.html    <- Kolam Lili (Kata Penguat)
+  kata-penegas-stackit.html       <- Stack It! (Kata Penegas)
+  (letak fail game baharu di sini — satu topik, satu konsep)
 README.md
 .nojekyll
 ```
