@@ -9,7 +9,7 @@ Laman modul pembelajaran **Bahasa Melayu Tingkatan 2 — Celik Kata Tugas** bers
 
 | Topik | Permainan | Pautan |
 |---|---|---|
-| Kata Bantu — **Ragam** | Misi Kapten Piko: Kata Bantu Ragam | [permainan/kata-bantu-ragam.html](permainan/kata-bantu-ragam.html) · [Main](https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-bantu-ragam.html) |
+| Kata Bantu — **Ragam** | Kayuhan Kapten Piko: Kata Bantu Ragam | [permainan/kata-bantu-ragam.html](permainan/kata-bantu-ragam.html) · [Main](https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-bantu-ragam.html) |
 | Kata Bantu — **Aspek** | Misi Merentas Masa | https://piko-misi-merentas-masa.stormysandpiper8.chatgpt.site/ (hos luar; dipaut dari halaman Aspek dalam modul) |
 
 ## Struktur fail
@@ -17,7 +17,7 @@ Laman modul pembelajaran **Bahasa Melayu Tingkatan 2 — Celik Kata Tugas** bers
 ```
 index.html                        <- laman modul (muka depan + semua topik)
 permainan/
-  kata-bantu-ragam.html           <- Permainan mini: Misi Kapten Piko — Kata Bantu Ragam
+  kata-bantu-ragam.html           <- Permainan mini: Kayuhan Kapten Piko — Kata Bantu Ragam
   (letak fail game baharu di sini)
 README.md
 .nojekyll
@@ -37,5 +37,5 @@ Modul tidak menyimpan salinan game di dalamnya, jadi setiap game boleh dikemas k
 ## Kandungan modul
 
 - 9 kad topik kata tugas (Kata Bantu, Kata Penguat, Kata Penegas, Kata Nafi, Kata Pemeri, Kata Sendi Nama, Kata Arah, Kata Bilangan, Kata Adverba)
-- Kata Bantu -> **Aspek** (Nota + permainan *Misi Merentas Masa*) dan **Ragam** (Nota + permainan *Misi Kapten Piko*)
+- Kata Bantu -> **Aspek** (Nota + permainan *Misi Merentas Masa*) dan **Ragam** (Nota + permainan *Kayuhan Kapten Piko*)
 - Semua poster/nota, contoh ayat dan ilustrasi terbenam dalam satu fail `index.html`

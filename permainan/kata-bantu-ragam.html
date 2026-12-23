@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#150a33">
-<title>PIKO: Misi Kata Bantu Ragam — Bahasa Melayu Tingkatan 2</title>
+<meta name="theme-color" content="#2f78d4">
+<title>PIKO: Kayuhan Kapten Piko — Kata Bantu Ragam</title>
 <style>
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none !important}
@@ -18,7 +18,7 @@
 html{-webkit-text-size-adjust:100%}
 body{
   margin:0;min-height:100dvh;overflow-x:hidden;line-height:1.45;color:var(--ink);font-family:var(--font-body);
-  background:linear-gradient(180deg,#2f78d4 0%,#4ea3e8 42%,#8ed4f5 100%);background-attachment:fixed;
+  background:linear-gradient(180deg,#2f78d4 0%,#54a6ea 46%,#9ccdf0 76%,#f7c486 100%);background-attachment:fixed;
 }
 button{font-family:inherit}
 #fx{position:fixed;inset:0;z-index:40;pointer-events:none;width:100%;height:100%}
@@ -37,9 +37,12 @@ button{font-family:inherit}
 .c3::before{width:34px;height:34px;top:-16px;left:10px}
 .c3::after{width:24px;height:24px;top:-10px;left:40px}
 @keyframes drift{from{transform:translateX(-14px)}to{transform:translateX(18px)}}
-.sea{position:absolute;left:0;right:0;bottom:0;height:92px;background:linear-gradient(180deg,#2b86d6,#17509b)}
-.sea::before{content:"";position:absolute;left:0;right:0;top:-32px;height:34px;background-repeat:repeat-x;background-size:720px 34px;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 40' preserveAspectRatio='none'%3E%3Cpath d='M0,26 Q90,6 180,26 Q270,46 360,26 Q450,6 540,26 Q630,46 720,26 L720,40 L0,40 Z' fill='%232b86d6'/%3E%3C/svg%3E")}
+.sun{position:absolute;top:52px;right:9%;width:92px;height:92px;border-radius:50%;
+  background:radial-gradient(circle at 42% 40%, #fff7cf, #ffd257 62%, #ffab21);
+  box-shadow:0 0 70px 24px rgba(255,205,90,.38);opacity:.92}
+.trail{position:absolute;left:0;right:0;bottom:0;height:96px;background:linear-gradient(180deg,#d99b58,#a96a30)}
+.trail::before{content:"";position:absolute;left:0;right:0;top:-30px;height:32px;background-repeat:repeat-x;background-size:720px 32px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 40' preserveAspectRatio='none'%3E%3Cpath d='M0,26 Q90,6 180,26 Q270,46 360,26 Q450,6 540,26 Q630,46 720,26 L720,40 L0,40 Z' fill='%23d99b58'/%3E%3C/svg%3E")}
 
 /* ---------- bar atas ---------- */
 .topbar{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:760px;margin:0 auto;padding:14px 20px 0}
@@ -63,10 +66,10 @@ button{font-family:inherit}
 
 /* ---------- butang ---------- */
 .btn{font-family:var(--font-head);font-weight:400;border:0;cursor:pointer;letter-spacing:.02em;transition:transform .1s, box-shadow .1s, filter .12s}
-.btn-play{font-size:1.3rem;padding:16px 46px;border-radius:22px;color:#0b3a24;background:linear-gradient(180deg,#62e28f,#2ec27e);
-  box-shadow:0 7px 0 #14794b, 0 18px 26px rgba(0,20,60,.3);text-shadow:0 1px 0 rgba(255,255,255,.35)}
+.btn-play{font-size:1.3rem;padding:16px 46px;border-radius:22px;color:#452100;background:linear-gradient(180deg,#ffb64d,#ff8a16);
+  box-shadow:0 7px 0 #a34e00, 0 18px 26px rgba(40,20,0,.3);text-shadow:0 1px 0 rgba(255,255,255,.35)}
 .btn-play:hover{filter:brightness(1.05)}
-.btn-play:active{transform:translateY(5px);box-shadow:0 2px 0 #14794b, 0 8px 14px rgba(0,20,60,.25)}
+.btn-play:active{transform:translateY(5px);box-shadow:0 2px 0 #a34e00, 0 8px 14px rgba(40,20,0,.25)}
 .btn-primary{font-size:1.04rem;padding:14px 28px;border-radius:16px;color:var(--gold-ink);background:linear-gradient(180deg,#ffe06a,#ffc21f);
   box-shadow:0 6px 0 #b97700, 0 14px 22px rgba(0,20,60,.22)}
 .btn-primary:hover{filter:brightness(1.04)}
@@ -139,11 +142,18 @@ button{font-family:inherit}
 .score-chip .star{width:28px;height:28px;border-radius:50%;background:linear-gradient(180deg,#ffe06a,#ffc21f);color:var(--gold-ink);
   display:grid;place-items:center;font-size:.88rem}
 .score-chip b{font-weight:400}
-.track{display:flex;gap:4px;flex:1 1 100%;order:3;background:rgba(255,255,255,.35);padding:4px;border-radius:999px;box-shadow:inset 0 2px 4px rgba(20,30,90,.18)}
-.seg{flex:1;height:10px;border-radius:999px;background:rgba(255,255,255,.5);transition:background .25s}
-.seg.done{background:linear-gradient(180deg,#ffe06a,#ffb400)}
+.track{position:relative;display:flex;align-items:center;gap:4px;flex:1 1 100%;order:3;height:26px;margin-top:12px;padding:0 8px;border-radius:999px;
+  background:#3d3a4d;box-shadow:inset 0 -3px 0 rgba(0,0,0,.28), inset 0 2px 0 rgba(255,255,255,.16), 0 3px 0 rgba(20,20,40,.25)}
+.track::after{content:"";position:absolute;left:12px;right:12px;top:50%;margin-top:2px;border-top:2px dashed rgba(255,255,255,.26);pointer-events:none}
+.seg{position:relative;z-index:1;flex:1;height:9px;border-radius:5px;background:rgba(255,255,255,.09);transition:background .25s}
+.seg.done{background:linear-gradient(180deg,#ffd057,#ff9a1f)}
 .seg.miss{background:var(--red)}
-.seg.now{background:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.6)}
+.seg.now{background:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.rider{position:absolute;z-index:3;top:50%;left:5%;width:34px;height:22px;transform:translate(-50%,-72%);transition:left .35s cubic-bezier(.2,1.2,.4,1);pointer-events:none}
+.rider svg{display:block;width:100%;height:100%;color:#fff;filter:drop-shadow(0 2px 0 rgba(0,0,0,.35))}
+.hero-kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-head);font-size:.86rem;letter-spacing:.1em;text-transform:uppercase;color:#fff;
+  background:rgba(43,26,99,.55);padding:6px 14px 6px 10px;border-radius:999px;margin-bottom:10px;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.hero-kicker svg{width:30px;height:18px;color:#ffd257}
 
 /* ---------- soalan ---------- */
 .q-label{display:flex;gap:10px;align-items:flex-start;font-size:1.06rem;font-weight:700;color:var(--ink);margin:0 0 16px}
@@ -413,11 +423,26 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;letter
     <circle cx="110" cy="84" r="11" fill="#ffcf33"/>
     <path d="M110 78 v11 M105.5 82.5 h9 M103.5 88.5 c0 3.6 2.8 5.8 6.5 5.8 s6.5-2.2 6.5-5.8" stroke="#3a1a86" stroke-width="2.1" fill="none" stroke-linecap="round"/>
   </symbol>
+  <symbol id="bike" viewBox="0 0 120 70">
+    <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="26" cy="46" r="17"/>
+      <circle cx="94" cy="46" r="17"/>
+      <path d="M26 46 L46 20 L80 20 L60 46 Z"/>
+      <path d="M46 20 L60 46"/>
+      <path d="M80 20 L94 46"/>
+      <path d="M80 20 L89 10 L100 12"/>
+      <path d="M37 15 h16"/>
+    </g>
+    <circle cx="60" cy="46" r="4.5" fill="currentColor"/>
+    <circle cx="26" cy="46" r="3" fill="currentColor"/>
+    <circle cx="94" cy="46" r="3" fill="currentColor"/>
+  </symbol>
 </svg>
 
 <div class="sky" aria-hidden="true">
+  <div class="sun"></div>
   <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
-  <div class="sea"></div>
+  <div class="trail"></div>
 </div>
 <canvas id="fx" aria-hidden="true"></canvas>
 
@@ -432,8 +457,9 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;letter
   <section id="screen-title" class="screen">
     <div class="hero">
       <svg class="hero-mascot" viewBox="0 0 220 250" role="img" aria-label="Kapten Piko, maskot penguin bertopi kapten"><use href="#piko"/></svg>
+      <div class="hero-kicker"><svg viewBox="0 0 120 70" aria-hidden="true"><use href="#bike"/></svg>Kayuhan Kapten Piko</div>
       <h1 class="hero-title"><span class="t1">Kata Bantu</span><span class="t2">Ragam</span></h1>
-      <p class="hero-sub">Bezakan ragam daripada aspek. 10 soalan, 3 fasa!</p>
+      <p class="hero-sub">Kayuh bersama Piko! Bezakan ragam daripada aspek.</p>
       <div class="map" aria-label="Tiga fasa permainan">
         <div class="map-node on"><span class="map-dot">1</span><span class="map-name">CUBA</span><span class="map-sub">4 soalan</span></div>
         <span class="map-link" aria-hidden="true"></span>
@@ -441,7 +467,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;letter
         <span class="map-link" aria-hidden="true"></span>
         <div class="map-node"><span class="map-dot">3</span><span class="map-name">TULIS</span><span class="map-sub">3 soalan</span></div>
       </div>
-      <button id="btn-start" class="btn btn-play" type="button">▶ MULA</button>
+      <button id="btn-start" class="btn btn-play" type="button">▶ MULA KAYUHAN</button>
       <div class="hero-foot">
         <span class="best" id="best-line-title">Belum ada rekod.</span>
         <button id="btn-notes" class="link-btn" type="button">Nota ringkas</button>
@@ -470,7 +496,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;letter
         <span class="qcount" id="q-count">Soalan 1 / 10</span>
       </div>
       <div class="hud-right"><div class="score-chip" id="score-chip" title="Markah"><span class="star" aria-hidden="true">★</span><b id="marks">0</b></div></div>
-      <div class="track" id="track" role="progressbar" aria-label="Kemajuan misi" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"></div>
+      <div class="track" id="track" role="progressbar" aria-label="Kemajuan kayuhan" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><span class="rider" id="rider" aria-hidden="true"><svg viewBox="0 0 120 70"><use href="#bike"/></svg></span></div>
     </div>
     <div class="card play-card" id="play-card">
       <div class="q-label" id="q-label"></div>
@@ -484,7 +510,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;letter
   <!-- ===== SKRIN KEPUTUSAN ===== -->
   <section id="screen-done" class="screen" hidden>
     <div class="card done-card">
-      <div class="done-kicker">Misi selesai</div>
+      <div class="done-kicker">Tamat kayuhan</div>
       <div class="done-mascot" aria-hidden="true"><svg viewBox="0 0 220 250"><use href="#piko"/></svg></div>
       <h2 class="done-rank" id="final-rank">Kadet Ragam</h2>
       <p class="done-desc" id="final-desc"></p>
@@ -712,7 +738,7 @@ const ASPEK = ['telah','sudah','akan','sedang','masih','belum','pernah'];
 const PHASES = [
   { name:'CUBA',  tag:'Kenal pasti', icon:'👀', count:4,
     mech:'👆 Sentuh kata bantu ragam dalam ayat',
-    brief:'Sentuh kata bantu ragam dalam setiap ayat. Jangan tertipu dengan kata bantu aspek seperti "telah", "sudah" dan "akan"!' },
+    brief:'Kayuh dari garisan mula! Sentuh kata bantu ragam dalam setiap ayat. Jangan tertipu dengan kata bantu aspek seperti "telah", "sudah" dan "akan"!' },
   { name:'FAHAM', tag:'Fahami maksud', icon:'🧠', count:3,
     mech:'👉 Pilih satu jawapan yang paling tepat',
     brief:'Fahami maksud dan penggunaan kata bantu ragam: kedudukan sebelum frasa, kemestian, kemungkinan dan keengganan.' },
@@ -947,13 +973,14 @@ function showScreen(id){
 
 function updateHud(){
   $('#marks').textContent = S.marks;
-  const segs = $('#track').children;
+  const segs = $('#track').querySelectorAll('.seg');
   for (let i = 0; i < segs.length; i++){
     const seg = segs[i]; seg.className = 'seg';
     const r = S.results[i];
     if (r) seg.classList.add(r.stars > 0 ? 'done' : 'miss');
     if (i === S.idx && !$('#screen-play').hidden) seg.classList.add('now');
   }
+  const rider = $('#rider'); if (rider) rider.style.left = ((S.idx + 0.5) * 10) + '%';
   $('#track').setAttribute('aria-valuenow', String(S.results.filter(Boolean).length));
 }
 
@@ -1236,10 +1263,10 @@ function nextQ(){
 
 /* ---- keputusan ---- */
 function rankFor(m){
-  if (m >= 90) return { title:'Laksamana Ragam', desc:'Luar biasa! Kamu sudah mahir membezakan kata bantu ragam daripada kata bantu aspek.' };
-  if (m >= 70) return { title:'Kapten Ragam', desc:'Bagus! Kamu boleh mengenal kata bantu ragam dengan baik. Ulang sekali lagi untuk markah penuh.' };
-  if (m >= 50) return { title:'Kadet Ragam', desc:'Boleh tahan! Ulang kaji senarai kata bantu ragam dan aspek, kemudian cuba lagi.' };
-  return { title:'Pelatih Ragam', desc:'Jangan risau — baca semula nota di bawah dan cuba misi ini sekali lagi.' };
+  if (m >= 90) return { title:'Juara Kayuhan', desc:'Luar biasa! Kamu sudah mahir membezakan kata bantu ragam daripada kata bantu aspek.' };
+  if (m >= 70) return { title:'Penunggang Handal', desc:'Bagus! Kamu boleh mengenal kata bantu ragam dengan baik. Kayuh sekali lagi untuk markah penuh.' };
+  if (m >= 50) return { title:'Penunggang Muda', desc:'Boleh tahan! Ulang kaji senarai kata bantu ragam dan aspek, kemudian cuba lagi.' };
+  return { title:'Pelatih Kayuhan', desc:'Jangan risau — buka Nota ringkas, kemudian cuba kayuhan ini sekali lagi.' };
 }
 
 function showDone(){
