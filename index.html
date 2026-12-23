@@ -593,7 +593,6 @@ function nafiMenu(i){
   const lock=button(bwrap,"🔒 Baca nota dahulu",null,"btn nafi-lock"); lock.disabled=true;
   const go=add(bwrap,"a","btn pg-cover-play nafi-go","▶ Main permainan ↗"); go.href=d.href; go.target="_blank"; go.rel="noopener noreferrer"; go.style.display="none";
   const b2=add(play,"div","buttons");
-  button(b2,"Latihan Faham →",()=>nafiGame(i,item),"btn ghost");
   button(b2,"Buka nota penuh →",()=>readNafi(i,d.index),"btn ghost");
   function openStation(){
    if(sec.classList.contains("open")) return;
@@ -621,7 +620,6 @@ function readNafi(i,index){
   const actions=add(app,"div","buttons");
   const nafiGameHref=index?"https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-nafi-tidak-pancing.html":"https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-nafi-bukan-dacing.html";
   const nafiGameGo=add(actions,"a","btn pg-cover-play",index?"▶ Main Permainan: Pancing Nafi ↗":"▶ Main Permainan: Dacing Nafi ↗");nafiGameGo.href=nafiGameHref;nafiGameGo.target="_blank";nafiGameGo.rel="noopener noreferrer";
-  button(actions,"Latihan Faham →",()=>nafiGame(i,item),"btn ghost");
   button(actions,"Lihat nota "+item.words[1-index]+" →",()=>readNafi(i,1-index),"btn ghost");
   button(actions,"← Kembali",()=>nafiMenu(i),"btn ghost");
   return;
@@ -1014,7 +1012,6 @@ function readTopic(i,name,item){
    image.alt=posterAlt[posterKey];
    const actions=add(app,"div","buttons");
    const gp=add(actions,"a","btn pg-cover-play","▶ Main Permainan Penguat ↗");gp.href="https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-penguat-kolam-lili.html";gp.target="_blank";gp.rel="noopener noreferrer";
-   button(actions,"Latihan Faham →",()=>studyGame(i,name,soloExercise(word,note),art),"btn ghost");
    button(actions,"← Kembali",()=>penguatMenu(i),"btn ghost");
    return;
   }
@@ -1034,9 +1031,7 @@ function readTopic(i,name,item){
    image.alt=isPartikel?"Infografik Kata Penegas (i): partikel -kah, -tah, -lah berserta contoh ayat.":"Infografik Kata Penegas (ii): juga, jua, pun, sahaja, lagi, memang, hanya berserta contoh ayat.";
    const actions=add(app,"div","buttons");
    const gp=add(actions,"a","btn pg-cover-play","▶ Main Permainan Penegas ↗");gp.href="https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-penegas-stackit.html";gp.target="_blank";gp.rel="noopener noreferrer";
-   const exWord=topicExercises[word]?word:"-lah";
-   button(actions,"Latihan Faham →",()=>studyGame(i,name,soloExercise(exWord,note),art),"btn ghost");
-   button(actions,"← Kembali",()=>topic(i,name),"btn ghost");
+   button(actions,"← Kembali",()=>penegasMenu(i),"btn ghost");
    return;
   }
  }
@@ -1251,7 +1246,7 @@ function penguatMenu(i){
    const art=illustratedWords[word]||illustratedNotes["Kata Penguat"];
    return {label:item[0], posterKey:posterKey, alt:alts[item[0]],
     onNote:()=>readTopic(i,"Kata Penguat",item),
-    extras:[{label:"Latihan Faham →",fn:()=>studyGame(i,"Kata Penguat",soloExercise(word,note),art)},{label:"Buka nota penuh →",fn:()=>readTopic(i,"Kata Penguat",item)}]};
+    extras:[{label:"Buka nota penuh →",fn:()=>readTopic(i,"Kata Penguat",item)}]};
   }),
   game:{title:"Misi Penguat: Kolam Lili",desc:"Katak Piko melompat ke daun lili yang membawa jawapan betul — kata penguat hadapan, belakang dan bebas. 14 soalan, 3 fasa.",href:"https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-penguat-kolam-lili.html",art:"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"280\" height=\"280\" viewBox=\"0 0 280 280\"><defs><linearGradient id=\"bg\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#93e2ff\"/><stop offset=\"1\" stop-color=\"#1c8fc0\"/></linearGradient></defs><rect width=\"280\" height=\"280\" rx=\"44\" fill=\"url(#bg)\"/><g font-family=\"Arial,sans-serif\" font-weight=\"700\" text-anchor=\"middle\"><ellipse cx=\"140\" cy=\"238\" rx=\"150\" ry=\"70\" fill=\"#2aa5cc\" opacity=\".55\"/><ellipse cx=\"140\" cy=\"84\" rx=\"62\" ry=\"32\" fill=\"#43a047\" stroke=\"#2e7d32\" stroke-width=\"4\"/><text x=\"140\" y=\"90\" font-size=\"15\" fill=\"#fff\">benar</text><ellipse cx=\"80\" cy=\"150\" rx=\"60\" ry=\"34\" fill=\"#4caf50\" stroke=\"#2e7d32\" stroke-width=\"4\"/><text x=\"80\" y=\"156\" font-size=\"15\" fill=\"#fff\">sekali</text><ellipse cx=\"198\" cy=\"146\" rx=\"60\" ry=\"34\" fill=\"#58c463\" stroke=\"#2e7d32\" stroke-width=\"4\"/><text x=\"198\" y=\"152\" font-size=\"15\" fill=\"#fff\">terlalu</text><circle cx=\"236\" cy=\"214\" r=\"28\" fill=\"#8ed24f\" stroke=\"#2e7d32\" stroke-width=\"4\"/><circle cx=\"225\" cy=\"206\" r=\"7\" fill=\"#fff\"/><circle cx=\"247\" cy=\"206\" r=\"7\" fill=\"#fff\"/><circle cx=\"225\" cy=\"206\" r=\"3.4\" fill=\"#1b3b0e\"/><circle cx=\"247\" cy=\"206\" r=\"3.4\" fill=\"#1b3b0e\"/><path d=\"M224 224 q12 9 24 0\" fill=\"none\" stroke=\"#1b3b0e\" stroke-width=\"3\" stroke-linecap=\"round\"/></g></svg>",artAlt:"Kolam lili dengan tiga daun jawapan (sekali, terlalu, benar) dan katak Piko"}
  });
@@ -1268,7 +1263,7 @@ function penegasMenu(i){
    return {label:item[0], posterKey:pKey,
     alt:isPartikel?"Infografik Kata Penegas (i): partikel -kah, -tah, -lah berserta contoh ayat.":"Infografik Kata Penegas (ii): juga, jua, pun, sahaja, lagi, memang, hanya berserta contoh ayat.",
     onNote:()=>readTopic(i,"Kata Penegas",item),
-    extras:[{label:"Latihan Faham →",fn:()=>studyGame(i,"Kata Penegas",soloExercise(exWord,item[2]),art)},{label:"Buka nota penuh →",fn:()=>readTopic(i,"Kata Penegas",item)}]};
+    extras:[{label:"Buka nota penuh →",fn:()=>readTopic(i,"Kata Penegas",item)}]};
   }),
   game:{title:"Misi Penegas: Stack It!",desc:"Tap jubin jawapan yang betul — setiap jawapan disusun menjadi menara gula-gula! Partikel -kah, -tah, -lah dan penegas bebas. 14 soalan, 3 fasa.",href:"https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-penegas-stackit.html",art:"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"280\" height=\"280\" viewBox=\"0 0 280 280\"><defs><linearGradient id=\"bg\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#22c8dc\"/><stop offset=\"1\" stop-color=\"#ff7fb5\"/></linearGradient></defs><rect width=\"280\" height=\"280\" rx=\"44\" fill=\"url(#bg)\"/><g font-family=\"Arial,sans-serif\" font-weight=\"700\" text-anchor=\"middle\"><rect x=\"30\" y=\"30\" width=\"104\" height=\"50\" rx=\"14\" fill=\"#fff\"/><text x=\"82\" y=\"65\" font-size=\"28\" fill=\"#22306b\">-kah</text><rect x=\"146\" y=\"30\" width=\"104\" height=\"50\" rx=\"14\" fill=\"#fff\"/><text x=\"198\" y=\"65\" font-size=\"28\" fill=\"#22306b\">-tah</text><rect x=\"30\" y=\"90\" width=\"104\" height=\"50\" rx=\"14\" fill=\"#fff\"/><text x=\"82\" y=\"125\" font-size=\"28\" fill=\"#22306b\">-lah</text><rect x=\"146\" y=\"90\" width=\"104\" height=\"50\" rx=\"14\" fill=\"#fff\"/><text x=\"198\" y=\"126\" font-size=\"30\" fill=\"#22306b\">?</text><rect x=\"92\" y=\"188\" width=\"96\" height=\"22\" rx=\"8\" fill=\"#ffe27a\"/><rect x=\"78\" y=\"212\" width=\"124\" height=\"22\" rx=\"8\" fill=\"#9de8ff\"/><rect x=\"64\" y=\"236\" width=\"152\" height=\"22\" rx=\"8\" fill=\"#ffd0e8\"/><rect x=\"52\" y=\"260\" width=\"176\" height=\"14\" rx=\"7\" fill=\"#c7b6ff\"/></g></svg>",artAlt:"Jubin Stack It: -kah, -tah, -lah dan tanda soal"}
  });
