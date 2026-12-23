@@ -400,6 +400,24 @@ h1,h2,h3,h4,strong,.btn,.group-name,.subtopic-name,.skill-card strong,.skill-car
 .skill-card strong{font-size:1.1rem}
 .skill-card small{font-size:.82rem;opacity:.9;line-height:1.4}
 .skill-card .sk-link{margin-top:auto;font-weight:800;font-size:1rem;align-self:flex-end;background:#fff;border-radius:999px;padding:3px 12px;box-shadow:0 3px 0 rgba(0,0,0,.14)}
+
+.dash-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+.dash-hi{background:color-mix(in srgb,var(--tc2) 16%,#fff);border:1.5px solid color-mix(in srgb,var(--tc2) 40%,#fff);color:var(--tc1);font-weight:800;border-radius:999px;padding:8px 16px;font-family:"Baloo 2","Nunito",sans-serif}
+.dash-searchwrap{position:relative;flex:1;min-width:230px}
+.dash-search{width:100%;border:1.5px solid color-mix(in srgb,var(--tc2) 42%,#fff);background:#fff;border-radius:999px;padding:11px 18px;font:inherit;font-weight:700;color:#2c1c45;box-shadow:0 4px 0 rgba(40,20,80,.07)}
+.dash-search::placeholder{color:#8a80a3;font-weight:600}
+.dash-search:focus-visible{outline:3px solid var(--tc2);outline-offset:2px}
+.dash-sug{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border-radius:18px;box-shadow:0 16px 34px rgba(40,20,80,.18);padding:6px;display:flex;flex-direction:column;gap:2px;z-index:20}
+.dash-sug[hidden]{display:none}
+.dash-sug button{border:0;background:#fff;text-align:left;padding:10px 14px;border-radius:12px;font:inherit;font-weight:800;color:var(--tc1);cursor:pointer;display:flex;justify-content:space-between;gap:8px;width:100%}
+.dash-sug button:hover{background:color-mix(in srgb,var(--tc2) 12%,#fff)}
+.dash-sug button small{font-weight:700;opacity:.65;color:#5b5670}
+.cont-card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;background:linear-gradient(140deg,#fff,color-mix(in srgb,var(--tc2) 14%,#fff));border:1.5px solid color-mix(in srgb,var(--tc2) 35%,#fff);border-radius:30px;padding:18px 22px;margin:20px 0 0;box-shadow:0 12px 26px rgba(40,20,80,.08)}
+.cont-ico{width:64px;height:64px;border-radius:22px;display:grid;place-items:center;font-size:2rem;background:color-mix(in srgb,var(--tc2) 22%,#fff);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--tc2) 35%,#fff)}
+.cont-copy small{display:block;font-weight:900;letter-spacing:.09em;font-size:.7rem;text-transform:uppercase;color:var(--tc1);opacity:.85}
+.cont-copy strong{display:block;font-size:1.3rem;color:#2c1c45}
+.cont-copy p{margin:2px 0 0;color:#5b5670;font-weight:600;font-size:.92rem}
+@media(max-width:700px){.cont-card{grid-template-columns:auto minmax(0,1fr)}.cont-card>.btn{grid-column:1/-1;width:100%}}
 </style>
 <header><strong>Celik Kata Tugas Digital</strong><button class="btn ghost" id="home">Menu utama</button></header>
 <main id="app"></main><footer>Bahasa Melayu Tingkatan 2 · Prototaip pembelajaran</footer>
@@ -456,6 +474,22 @@ function groupLogo(parent,index){
 function home(){
  setTheme("");
  start("Modul Celik Kata Tugas Digital","Belajar bersama Piko. Bandingkan penggunaan kata tugas dan uji kefahaman melalui latihan pendek.","Bahasa Melayu · Tingkatan 2");
+ const dash=document.createElement("div"); dash.className="dash-top";
+ app.insertBefore(dash, app.firstChild);
+ add(dash,"span","dash-hi","👋 Selamat datang, peneroka!");
+ const sw=add(dash,"div","dash-searchwrap");
+ const inp=document.createElement("input"); inp.className="dash-search"; inp.type="search"; inp.placeholder="🔍 Cari topik — cth. Kata Arah, Penegas…"; inp.setAttribute("aria-label","Cari topik"); sw.append(inp);
+ const sug=add(sw,"div","dash-sug"); sug.hidden=true;
+ const allTopics=[]; groups.forEach((g,gi)=>(g.topics||[]).forEach(n=>allTopics.push([n,gi])));
+ inp.addEventListener("input",()=>{
+  const q=inp.value.trim().toLowerCase(); sug.replaceChildren();
+  if(!q){sug.hidden=true;return;}
+  const hits=allTopics.filter(([n])=>n.toLowerCase().includes(q)).slice(0,6);
+  if(!hits.length){sug.hidden=true;return;}
+  hits.forEach(([n,gi])=>{const b=button(sug,"",()=>{sug.hidden=true;inp.value="";topic(gi,n);},"");add(b,"span","",n);add(b,"small","","Kata tugas");});
+  sug.hidden=false;
+ });
+ inp.addEventListener("blur",()=>setTimeout(()=>{sug.hidden=true;},160));
  const pills=add(app.querySelector(".hero-copy"),"div","hero-pills");
  ["📚 11 topik","🎮 6 permainan","⭐ 140 markah"].forEach(t=>add(pills,"span","",t));
  button(app.querySelector(".hero-copy"),"Teroka kata tugas ↓",()=>{
@@ -463,6 +497,13 @@ function home(){
    section.focus();
    section.scrollIntoView({block:"start"});
  },"btn spotlight");
+ const cont=add(app,"section","cont-card");
+ add(cont,"div","cont-ico","🚀");
+ const cc=add(cont,"div","cont-copy");
+ add(cc,"small","","Teruskan belajar");
+ add(cc,"strong","","Kata Bantu: Aspek & Ragam");
+ add(cc,"p","","Baca nota infografik dahulu, kemudian buka permainan.");
+ button(cont,"▶ Mula sekarang",()=>{topic(2,"Kata Bantu");},"btn");
  const section=add(app,"section","group-section");
  const heading=add(section,"h2","","Teroka kelompok kata tugas");
  heading.id="groupTitle";heading.tabIndex=-1;
