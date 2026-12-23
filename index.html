@@ -834,7 +834,6 @@ function readTopic(i,name,item){
  const [type,word,note,example]=item;
  const art=illustratedWords[word]||illustratedNotes[name]||topicIcons[name];
  if(name==="Kata Penguat"){
-  const target=penguatRounds.findIndex(r=>r.word===word);
   const posterAlt={
    "Kata Penguat":"Infografik Kata Penguat Hadapan bersama Piko: terlalu, paling, agak, cukup, makin, kurang dan contoh frasa.",
    "Kata Penguat Belakang":"Infografik Kata Penguat Belakang bersama Piko: sekali, benar, betul, nian dan contoh frasa.",
@@ -849,12 +848,12 @@ function readTopic(i,name,item){
    image.src=bantuPosters[posterKey];
    image.alt=posterAlt[posterKey];
    const actions=add(app,"div","buttons");
-   button(actions,"Main Permainan Penguat →",()=>penguatGame(i,target<0?0:target));
+   const gp=add(actions,"a","btn pg-cover-play","▶ Main Permainan Penguat ↗");gp.href="https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-penguat-taptap.html";gp.target="_blank";gp.rel="noopener noreferrer";
    button(actions,"Latihan Faham →",()=>studyGame(i,name,soloExercise(word,note),art),"btn ghost");
    button(actions,"← Kembali",()=>penguatMenu(i),"btn ghost");
    return;
   }
-  const actions=openStudy(i,name,word,note,example,art,()=>penguatGame(i,target<0?0:target),"Main Permainan Penguat →");
+  const actions=openStudy(i,name,word,note,example,art,()=>studyGame(i,name,soloExercise(word,note),art));
   button(actions,"Latihan Faham →",()=>studyGame(i,name,soloExercise(word,note),art),"btn ghost");
   return;
  }
@@ -1056,16 +1055,7 @@ const penguatHints = {
  sekali: {slots:["after"], hint:"“Sekali” mesti hadir selepas kata adjektif. Letakkan di ruang selepas kata adjektif."},
  sangat: {slots:["before","after"], hint:"“Sangat” boleh hadir sebelum atau selepas kata adjektif. Cuba ruang yang satu lagi."}
 };
-const penguatRounds = [
- {word:"terlalu", pre:"Air itu ", adj:"panas", post:" untuk diminum.", icon:"panas", why:"“Terlalu” hadir sebelum kata adjektif kerana sifat itu melampau."},
- {word:"sekali", pre:"Pemandangan itu ", adj:"indah", post:".", icon:"indah", why:"“Sekali” hadir selepas kata adjektif untuk menguatkan sifat."},
- {word:"sangat", pre:"Bilik darjah itu ", adj:"bersih", post:".", icon:"bersih", why:"“Sangat” ialah penguat bebas, jadi kedua-dua kedudukan diterima."},
- {word:"terlalu", pre:"Kotak itu ", adj:"berat", post:" untuk saya angkat.", icon:"berat", why:"“Terlalu” hadir sebelum “berat” dan menunjukkan beratnya melampau."},
- {word:"sekali", pre:"Hasil kerja mereka ", adj:"kemas", post:".", icon:"kemas", why:"“Sekali” hadir selepas “kemas” dan menguatkan sifat itu."},
- {word:"sangat", pre:"Air itu ", adj:"sejuk", post:".", icon:"sejuk", why:"“Sangat” boleh hadir sebelum atau selepas “sejuk”."},
- {word:"terlalu", pre:"Baju itu ", adj:"kecil", post:" untuk saya.", icon:"kecil", why:"“Terlalu” hadir sebelum “kecil” dan menunjukkan ukurannya melampau."},
- {word:"sekali", pre:"Buku ini ", adj:"menarik", post:".", icon:"menarik", why:"“Sekali” hadir selepas “menarik” untuk menguatkan sifat."}
-];
+
 function pgSet(parent,svg,cls){const box=add(parent,"div",cls);box.innerHTML=svg;box.setAttribute("aria-hidden","true");return box}
 function penguatMenu(i){
  start("Kata Penguat","Pilih nota untuk belajar atau main permainan untuk menguji kefahaman.","Jenis kata tugas");
@@ -1085,85 +1075,11 @@ function penguatMenu(i){
  const kicker=add(copy,"p","pg-cover-kicker");
  pgSet(kicker,penguatIcons.trophy,"pg-kicker-icon");
  add(kicker,"span","","Permainan Kata Penguat");
- add(copy,"h2","","Misi Penguat");
- add(copy,"p","","Letakkan “terlalu”, “sekali” dan “sangat” di ruang yang betul dalam lapan ayat.");
+ add(copy,"h2","","Misi Penguat: Tiny Tap");
+ add(copy,"p","","Tekan gambar, gelembung perkataan dan frasa untuk kata penguat hadapan, belakang dan bebas. 14 soalan, 3 fasa.");
  const actions=add(copy,"div","buttons");
- button(actions,"Main permainan →",()=>penguatGame(i),"btn pg-cover-play");
- const tt=add(actions,"a","btn aspek-game-play","▶ Misi Penguat: Tiny Tap ↗");tt.href="https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-penguat-taptap.html";tt.target="_blank";tt.rel="noopener noreferrer";
+ const play=add(actions,"a","btn pg-cover-play","▶ Main permainan ↗");play.href="https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-penguat-taptap.html";play.target="_blank";play.rel="noopener noreferrer";
  button(actions,"← Kembali",()=>group(i),"btn ghost");
 }
-function penguatGame(i,round=0,score=0){
- const total=penguatRounds.length;
- start("Misi Penguat","Letakkan kata penguat di ruang yang betul.","Permainan Kata Penguat");
- crumbs(["Menu utama",home],[groups[i].name,()=>group(i)],["Kata Penguat",()=>penguatMenu(i)]);
- const arena=add(app,"section","pg-arena");
- const hud=add(arena,"div","pg-hud");
- button(hud,"← Nota",()=>{
-  const r=penguatRounds[Math.min(round,total-1)];
-  const item=topics["Kata Penguat"].find(t=>t[1]===r.word)||topics["Kata Penguat"][0];
-  readTopic(i,"Kata Penguat",item);
- },"btn ghost");
- const scoreLabel=add(hud,"strong","pg-score","Skor "+score+" / "+total);
- const bar=add(arena,"div","pg-progress");
- bar.setAttribute("role","progressbar");bar.setAttribute("aria-label","Kemajuan permainan");
- bar.setAttribute("aria-valuemin","0");bar.setAttribute("aria-valuemax",String(total));bar.setAttribute("aria-valuenow",String(round));
- const fill=add(bar,"span","pg-progress-fill");fill.style.width=(round/total*100)+"%";
- if(round===total){
-  const done=add(arena,"section","pg-card pg-result");
-  pgSet(done,penguatIcons.trophy,"pg-icon");
-  add(done,"h2","","Misi selesai!");
-  add(done,"p","","Kamu menjawab "+score+" daripada "+total+" soalan dengan betul pada cubaan pertama.");
-  const row=add(done,"div","buttons");
-  button(row,"Main semula",()=>penguatGame(i),"btn pg-next");
-  button(row,"Kembali ke Kata Penguat",()=>penguatMenu(i),"btn ghost");
-  return;
- }
- const r=penguatRounds[round];
- const card=add(arena,"section","pg-card");
- const side=add(card,"div","pg-side");
- pgSet(side,penguatIcons[r.icon],"pg-icon");
- add(side,"p","pg-chip-note","Kata penguat");
- add(side,"strong","pg-chip",r.word);
- const play=add(card,"div","pg-play");
- add(play,"h2","","Letakkan “"+r.word+"” di ruang yang betul.");
- const sentence=add(play,"p","pg-sentence");
- sentence.append(document.createTextNode(r.pre));
- const slotBefore=pgSlot("before");
- add(sentence,"strong","pg-adj",r.adj);
- const slotAfter=pgSlot("after");
- sentence.append(document.createTextNode(r.post));
- function pgSlot(which){
-  const b=button(sentence,"letak di sini",()=>place(which,b),"pg-slot");
-  b.setAttribute("aria-label",which==="before"?"Ruang sebelum kata adjektif “"+r.adj+"”":"Ruang selepas kata adjektif “"+r.adj+"”");
-  return b;
- }
- const feedback=el("p","pg-feedback");feedback.setAttribute("role","status");
- let solved=false,missed=false;
- const tell=(text,wrong=false)=>{feedback.textContent=text;feedback.classList.toggle("wrong",wrong)};
- function place(which,slot){
-  if(solved)return;
-  const rule=penguatHints[r.word];
-  if(!rule.slots.includes(which)){
-   missed=true;
-   slot.classList.remove("wrong");void slot.offsetWidth;slot.classList.add("wrong");
-   tell("Belum tepat. "+rule.hint,true);
-   return;
-  }
-  solved=true;
-  slot.classList.remove("wrong");slot.classList.add("filled");slot.textContent=r.word;
-  slotBefore.disabled=true;slotAfter.disabled=true;
-  (which==="before"?slotAfter:slotBefore).remove();
-  const full=r.pre+(which==="before"?r.word+" ":"")+r.adj+(which==="after"?" "+r.word:"")+r.post;
-  tell("Betul! "+full+" "+r.why);
-  const nextScore=score+(missed?0:1);
-  scoreLabel.textContent="Skor "+nextScore+" / "+total;
-  fill.style.width=((round+1)/total*100)+"%";
-  bar.setAttribute("aria-valuenow",String(round+1));
-  const next=button(play,round+1===total?"Lihat keputusan →":"Soalan seterusnya →",()=>penguatGame(i,round+1,nextScore),"btn pg-next");
-  next.focus();
- }
- play.append(feedback);
-}
-
 document.querySelector("#home").onclick=home;home();
 </script></html>
