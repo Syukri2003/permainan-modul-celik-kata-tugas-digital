@@ -77,6 +77,12 @@ button{font-family:inherit}
 #game{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
 .hud-wrap{position:fixed;left:0;right:0;top:64px;z-index:20;display:flex;justify-content:center;padding:0 16px;pointer-events:none}
 .hud-wrap .hud{width:min(720px,100%);margin:0;background:rgba(14,24,62,.74);padding:9px 11px 10px;border-radius:18px;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.score-chip.bonus{background:#fff4d6;color:#7a4a00}
+.score-chip.bonus small{font-weight:800;opacity:.65;margin-left:1px}
+.done-bonus{margin-top:6px;font-weight:800;color:#7a4a00;background:#fff1cf;border-radius:999px;padding:6px 14px;font-size:.92rem;display:inline-block}
+body.easy .ride-btn.ped,body.easy .ride-btn.jmp{width:106px;height:106px;font-size:1.02rem}
+body.easy .ride-hint{background:rgba(11,90,50,.72)}
+body.easy #btn-easy{background:#2ec27e;color:#06331f;box-shadow:0 4px 0 rgba(10,80,45,.5)}
 .ride-ui{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:0 18px 20px;pointer-events:none}
 .ride-hint{max-width:50%;color:#fff;font-weight:800;font-size:.86rem;line-height:1.45;background:rgba(14,24,62,.5);padding:9px 13px;border-radius:14px;text-shadow:0 1px 2px rgba(0,0,0,.4)}
 .ride-hint b{color:#ffd257;letter-spacing:.04em}
@@ -91,6 +97,7 @@ button{font-family:inherit}
   font-weight:800;padding:10px 16px;border-radius:14px;box-shadow:0 5px 0 rgba(169,42,47,.35);font-size:.95rem;text-align:center;max-width:88vw}
 .map-name,.map-sub{text-shadow:0 2px 4px rgba(8,16,48,.55)}
 @media (max-width:560px){.ride-ui{padding:0 12px 14px}.ride-btn.ped,.ride-btn.jmp{width:78px;height:78px;font-size:.84rem}
+  body.easy .ride-btn.ped,body.easy .ride-btn.jmp{width:88px;height:88px;font-size:.9rem}
   .ride-hint{font-size:.76rem;padding:7px 10px;max-width:46%}
   .hud-wrap{top:58px;padding:0 12px}.hud-wrap .hud{padding:8px 9px 9px}}
 @keyframes screenIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
@@ -491,7 +498,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;letter
         <span class="hud-phase" id="hud-phase">Fasa 1 · CUBA</span>
         <span class="qcount" id="q-count">Soalan 1 / 10</span>
       </div>
-      <div class="hud-right"><div class="score-chip" id="score-chip" title="Markah"><span class="star" aria-hidden="true">★</span><b id="marks">0</b></div></div>
+      <div class="hud-right"><div class="score-chip bonus" id="bonus-chip" title="Bonus loceng"><span aria-hidden="true">🔔</span><b id="bonus">0</b><small>/20</small></div><div class="score-chip" id="score-chip" title="Markah"><span class="star" aria-hidden="true">★</span><b id="marks">0</b></div></div>
       <div class="track" id="track" role="progressbar" aria-label="Kemajuan kayuhan" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><span class="rider" id="rider" aria-hidden="true"><svg viewBox="0 0 120 70"><use href="#bike"/></svg></span></div>
     </div>
   </div>
@@ -520,6 +527,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;letter
       <div class="hero-foot">
         <span class="best" id="best-line-title">Belum ada rekod.</span>
         <button id="btn-notes" class="link-btn" type="button">Nota ringkas</button>
+        <button id="btn-easy" class="link-btn" type="button" aria-pressed="false">Mod mudah: TUTUP</button>
       </div>
     </div>
   </section>
@@ -558,6 +566,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;letter
       <div class="big-stars" id="final-stars-big" aria-hidden="true"><span>★</span><span>★</span><span>★</span></div>
       <div class="done-score"><span class="big" id="final-score">0</span><span class="of">/100</span></div>
       <div class="done-stars" id="final-stars">⭐ 0 / 30 bintang</div>
+      <div class="done-bonus" id="final-bonus">🔔 Bonus loceng: 0 / 20</div>
       <div class="breakdown" id="breakdown"></div>
       <div class="best-line" id="best-line"></div>
       <button id="btn-replay" class="btn btn-primary" type="button">Main lagi</button>
@@ -573,7 +582,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;letter
 
 <div id="ride-msg" class="ride-msg" role="status" aria-live="polite" hidden></div>
 <div id="ride-ui" class="ride-ui" hidden>
-  <div class="ride-hint" id="ride-hint">Tahan <b>KAYUH</b> untuk laju · tekan <b>LOMPAT</b> untuk elak halangan</div>
+  <div class="ride-hint" id="ride-hint">Tahan <b>KAYUH</b> untuk laju · <b>LOMPAT</b> elak halangan · kumpul 🔔</div>
   <div class="ride-controls">
     <button id="btn-pedal" class="ride-btn ped" type="button">KAYUH</button>
     <button id="btn-jump" class="ride-btn jmp" type="button">LOMPAT</button>
@@ -941,7 +950,7 @@ function saveBest(marks, stars){
 }
 const S = {};
 function resetState(){
-  S.phase = 0; S.idx = 0; S.marks = 0; S.stars = 0; S.streak = 0; S.maxStreak = 0;
+  S.phase = 0; S.idx = 0; S.marks = 0; S.stars = 0; S.streak = 0; S.maxStreak = 0; S.bonus = 0;
   S.wrong = 0; S.locked = false;
   S.phaseMarks = [0,0,0]; S.phaseStars = [0,0,0]; S.phaseSolved = [0,0,0]; S.phaseFirst = [0,0,0];
   S.results = [null,null,null,null,null,null,null,null,null,null];
@@ -1034,6 +1043,7 @@ function showScreen(id){
 
 function updateHud(){
   $('#marks').textContent = S.marks;
+  const bEl = $('#bonus'); if (bEl) bEl.textContent = S.bonus;
   const segs = $('#track').querySelectorAll('.seg');
   for (let i = 0; i < segs.length; i++){
     const seg = segs[i]; seg.className = 'seg';
@@ -1338,6 +1348,7 @@ function showDone(){
   $('#final-rank').textContent = r.title;
   $('#final-desc').textContent = r.desc;
   $('#final-stars').textContent = 'Bintang: ' + S.stars + ' / 30';
+  const fb = $('#final-bonus'); if (fb) fb.textContent = '🔔 Bonus loceng: ' + S.bonus + ' / 20';
   const bigStars = $('#final-stars-big');
   if (bigStars){
     const n = S.stars >= 26 ? 3 : (S.stars >= 17 ? 2 : (S.stars > 0 ? 1 : 0));
@@ -1383,7 +1394,9 @@ const V = { w: 0, h: 0, dpr: 1, gy: 0 };
 const CP = [];    /* checkpoint (10) */
 const OBS = [];   /* halangan di trek */
 const G = { dist: 0, speed: 0, base: 150, max: 345, h: 0, vh: 0, onGround: true, paused: true, pedaling: false,
-            stun: 0, camX: 0, time: 0, last: 0, flash: 0 };
+            stun: 0, camX: 0, time: 0, last: 0, flash: 0, padPedal: false, easy: false };
+const PICK = [];   /* loceng emas (bonus) */
+const PAD = { prevA: false, connected: false };
 const CP_COL = ['#2f6fe0', '#7d54e8', '#f08c1a'];
 const CP_LAB = ['CUBA', 'FAHAM', 'TULIS'];
 let rideMsgTimer = 0;
@@ -1397,10 +1410,15 @@ let rideMsgTimer = 0;
     const from = k === 0 ? 320 : CP[k - 1].x + 260;
     const to = x - 250;
     const n = k === 0 ? 1 : 2;
+    let lastObs = null;
     for (let i = 0; i < n; i++){
       const ox = from + (i + 0.5) * (to - from) / n + (rnd() * 50 - 25);
-      OBS.push({ x: ox, type: ((k + i) % 2) ? 'cone' : 'rock', hit: false });
+      lastObs = { x: ox, type: ((k + i) % 2) ? 'cone' : 'rock', hit: false, k: k };
+      OBS.push(lastObs);
     }
+    const mid = (from + to) / 2;
+    PICK.push({ x: mid - 70, h: 0, got: false, t: -9 });
+    PICK.push({ x: lastObs ? lastObs.x : mid, h: 102, got: false, t: -9 });
   }
 })();
 const TREES = (function(){
@@ -1433,6 +1451,13 @@ function sfxBump(){
   const t = ac.currentTime;
   tone(140, t, 0.16, 'sawtooth', 0.06);
   noiseBurst(t, 0.12, 'lowpass', 600, 160, 0.07);
+}
+function sfxBell(){
+  if (!soundOn || !ac) return;
+  const t = ac.currentTime;
+  tone(1568, t, 0.14, 'sine', 0.06);
+  tone(2093, t + 0.06, 0.2, 'sine', 0.05);
+  tone(3136, t + 0.02, 0.08, 'sine', 0.02);
 }
 function sfxGate(){
   if (!soundOn || !ac) return;
@@ -1467,6 +1492,8 @@ function resetRide(){
   G.dist = 0; G.speed = 0; G.h = 0; G.vh = 0; G.onGround = true; G.paused = true;
   G.pedaling = false; G.stun = 0; G.flash = 0; G.camX = -V.w * 0.27;
   for (const o of OBS) o.hit = false;
+  for (const pk of PICK){ pk.got = false; pk.t = -9; }
+  G.padPedal = false;
   hideRideMsg(); setPedal(false);
 }
 function arriveCheckpoint(){
@@ -1487,7 +1514,7 @@ function stepRide(dt){
   if (G.flash > 0) G.flash = Math.max(0, G.flash - dt * 2.2);
   if (G.stun > 0) G.stun = Math.max(0, G.stun - dt);
   const riding = !$('#ride-ui').hidden && !G.paused;
-  const target = (riding && G.stun <= 0) ? (G.pedaling ? G.max : G.base) : 0;
+  const target = (riding && G.stun <= 0) ? ((G.pedaling || G.padPedal) ? G.max : G.base) : 0;
   if (G.speed < target) G.speed = Math.min(target, G.speed + 640 * dt);
   else if (G.speed > target) G.speed = Math.max(target, G.speed - 820 * dt);
   if (riding && !G.onGround){
@@ -1497,9 +1524,16 @@ function stepRide(dt){
   if (riding && G.speed > 0){
     const prev = G.dist;
     G.dist += G.speed * dt;
+    if (G.easy && riding && G.onGround && G.stun <= 0){
+      const lead = G.speed * 0.32 + 20;
+      for (const o of OBS){
+        if (o.hit || (o.k % 2) === 1) continue;
+        if (o.x > G.dist && o.x - G.dist < lead){ jump(); break; }
+      }
+    }
     if (G.onGround && G.h < 20){
       for (const o of OBS){
-        if (o.hit || o.x <= prev - 30 || o.x > G.dist + 36) continue;
+        if (o.hit || (G.easy && (o.k % 2) === 1) || o.x <= prev - 30 || o.x > G.dist + 36) continue;
         if (Math.abs(G.dist - o.x) < 28){
           o.hit = true; G.speed = 0; G.stun = 0.55; G.flash = 1;
           G.pedaling = false;
@@ -1507,6 +1541,14 @@ function stepRide(dt){
           sfxBump();
           showRideMsg(o.type === 'rock' ? 'Aduh! Langgar batu. Kayuh lagi!' : 'Awas! Langgar kon. Kayuh lagi!');
         }
+      }
+    }
+    for (const pk of PICK){
+      if (pk.got || pk.x <= prev - 40 || pk.x > G.dist + 40) continue;
+      if (Math.abs(G.dist - pk.x) < 30 && Math.abs(G.h - pk.h) < 52){
+        pk.got = true; pk.t = G.time;
+        S.bonus = Math.min(20, S.bonus + 1); updateHud();
+        sfxBell();
       }
     }
     if (S.idx <= 9 && G.dist >= CP[S.idx].x){
@@ -1659,6 +1701,7 @@ function drawFinish(){
 function drawObstacles(){
   const g = gc, w = V.w, gy = V.gy;
   for (const o of OBS){
+    if (G.easy && (o.k % 2) === 1) continue;
     const x = o.x - G.camX;
     if (x < -60 || x > w + 60) continue;
     g.fillStyle = 'rgba(0,0,0,.18)';
@@ -1676,6 +1719,36 @@ function drawObstacles(){
       g.beginPath(); g.moveTo(x, gy - 40); g.lineTo(x + 19, gy + 2); g.lineTo(x - 19, gy + 2); g.closePath();
       g.fill(); g.stroke();
       g.fillStyle = '#fff'; g.fillRect(x - 11, gy - 16, 22, 7);
+    }
+  }
+}
+function drawPickups(t){
+  const g = gc, gy = V.gy, w = V.w;
+  for (const pk of PICK){
+    const sx = pk.x - G.camX;
+    if (sx < -44 || sx > w + 44) continue;
+    if (!pk.got){
+      const bob = Math.sin(t * 4 + pk.x * 0.02) * 5;
+      const y = gy - 36 - pk.h + bob;
+      g.fillStyle = 'rgba(255,214,90,.26)'; g.beginPath(); g.arc(sx, y, 27, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#ffcf3f'; g.strokeStyle = '#7a4a00'; g.lineWidth = 3; g.lineJoin = 'round';
+      g.beginPath();
+      g.moveTo(sx - 13, y + 12);
+      g.quadraticCurveTo(sx - 13, y - 6, sx, y - 15);
+      g.quadraticCurveTo(sx + 13, y - 6, sx + 13, y + 12);
+      g.closePath(); g.fill(); g.stroke();
+      g.beginPath(); g.arc(sx, y - 17, 4, 0, Math.PI * 2); g.fill(); g.stroke();
+      g.fillStyle = '#ffe89a'; g.beginPath(); g.arc(sx - 4, y - 3, 3.5, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#7a4a00'; g.beginPath(); g.arc(sx, y + 14, 4, 0, Math.PI * 2); g.fill();
+    } else if (t - pk.t < 0.7){
+      const k = (t - pk.t) / 0.7;
+      g.globalAlpha = 1 - k;
+      g.fillStyle = '#fff3b0'; g.strokeStyle = '#7a4a00'; g.lineWidth = 4;
+      g.font = '800 22px "Baloo 2", "Arial Rounded MT Bold", sans-serif';
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.strokeText('+1', sx, gy - 62 - pk.h - k * 40);
+      g.fillText('+1', sx, gy - 62 - pk.h - k * 40);
+      g.globalAlpha = 1;
     }
   }
 }
@@ -1783,15 +1856,55 @@ function drawScene(t){
     const k = G.flash * 7;
     g.translate((Math.random() - 0.5) * k, (Math.random() - 0.5) * k);
   }
-  drawSky(); drawHills(); drawTrees(); drawGates(); drawFinish(); drawGround(); drawObstacles();
+  drawSky(); drawHills(); drawTrees(); drawGates(); drawFinish(); drawGround(); drawObstacles(); drawPickups(t);
   drawBike(V.w * 0.27, V.gy, G.h, t);
   g.restore();
 }
 
+function setHint(){
+  const el = $('#ride-hint'); if (!el) return;
+  let h = G.easy
+    ? 'Mod mudah: Piko lompat sendiri · tahan <b>KAYUH</b> · kumpul 🔔'
+    : 'Tahan <b>KAYUH</b> untuk laju · <b>LOMPAT</b> elak halangan · kumpul 🔔';
+  if (PAD.connected) h += ' · 🎮 A = lompat, RT = kayuh';
+  el.innerHTML = h;
+}
+function applyEasy(on){
+  G.easy = !!on;
+  document.body.classList.toggle('easy', G.easy);
+  const b = $('#btn-easy');
+  if (b){ b.setAttribute('aria-pressed', String(G.easy)); b.textContent = 'Mod mudah: ' + (G.easy ? 'BUKA' : 'TUTUP'); }
+  try { localStorage.setItem('piko_ragam_easy_v1', G.easy ? '1' : '0'); } catch (e) {}
+  setHint();
+}
+function loadEasy(){
+  try { return localStorage.getItem('piko_ragam_easy_v1') === '1'; } catch (e) { return false; }
+}
+function pollPad(){
+  if (!navigator.getGamepads) return;
+  let gp = null;
+  const pads = navigator.getGamepads();
+  for (let i = 0; i < pads.length; i++){ if (pads[i] && pads[i].connected){ gp = pads[i]; break; } }
+  if (!gp){
+    if (PAD.connected){ PAD.connected = false; G.padPedal = false; setHint(); }
+    return;
+  }
+  if (!PAD.connected){ PAD.connected = true; setHint(); }
+  const a = !!(gp.buttons[0] && gp.buttons[0].pressed);
+  if (a && !PAD.prevA){
+    if (!$('#modal').hidden){ const nb = $('#btn-next'); if (nb) nb.click(); }
+    else if (!$('#ride-ui').hidden){ jump(); }
+  }
+  PAD.prevA = a;
+  const riding = !$('#ride-ui').hidden && !G.paused;
+  const ped = riding && ((gp.buttons[7] && gp.buttons[7].value > 0.25) || (gp.buttons[5] && gp.buttons[5].pressed));
+  G.padPedal = !!ped;
+}
 let rafLast = 0;
 function loop(now){
   const dt = rafLast ? Math.min(0.05, (now - rafLast) / 1000) : 0;
   rafLast = now;
+  pollPad();
   stepRide(dt);
   drawScene(G.time);
   requestAnimationFrame(loop);
@@ -1815,9 +1928,11 @@ function loop(now){
     jmp.addEventListener('pointerup', up); jmp.addEventListener('pointercancel', up); jmp.addEventListener('pointerleave', up);
     jmp.addEventListener('contextmenu', e => e.preventDefault());
   }
+  const ez = $('#btn-easy');
+  if (ez) ez.addEventListener('click', () => { if (typeof sfxClick === 'function') sfxClick(); applyEasy(!G.easy); });
 })();
 
-sizeGame(); resetRide();
+sizeGame(); resetRide(); applyEasy(loadEasy());
 requestAnimationFrame(function(t){ rafLast = t; requestAnimationFrame(loop); });
 
 /* =========================================================
