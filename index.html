@@ -851,6 +851,7 @@ function readTopic(i,name,item){
    const actions=add(app,"div","buttons");
    button(actions,"Main Permainan Penguat →",()=>penguatGame(i,target<0?0:target));
    button(actions,"Latihan Faham →",()=>studyGame(i,name,soloExercise(word,note),art),"btn ghost");
+   button(actions,"← Kembali",()=>penguatMenu(i),"btn ghost");
    return;
   }
   const actions=openStudy(i,name,word,note,example,art,()=>penguatGame(i,target<0?0:target),"Main Permainan Penguat →");
