@@ -833,13 +833,13 @@ function topic(i,name){
  if(name==="Kata Penegas"){
   const cover=add(app,"section","pg-cover");
   const art2=add(cover,"div","pg-cover-art");
-  const img2=add(art2,"img");img2.src="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280"><defs><radialGradient id="b" cx="35%" cy="30%"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#bfe9ff" stop-opacity=".55"/><stop offset="1" stop-color="#b48cff" stop-opacity=".35"/></radialGradient></defs><rect width="280" height="280" rx="44" fill="#4a2a8f"/><circle cx="88" cy="98" r="52" fill="url(#b)" stroke="#fff" stroke-opacity=".85" stroke-width="3"/><circle cx="196" cy="64" r="33" fill="url(#b)" stroke="#fff" stroke-opacity=".85" stroke-width="3"/><circle cx="180" cy="176" r="58" fill="url(#b)" stroke="#fff" stroke-opacity=".85" stroke-width="3"/><circle cx="66" cy="198" r="25" fill="url(#b)" stroke="#fff" stroke-opacity=".7" stroke-width="2.5"/><text x="88" y="108" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#1d3f6e" text-anchor="middle">-kah</text><text x="196" y="73" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#1d3f6e" text-anchor="middle">-lah</text><text x="180" y="190" font-family="Arial,sans-serif" font-size="38" font-weight="700" fill="#1d3f6e" text-anchor="middle">? </text></svg>');img2.alt="Gelembung sabun: -kah, -lah dan tanda soal";
+  const img2=add(art2,"img");img2.src="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="280" height="280" viewBox="0 0 280 280"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22c8dc"/><stop offset="1" stop-color="#ff7fb5"/></linearGradient></defs><rect width="280" height="280" rx="44" fill="url(#bg)"/><g font-family="Arial,sans-serif" font-weight="700" text-anchor="middle"><rect x="30" y="30" width="104" height="50" rx="14" fill="#fff"/><text x="82" y="65" font-size="28" fill="#22306b">-kah</text><rect x="146" y="30" width="104" height="50" rx="14" fill="#fff"/><text x="198" y="65" font-size="28" fill="#22306b">-tah</text><rect x="30" y="90" width="104" height="50" rx="14" fill="#fff"/><text x="82" y="125" font-size="28" fill="#22306b">-lah</text><rect x="146" y="90" width="104" height="50" rx="14" fill="#fff"/><text x="198" y="126" font-size="30" fill="#22306b">?</text><rect x="92" y="188" width="96" height="22" rx="8" fill="#ffe27a"/><rect x="78" y="212" width="124" height="22" rx="8" fill="#9de8ff"/><rect x="64" y="236" width="152" height="22" rx="8" fill="#ffd0e8"/><rect x="52" y="260" width="176" height="14" rx="7" fill="#c7b6ff"/></g></svg>');img2.alt="Jubin Stack It: -kah, -tah, -lah dan tanda soal";
   const copy=add(cover,"div","pg-cover-copy");
   add(copy,"p","pg-cover-kicker","Permainan Kata Penegas");
-  add(copy,"h2","","Misi Penegas: Gelembung Sabun");
-  add(copy,"p","","Tap gelembung sabun yang betul: partikel -kah, -tah, -lah dan kata penegas bebas. 14 soalan, 3 fasa.");
+  add(copy,"h2","","Misi Penegas: Stack It!");
+  add(copy,"p","","Tap jubin jawapan yang betul — setiap jawapan disusun menjadi menara gula-gula! Partikel -kah, -tah, -lah dan penegas bebas. 14 soalan, 3 fasa.");
   const act2=add(copy,"div","buttons");
-  const go2=add(act2,"a","btn pg-cover-play","▶ Main permainan ↗");go2.href="https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-penegas-gelembung.html";go2.target="_blank";go2.rel="noopener noreferrer";
+  const go2=add(act2,"a","btn pg-cover-play","▶ Main permainan ↗");go2.href="https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-penegas-stackit.html";go2.target="_blank";go2.rel="noopener noreferrer";
   button(act2,"← Kembali",()=>group(i),"btn ghost");
  }
 }
@@ -882,7 +882,7 @@ function readTopic(i,name,item){
    image.src=bantuPosters[pKey];
    image.alt=isPartikel?"Infografik Kata Penegas (i): partikel -kah, -tah, -lah berserta contoh ayat.":"Infografik Kata Penegas (ii): juga, jua, pun, sahaja, lagi, memang, hanya berserta contoh ayat.";
    const actions=add(app,"div","buttons");
-   const gp=add(actions,"a","btn pg-cover-play","▶ Main Permainan Penegas ↗");gp.href="https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-penegas-gelembung.html";gp.target="_blank";gp.rel="noopener noreferrer";
+   const gp=add(actions,"a","btn pg-cover-play","▶ Main Permainan Penegas ↗");gp.href="https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-penegas-stackit.html";gp.target="_blank";gp.rel="noopener noreferrer";
    const exWord=topicExercises[word]?word:"-lah";
    button(actions,"Latihan Faham →",()=>studyGame(i,name,soloExercise(exWord,note),art),"btn ghost");
    button(actions,"← Kembali",()=>topic(i,name),"btn ghost");
