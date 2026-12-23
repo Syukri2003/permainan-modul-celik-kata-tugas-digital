@@ -466,10 +466,19 @@ const STK_COLS = ["#ffe27a","#9de8ff","#ffb3d9","#c7b6ff","#a8f0c6","#ffc59e"];
 /* =========================================================
    2. AUDIO
    ========================================================= */
-let ac = null, master = null, soundOn = true, isBgm = false, bgmTimer = null, seqStep = 0;
+let ac = null, master = null, comp = null, shaper = null, soundOn = true, isBgm = false, bgmTimer = null, seqStep = 0, nextNoteT = 0;
 function initAudio(){
   if (ac){ if (ac.state === "suspended") ac.resume(); return; }
-  try { const AC = window.AudioContext || window.webkitAudioContext; ac = new AC(); master = ac.createGain(); master.gain.value = 0.9; master.connect(ac.destination); } catch (e){ ac = null; }
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext; ac = new AC();
+    /* limiter lembut (tanh) sahaja — tanpa compressor (makeup gainnya buat bunyi pecah/terlalu kuat) */
+    const ws = ac.createWaveShaper(); shaper = ws;
+    const N = 2049, curve = new Float32Array(N), K = 1.6;
+    for (let i = 0; i < N; i++){ const x = (i / (N - 1)) * 2 - 1; curve[i] = Math.tanh(K * x); }
+    ws.curve = curve; ws.oversample = "4x";
+    master = ac.createGain(); master.gain.value = 0.65;
+    master.connect(ws); ws.connect(ac.destination);
+  } catch (e){ ac = null; }
 }
 function tone(freq, when, dur, type, vol){
   if (!ac) return;
@@ -504,11 +513,11 @@ function sfxWrong(){ if (!soundOn || !ac) return; const t = ac.currentTime; tone
 function sfxReveal(){ if (!soundOn || !ac) return; const t = ac.currentTime; tone(392, t, 0.2, "triangle", 0.055); tone(311, t + 0.14, 0.26, "triangle", 0.05); }
 function sfxCorrect(streak){
   if (!soundOn || !ac) return; const t = ac.currentTime; const base = 523.25;
-  [0, 4, 7, 12].forEach((s, i) => tone(base * Math.pow(2, s / 12), t + i * 0.07, 0.22, "triangle", 0.07));
-  if (streak >= 3){ tone(1568, t + 0.3, 0.2, "sine", 0.045); tone(2093, t + 0.38, 0.24, "sine", 0.035); }
+  [0, 4, 7, 12].forEach((s, i) => tone(base * Math.pow(2, s / 12), t + i * 0.07, 0.22, "triangle", 0.065));
+  if (streak >= 3){ tone(1568, t + 0.3, 0.2, "sine", 0.038); tone(2093, t + 0.38, 0.24, "sine", 0.03); }
 }
-function sfxPhase(){ if (!soundOn || !ac) return; const t = ac.currentTime; [0, 5, 7, 12, 16].forEach((s, i) => tone(440 * Math.pow(2, s / 12), t + i * 0.085, 0.3, "triangle", 0.065)); }
-function sfxWin(){ if (!soundOn || !ac) return; const t = ac.currentTime; [0, 4, 7, 12, 16, 19, 24].forEach((s, i) => tone(523.25 * Math.pow(2, s / 12), t + i * 0.11, 0.4, "triangle", 0.07)); }
+function sfxPhase(){ if (!soundOn || !ac) return; const t = ac.currentTime; [0, 5, 7, 12, 16].forEach((s, i) => tone(440 * Math.pow(2, s / 12), t + i * 0.085, 0.3, "triangle", 0.06)); }
+function sfxWin(){ if (!soundOn || !ac) return; const t = ac.currentTime; [0, 4, 7, 12, 16, 19, 24].forEach((s, i) => tone(523.25 * Math.pow(2, s / 12), t + i * 0.11, 0.4, "triangle", 0.065)); }
 
 /* BGM: "lagu 3" — D major ~105 bpm, ceria & lembut (sama seperti Kayuhan Kapten Piko) */
 const STEP_MS = 142;
@@ -524,30 +533,37 @@ const MELODI = [
 ];
 const BASS = [50,47,43,45, 50,47,43,45];
 const CHORD = [[0,4,7],[0,3,7],[0,4,7],[0,4,7]];   /* D, Bm, G, A */
-function bgmTick(){
-  if (!isBgm || !soundOn || !ac) return;
-  const t = ac.currentTime + 0.02;
+function bgmAt(t){
   const step = seqStep % 64, beat = step % 8, bar = Math.floor(step / 8);
   const root = BASS[bar], ch = CHORD[bar % 4], n = MELODI[step];
   if (n){
-    tone(midi(n), t, 0.26, "triangle", 0.055);
-    tone(midi(n - 12), t, 0.2, "sine", 0.02);
-    tone(midi(n), t + 0.22, 0.22, "sine", 0.015);      /* gema lembut */
+    tone(midi(n), t, 0.28, "triangle", 0.075);
+    tone(midi(n - 12), t, 0.22, "sine", 0.026);
+    tone(midi(n), t + 0.22, 0.22, "sine", 0.016);      /* gema lembut */
   }
   if (beat === 0){
-    for (let i = 0; i < ch.length; i++) tone(midi(root + 12 + ch[i]), t, 1.05, "sine", 0.017);
-    tone(midi(root), t, 0.5, "triangle", 0.085);
+    for (let i = 0; i < ch.length; i++) tone(midi(root + 12 + ch[i]), t, 1.0, "sine", 0.02);
+    tone(midi(root), t, 0.5, "triangle", 0.1);
   }
-  if (beat === 2) tone(midi(root + 12 + ch[1]), t, 0.3, "sine", 0.022);
-  if (beat === 4) tone(midi(root + 12 + ch[2]), t, 0.34, "sine", 0.024);
-  if (beat === 6) tone(midi(root + 12 + ch[1]), t, 0.26, "sine", 0.02);
-  if (beat === 3 || beat === 7) tone(midi(root + 7), t, 0.18, "triangle", 0.032);
-  if (beat === 0) kick(t, 0.13); else if (beat === 4) kick(t, 0.1);
-  if (beat === 2 || beat === 6) noiseBurst(t, 0.08, "bandpass", 2200, 900, 0.026);
-  if (beat === 1 || beat === 3 || beat === 5 || beat === 7) noiseBurst(t, 0.03, "highpass", 7000, 9500, 0.011);
+  if (beat === 2) tone(midi(root + 12 + ch[1]), t, 0.3, "sine", 0.028);
+  if (beat === 4) tone(midi(root + 12 + ch[2]), t, 0.34, "sine", 0.032);
+  if (beat === 6) tone(midi(root + 12 + ch[1]), t, 0.26, "sine", 0.024);
+  if (beat === 3 || beat === 7) tone(midi(root + 7), t, 0.18, "triangle", 0.04);
+  if (beat === 0) kick(t, 0.16); else if (beat === 4) kick(t, 0.12);
+  if (beat === 2 || beat === 6) noiseBurst(t, 0.08, "bandpass", 2200, 900, 0.028);
+  if (beat === 1 || beat === 3 || beat === 5 || beat === 7) noiseBurst(t, 0.03, "highpass", 7000, 9500, 0.013);
   seqStep++;
 }
-function startBGM(){ initAudio(); if (!ac || isBgm) return; isBgm = true; bgmTimer = setInterval(bgmTick, STEP_MS); }
+function bgmSched(){
+  if (!isBgm || !soundOn || !ac) return;
+  if (nextNoteT < ac.currentTime - 0.2) nextNoteT = ac.currentTime + 0.05;   /* pulih jika tab tidur */
+  while (nextNoteT < ac.currentTime + 0.14){ bgmAt(nextNoteT); nextNoteT += STEP_MS / 1000; }
+}
+function startBGM(){
+  initAudio(); if (!ac || isBgm) return;
+  isBgm = true; nextNoteT = ac.currentTime + 0.06;
+  bgmTimer = setInterval(bgmSched, 25);
+}
 function stopBGM(){ isBgm = false; if (bgmTimer){ clearInterval(bgmTimer); bgmTimer = null; } }
 
 /* =========================================================
