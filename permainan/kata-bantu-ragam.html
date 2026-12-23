@@ -151,6 +151,10 @@ button{font-family:inherit}
 .seg.now{background:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
 .rider{position:absolute;z-index:3;top:50%;left:5%;width:34px;height:22px;transform:translate(-50%,-72%);transition:left .35s cubic-bezier(.2,1.2,.4,1);pointer-events:none}
 .rider svg{display:block;width:100%;height:100%;color:#fff;filter:drop-shadow(0 2px 0 rgba(0,0,0,.35))}
+.hero-bike-wrap{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:4px;margin-bottom:8px;animation:bob 3.4s ease-in-out infinite}
+.hero-bike-wrap .hero-mascot{width:116px;animation:none;margin-bottom:0}
+.hero-bike{width:170px;height:auto;margin-bottom:20px;color:#2b1a63;filter:drop-shadow(0 5px 0 rgba(43,26,99,.16))}
+@media (max-width:560px){.hero-bike-wrap .hero-mascot{width:94px}.hero-bike{width:138px;margin-bottom:15px}}
 .hero-kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-head);font-size:.86rem;letter-spacing:.1em;text-transform:uppercase;color:#fff;
   background:rgba(43,26,99,.55);padding:6px 14px 6px 10px;border-radius:999px;margin-bottom:10px;text-shadow:0 2px 0 rgba(0,0,0,.25)}
 .hero-kicker svg{width:30px;height:18px;color:#ffd257}
@@ -456,7 +460,10 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;letter
   <!-- ===== SKRIN TAJUK ===== -->
   <section id="screen-title" class="screen">
     <div class="hero">
-      <svg class="hero-mascot" viewBox="0 0 220 250" role="img" aria-label="Kapten Piko, maskot penguin bertopi kapten"><use href="#piko"/></svg>
+      <div class="hero-bike-wrap" role="img" aria-label="Kapten Piko berdiri di sisi basikalnya">
+        <svg class="hero-mascot" viewBox="0 0 220 250" aria-hidden="true"><use href="#piko"/></svg>
+        <svg class="hero-bike" viewBox="0 0 120 70" aria-hidden="true"><use href="#bike"/></svg>
+      </div>
       <div class="hero-kicker"><svg viewBox="0 0 120 70" aria-hidden="true"><use href="#bike"/></svg>Kayuhan Kapten Piko</div>
       <h1 class="hero-title"><span class="t1">Kata Bantu</span><span class="t2">Ragam</span></h1>
       <p class="hero-sub">Kayuh bersama Piko! Bezakan ragam daripada aspek.</p>
