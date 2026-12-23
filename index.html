@@ -1089,6 +1089,7 @@ function penguatMenu(i){
  add(copy,"p","","Letakkan “terlalu”, “sekali” dan “sangat” di ruang yang betul dalam lapan ayat.");
  const actions=add(copy,"div","buttons");
  button(actions,"Main permainan →",()=>penguatGame(i),"btn pg-cover-play");
+ const tt=add(actions,"a","btn aspek-game-play","▶ Misi Penguat: Tiny Tap ↗");tt.href="https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-penguat-taptap.html";tt.target="_blank";tt.rel="noopener noreferrer";
  button(actions,"← Kembali",()=>group(i),"btn ghost");
 }
 function penguatGame(i,round=0,score=0){
