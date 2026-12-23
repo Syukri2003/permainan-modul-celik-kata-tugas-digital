@@ -330,12 +330,15 @@ button.group-card:hover{box-shadow:0 12px 0 rgba(0,0,0,.16),0 22px 30px rgba(30,
 .group-card.inactive{background:linear-gradient(140deg,var(--g1,#3a1a86),var(--g2,#7138c9));opacity:.92}
 .group-card.inactive .group-link{color:var(--g1);background:#fff}
 
+:root{--tc1:#3a1a86;--tc2:#7138c9}
 #app{--tc1:#3a1a86;--tc2:#7138c9}
+.crumbs .ghost{background:color-mix(in srgb,var(--tc2) 20%,#fff);font-weight:800}
+#home{background:color-mix(in srgb,#7138c9 12%,#fff);color:#3a1a86;border-color:#b79ae6}
 .hero{background:linear-gradient(125deg,var(--tc1),var(--tc2))}
 .hero p{color:#f7f1ff}
 .eyebrow{color:#ffe3ad}
 .btn:not(.ghost):not(.pg-cover-play):not(.nafi-go):not(.nafi-lock):not(.nafi-read){background:var(--tc1);border-color:var(--tc1)}
-.ghost{border-color:color-mix(in srgb,var(--tc2) 45%,#fff);color:var(--tc1);background:#fff}
+.ghost{border-color:color-mix(in srgb,var(--tc2) 50%,#fff);color:var(--tc1);background:color-mix(in srgb,var(--tc2) 12%,#fff)}
 .ghost:hover{background:color-mix(in srgb,var(--tc2) 13%,#fff)}
 .subtopic-card:not(.tc-color){background:linear-gradient(140deg,color-mix(in srgb,var(--tc1) 8%,#fff),color-mix(in srgb,var(--tc2) 20%,#fff));border:1.5px solid color-mix(in srgb,var(--tc2) 45%,#fff);box-shadow:0 7px 0 color-mix(in srgb,var(--tc1) 15%,#fff),0 12px 20px rgba(40,20,80,.1);transition:transform .15s,filter .15s}
 .subtopic-card:not(.tc-color):hover{filter:brightness(1.03);transform:translateY(-2px)}
@@ -349,6 +352,17 @@ button.group-card:hover{box-shadow:0 12px 0 rgba(0,0,0,.16),0 22px 30px rgba(30,
 
 .nafi-lock{background:#43315f !important;border-color:#43315f !important;color:#ffe9a8 !important;box-shadow:inset 0 0 0 2px #ffffff26 !important}
 .nafi-lockchip{background:#160b2c4d;border-color:#ffffffa6;color:#fff}
+
+.share-wrap{background:linear-gradient(140deg,color-mix(in srgb,var(--tc1) 10%,#fff),color-mix(in srgb,var(--tc2) 20%,#fff));border-color:color-mix(in srgb,var(--tc2) 45%,#fff)}
+.share-notes{background:transparent}
+.share-note{background:linear-gradient(155deg,#fff 25%,color-mix(in srgb,var(--tc2) 17%,#fff));border-color:color-mix(in srgb,var(--tc2) 42%,#fff);box-shadow:0 6px 0 color-mix(in srgb,var(--tc1) 14%,#fff)}
+.share-note.read{background:linear-gradient(155deg,#f4fcf7,#d7f2e2);border-color:#8fd2ac;box-shadow:0 6px 0 #c6e9d5}
+.nafi-station{border-color:color-mix(in srgb,var(--tc2) 45%,#fff);background:linear-gradient(140deg,color-mix(in srgb,var(--tc1) 10%,#fff),color-mix(in srgb,var(--tc2) 20%,#fff))}
+.nafi-note{background:transparent}
+.share-game .ghost,.nafi-play .ghost,.nafi-game .ghost,.aspek-game-cover .ghost{background:#ffffff2b;border-color:#ffffffb3;color:#fff;box-shadow:none;font-weight:800}
+.share-game .ghost:hover,.nafi-play .ghost:hover,.nafi-game .ghost:hover,.aspek-game-cover .ghost:hover{background:#ffffff45}
+.nafi-tag,.share-wrap .nafi-tag,.nafi-stations .nafi-tag{background:color-mix(in srgb,var(--tc2) 20%,#fff);color:var(--tc1);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--tc2) 55%,#fff)}
+.nafi-tag.play,.share-wrap .nafi-tag.play,.nafi-stations .nafi-tag.play{background:#e6f7ec;color:#146c3c;box-shadow:inset 0 0 0 1.5px #b7e2c8}
 </style>
 <header><strong>Celik Kata Tugas Digital</strong><button class="btn ghost" id="home">Menu utama</button></header>
 <main id="app"></main><footer>Bahasa Melayu Tingkatan 2 · Prototaip pembelajaran</footer>
