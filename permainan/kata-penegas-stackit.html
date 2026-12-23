@@ -510,24 +510,41 @@ function sfxCorrect(streak){
 function sfxPhase(){ if (!soundOn || !ac) return; const t = ac.currentTime; [0, 5, 7, 12, 16].forEach((s, i) => tone(440 * Math.pow(2, s / 12), t + i * 0.085, 0.3, "triangle", 0.065)); }
 function sfxWin(){ if (!soundOn || !ac) return; const t = ac.currentTime; [0, 4, 7, 12, 16, 19, 24].forEach((s, i) => tone(523.25 * Math.pow(2, s / 12), t + i * 0.11, 0.4, "triangle", 0.07)); }
 
-/* BGM: gula-gula ceria (C major, laju sikit) */
-const STEP_MS = 128;
-const MEL = [
-  72,76,79,84, 79,76,84,79,
-  77,81,84,81, 74,79,77,74,
-  76,79,84,88, 84,79,76,79,
-  74,79,83,86, 79,76,72,0
+/* BGM: "lagu 3" — D major ~105 bpm, ceria & lembut (sama seperti Kayuhan Kapten Piko) */
+const STEP_MS = 142;
+const MELODI = [
+  69,0,74,74, 76,74,73,74,      /* D  */
+  71,0,74,78, 76,74,71,0,       /* Bm */
+  67,71,74,79, 78,74,71,74,     /* G  */
+  69,73,76,81, 79,76,73,76,     /* A  */
+  78,0,81,78, 76,74,76,78,      /* D  */
+  74,78,83,78, 81,78,74,0,      /* Bm */
+  83,81,79,74, 71,74,79,83,     /* G  */
+  81,79,76,73, 74,76,73,0       /* A  */
 ];
-const BASS = [48, 41, 48, 43];
+const BASS = [50,47,43,45, 50,47,43,45];
+const CHORD = [[0,4,7],[0,3,7],[0,4,7],[0,4,7]];   /* D, Bm, G, A */
 function bgmTick(){
   if (!isBgm || !soundOn || !ac) return;
-  const t = ac.currentTime + 0.02, step = seqStep % 32, beat = step % 8, bar = Math.floor(step / 8), n = MEL[step];
-  if (n){ tone(midi(n), t, 0.2, "triangle", 0.05); tone(midi(n + 12), t, 0.1, "sine", 0.014); }
-  if (beat === 0){ tone(midi(BASS[bar]), t, 0.42, "triangle", 0.075); tone(midi(BASS[bar] + 12), t, 0.8, "sine", 0.02); tone(midi(BASS[bar] + 16), t, 0.8, "sine", 0.015); }
-  if (beat === 4) tone(midi(BASS[bar] + 7), t, 0.24, "triangle", 0.04);
-  if (beat === 0 || beat === 4) kick(t, 0.1);
-  if (beat === 2 || beat === 6) noiseBurst(t, 0.06, "bandpass", 2400, 1100, 0.02);
-  if (beat % 2 === 1) noiseBurst(t, 0.025, "highpass", 7200, 9000, 0.012);
+  const t = ac.currentTime + 0.02;
+  const step = seqStep % 64, beat = step % 8, bar = Math.floor(step / 8);
+  const root = BASS[bar], ch = CHORD[bar % 4], n = MELODI[step];
+  if (n){
+    tone(midi(n), t, 0.26, "triangle", 0.055);
+    tone(midi(n - 12), t, 0.2, "sine", 0.02);
+    tone(midi(n), t + 0.22, 0.22, "sine", 0.015);      /* gema lembut */
+  }
+  if (beat === 0){
+    for (let i = 0; i < ch.length; i++) tone(midi(root + 12 + ch[i]), t, 1.05, "sine", 0.017);
+    tone(midi(root), t, 0.5, "triangle", 0.085);
+  }
+  if (beat === 2) tone(midi(root + 12 + ch[1]), t, 0.3, "sine", 0.022);
+  if (beat === 4) tone(midi(root + 12 + ch[2]), t, 0.34, "sine", 0.024);
+  if (beat === 6) tone(midi(root + 12 + ch[1]), t, 0.26, "sine", 0.02);
+  if (beat === 3 || beat === 7) tone(midi(root + 7), t, 0.18, "triangle", 0.032);
+  if (beat === 0) kick(t, 0.13); else if (beat === 4) kick(t, 0.1);
+  if (beat === 2 || beat === 6) noiseBurst(t, 0.08, "bandpass", 2200, 900, 0.026);
+  if (beat === 1 || beat === 3 || beat === 5 || beat === 7) noiseBurst(t, 0.03, "highpass", 7000, 9500, 0.011);
   seqStep++;
 }
 function startBGM(){ initAudio(); if (!ac || isBgm) return; isBgm = true; bgmTimer = setInterval(bgmTick, STEP_MS); }
