@@ -45,10 +45,19 @@ button{font-family:inherit}
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 40' preserveAspectRatio='none'%3E%3Cpath d='M0,26 Q90,6 180,26 Q270,46 360,26 Q450,6 540,26 Q630,46 720,26 L720,40 L0,40 Z' fill='%23d99b58'/%3E%3C/svg%3E")}
 
 /* ---------- bar atas ---------- */
-.topbar{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:760px;margin:0 auto;padding:14px 20px 0}
+.topbar{position:fixed;left:0;right:0;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:760px;margin:0 auto;padding:14px 20px 0}
 .brand{display:inline-flex;align-items:center;gap:6px;font-size:.64rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#fff;
   background:rgba(27,29,94,.4);padding:7px 12px;border-radius:999px}
 .brand .bstar{color:var(--gold)}
+.top-actions{display:flex;align-items:center;gap:8px}
+.menu-btn{display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 15px 0 11px;border-radius:999px;background:#fff;color:var(--ink);
+  font-family:var(--font-head);font-weight:800;font-size:.84rem;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;
+  box-shadow:0 4px 0 rgba(43,26,99,.35);transition:transform .1s, box-shadow .1s, filter .12s}
+.menu-btn:hover{filter:brightness(.97)}
+.menu-btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(43,26,99,.35)}
+.menu-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.notes-actions{margin-top:18px;display:flex;justify-content:center}
+.notes-home{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:.92rem;padding:11px 20px}
 .icon-btn{width:42px;height:42px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:1.02rem;cursor:pointer;
   display:grid;place-items:center;box-shadow:0 4px 0 rgba(43,26,99,.35);transition:transform .1s, box-shadow .1s}
 .icon-btn:hover{filter:brightness(.97)}
@@ -59,10 +68,33 @@ button{font-family:inherit}
 .icon-btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(43,26,99,.35)}
 
 /* ---------- kerangka ---------- */
-.app{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:14px 20px 80px}
-.screen{animation:screenIn .3s cubic-bezier(.2,1.2,.4,1) both}
+.app{position:relative;z-index:10}
+.screen{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow-y:auto;padding:168px 16px 26px;
+  background:rgba(10,22,64,.55);animation:screenIn .3s cubic-bezier(.2,1.2,.4,1) both}
+#screen-title{padding:82px 16px 26px;background:linear-gradient(180deg,rgba(10,24,70,.5),rgba(10,24,70,.62))}
+#screen-play{padding:172px 16px 26px;background:rgba(10,22,64,.6);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+#screen-done{padding:96px 16px 26px}
+#game{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+.hud-wrap{position:fixed;left:0;right:0;top:64px;z-index:20;display:flex;justify-content:center;padding:0 16px;pointer-events:none}
+.hud-wrap .hud{width:min(720px,100%);margin:0;background:rgba(14,24,62,.74);padding:9px 11px 10px;border-radius:18px;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.ride-ui{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:0 18px 20px;pointer-events:none}
+.ride-hint{max-width:50%;color:#fff;font-weight:800;font-size:.86rem;line-height:1.45;background:rgba(14,24,62,.5);padding:9px 13px;border-radius:14px;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.ride-hint b{color:#ffd257;letter-spacing:.04em}
+.ride-controls{display:flex;gap:10px;pointer-events:auto}
+.ride-btn{font-family:var(--font-head);font-weight:800;border:0;border-radius:50%;cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:none;
+  box-shadow:0 6px 0 rgba(0,0,0,.3), 0 12px 18px rgba(0,0,0,.2);transition:transform .08s, box-shadow .08s}
+.ride-btn.ped{width:92px;height:92px;font-size:.98rem;letter-spacing:.06em;color:#0b3a24;background:linear-gradient(180deg,#62e28f,#2ec27e)}
+.ride-btn.jmp{width:92px;height:92px;font-size:.92rem;letter-spacing:.06em;color:#452100;background:linear-gradient(180deg,#ffb64d,#ff8a16)}
+.ride-btn:active,.ride-btn.down{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.ride-btn:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.ride-msg{position:fixed;left:50%;top:150px;transform:translateX(-50%);z-index:24;background:#fff;border:3px solid var(--red);color:#7a1b20;
+  font-weight:800;padding:10px 16px;border-radius:14px;box-shadow:0 5px 0 rgba(169,42,47,.35);font-size:.95rem;text-align:center;max-width:88vw}
+.map-name,.map-sub{text-shadow:0 2px 4px rgba(8,16,48,.55)}
+@media (max-width:560px){.ride-ui{padding:0 12px 14px}.ride-btn.ped,.ride-btn.jmp{width:78px;height:78px;font-size:.84rem}
+  .ride-hint{font-size:.76rem;padding:7px 10px;max-width:46%}
+  .hud-wrap{top:58px;padding:0 12px}.hud-wrap .hud{padding:8px 9px 9px}}
 @keyframes screenIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
-#screen-title,#screen-play,#screen-phase,#screen-done{min-height:calc(100dvh - 128px);display:flex;flex-direction:column;justify-content:center}
+.play-card{width:100%;max-width:720px}
 
 /* ---------- butang ---------- */
 .btn{font-family:var(--font-head);font-weight:400;border:0;cursor:pointer;letter-spacing:.02em;transition:transform .1s, box-shadow .1s, filter .12s}
@@ -443,17 +475,27 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;letter
   </symbol>
 </svg>
 
-<div class="sky" aria-hidden="true">
-  <div class="sun"></div>
-  <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
-  <div class="trail"></div>
-</div>
+<canvas id="game" aria-hidden="true"></canvas>
 <canvas id="fx" aria-hidden="true"></canvas>
 
 <header class="topbar">
   <div class="brand"><span class="bstar">★</span> Celik Kata Tugas <span class="brand-2" aria-hidden="true">·</span> <span class="brand-2">Bahasa Melayu Tingkatan 2</span></div>
-  <button id="btn-sound" class="icon-btn" type="button" aria-label="Tutup bunyi" title="Bunyi"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="wave" d="M16 8.5c1.6 1.7 1.6 5.3 0 7M18.6 6c3 3 3 9 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="mute" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <div class="top-actions">
+    <a id="btn-menu" class="menu-btn" href="https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/" title="Kembali ke laman utama modul"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20h-6v-5.5H9V20H3z" fill="currentColor"/></svg><span>Menu</span></a>
+    <button id="btn-sound" class="icon-btn" type="button" aria-label="Tutup bunyi" title="Bunyi"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="wave" d="M16 8.5c1.6 1.7 1.6 5.3 0 7M18.6 6c3 3 3 9 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="mute" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
 </header>
+  <div id="hudWrap" class="hud-wrap" hidden>
+<div class="hud">
+      <div class="hud-left">
+        <span class="hud-phase" id="hud-phase">Fasa 1 · CUBA</span>
+        <span class="qcount" id="q-count">Soalan 1 / 10</span>
+      </div>
+      <div class="hud-right"><div class="score-chip" id="score-chip" title="Markah"><span class="star" aria-hidden="true">★</span><b id="marks">0</b></div></div>
+      <div class="track" id="track" role="progressbar" aria-label="Kemajuan kayuhan" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><span class="rider" id="rider" aria-hidden="true"><svg viewBox="0 0 120 70"><use href="#bike"/></svg></span></div>
+    </div>
+  </div>
+
 
 <main class="app">
 
@@ -466,7 +508,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;letter
       </div>
       <div class="hero-kicker"><svg viewBox="0 0 120 70" aria-hidden="true"><use href="#bike"/></svg>Kayuhan Kapten Piko</div>
       <h1 class="hero-title"><span class="t1">Kata Bantu</span><span class="t2">Ragam</span></h1>
-      <p class="hero-sub">Kayuh bersama Piko! Bezakan ragam daripada aspek.</p>
+      <p class="hero-sub">Kayuh basikal, elak halangan, dan jawab soalan di setiap checkpoint!</p>
       <div class="map" aria-label="Tiga fasa permainan">
         <div class="map-node on"><span class="map-dot">1</span><span class="map-name">CUBA</span><span class="map-sub">4 soalan</span></div>
         <span class="map-link" aria-hidden="true"></span>
@@ -497,14 +539,6 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;letter
 
   <!-- ===== SKRIN PERMAINAN ===== -->
   <section id="screen-play" class="screen" hidden>
-    <div class="hud">
-      <div class="hud-left">
-        <span class="hud-phase" id="hud-phase">Fasa 1 · CUBA</span>
-        <span class="qcount" id="q-count">Soalan 1 / 10</span>
-      </div>
-      <div class="hud-right"><div class="score-chip" id="score-chip" title="Markah"><span class="star" aria-hidden="true">★</span><b id="marks">0</b></div></div>
-      <div class="track" id="track" role="progressbar" aria-label="Kemajuan kayuhan" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><span class="rider" id="rider" aria-hidden="true"><svg viewBox="0 0 120 70"><use href="#bike"/></svg></span></div>
-    </div>
     <div class="card play-card" id="play-card">
       <div class="q-label" id="q-label"></div>
       <div id="q-body"></div>
@@ -529,13 +563,23 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;letter
       <button id="btn-replay" class="btn btn-primary" type="button">Main lagi</button>
       <div class="done-foot">
         <button id="btn-notes-done" class="link-btn" type="button">Nota ringkas</button>
-        <a id="btn-home" class="link-btn" href="https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20h-6v-5.5H9V20H3z" fill="currentColor"/></svg>Laman utama</a>
+        <a id="btn-home" class="link-btn" href="https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20h-6v-5.5H9V20H3z" fill="currentColor"/></svg>Menu utama</a>
       </div>
     </div>
   </section>
 </main>
 
 <!-- ===== MODAL MAKLUM BALAS ===== -->
+
+<div id="ride-msg" class="ride-msg" role="status" aria-live="polite" hidden></div>
+<div id="ride-ui" class="ride-ui" hidden>
+  <div class="ride-hint" id="ride-hint">Tahan <b>KAYUH</b> untuk laju · tekan <b>LOMPAT</b> untuk elak halangan</div>
+  <div class="ride-controls">
+    <button id="btn-pedal" class="ride-btn ped" type="button">KAYUH</button>
+    <button id="btn-jump" class="ride-btn jmp" type="button">LOMPAT</button>
+  </div>
+</div>
+
 <div id="modal" class="modal" hidden>
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-mascot" id="modal-mascot" aria-hidden="true"><svg viewBox="0 0 220 250"><use href="#piko"/></svg></div>
@@ -564,6 +608,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;letter
       <p>telah · sudah · akan · sedang · masih · belum · pernah</p>
     </div>
     <p class="notes-foot">Kedua-duanya hadir sebelum frasa — tidak boleh berdiri sendiri atau selepas frasa.</p>
+    <div class="notes-actions"><a class="btn btn-primary notes-home" href="https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20h-6v-5.5H9V20H3z" fill="currentColor"/></svg>Kembali ke menu utama</a></div>
   </div>
 </div>
 
@@ -618,18 +663,18 @@ function noiseBurst(when, dur, type, f0, f1, vol){
   src.start(when);
 }
 /* ---- Muzik latar: rentak arcade ceria (C major, 8 bar, 8 not kelapan/bar) ---- */
-const STEP_MS = 132;            /* ~114 bpm */
+const STEP_MS = 128;            /* ~117 bpm — lagu 2: G major, rentak kayuhan */
 const MELODY = [
-  76,79,84,79, 76,79,81,79,     /* C  */
-  74,79,83,79, 74,79,81,79,     /* G  */
-  76,81,84,81, 76,81,79,76,     /* Am */
-  77,81,84,81, 79,76,74,72,     /* F  */
-  76,79,84,79, 76,79,81,79,     /* C  */
-  79,83,86,83, 86,83,79,0,      /* G (naik) */
-  76,81,84,81, 76,81,79,76,     /* Am */
-  77,81,84,86, 84,81,79,74      /* F  */
+  74,76,79,74, 71,74,76,74,     /* G  */
+  78,81,86,81, 78,81,83,81,     /* D  */
+  76,79,83,79, 76,79,81,79,     /* Em */
+  76,79,84,79, 76,79,74,0,      /* C  */
+  71,74,79,74, 71,74,76,74,     /* G  */
+  81,78,86,81, 83,81,78,74,     /* D  */
+  76,79,83,79, 83,79,76,74,     /* Em */
+  76,79,84,86, 84,79,76,74      /* C  */
 ];
-const BASS = [48,43,45,41, 48,43,45,41];
+const BASS = [43,38,40,36, 43,38,40,36];
 
 function kick(t, vol){
   if (!ac) return null;
@@ -660,6 +705,11 @@ function bgmTick(){
   if (beat === 3) tone(midiHz(root + 7), t, 0.2, 'triangle', 0.045);
   if (beat === 4) tone(midiHz(root + 12), t, 0.24, 'triangle', 0.05);
   /* perkusi ringan */
+  /* loceng basikal: ding-ding di awal frasa */
+  if (beat === 0 && (bar === 0 || bar === 4)){
+    tone(2093, t, 0.14, 'sine', 0.05); tone(2093, t + 0.14, 0.2, 'sine', 0.04);
+    tone(3136, t, 0.09, 'sine', 0.018); tone(3136, t + 0.14, 0.12, 'sine', 0.014);
+  }
   if (beat === 0) kick(t, 0.15); else if (beat === 4) kick(t, 0.12);
   if (beat === 2 || beat === 6) noiseBurst(t, 0.09, 'bandpass', 2000, 800, 0.035);
   if (beat === 1 || beat === 3 || beat === 5 || beat === 7) noiseBurst(t, 0.035, 'highpass', 6500, 9500, 0.014);
@@ -975,6 +1025,10 @@ function showScreen(id){
   ['screen-title','screen-phase','screen-play','screen-done'].forEach(s => {
     document.getElementById(s).hidden = (s !== id);
   });
+  const riding = id === null;
+  const hud = $('#hudWrap'); if (hud) hud.hidden = !(riding || id === 'screen-play');
+  const rui = $('#ride-ui'); if (rui) rui.hidden = !riding;
+  if (riding) hideRideMsg();
   window.scrollTo(0, 0);
 }
 
@@ -985,7 +1039,7 @@ function updateHud(){
     const seg = segs[i]; seg.className = 'seg';
     const r = S.results[i];
     if (r) seg.classList.add(r.stars > 0 ? 'done' : 'miss');
-    if (i === S.idx && !$('#screen-play').hidden) seg.classList.add('now');
+    if (i === S.idx) seg.classList.add('now');
   }
   const rider = $('#rider'); if (rider) rider.style.left = ((S.idx + 0.5) * 10) + '%';
   $('#track').setAttribute('aria-valuenow', String(S.results.filter(Boolean).length));
@@ -1019,7 +1073,7 @@ function showPhaseIntro(p){
   setPhaseCard({
     kicker: `Fasa ${p + 1} daripada 3`, name: ph.name, tag: `${ph.tag} · ${ph.count} soalan`,
     brief: ph.brief, statsHTML: '', nextHTML: '',
-    btn: `Mula Fasa ${p + 1} ▸`, onGo: () => startPhase(p)
+    btn: `Kayuh Fasa ${p + 1} ▸`, onGo: () => startPhase(p)
   });
 }
 
@@ -1046,8 +1100,8 @@ function showPhaseSummary(p){
 
 function startPhase(p){
   S.phase = p; S.idx = STARTS[p]; S.wrong = 0; S.locked = false;
-  showScreen('screen-play');
-  renderQuestion();
+  hideModal(); hideToast(); updateHud();
+  resumeRide();
 }
 
 /* ---- toast ---- */
@@ -1250,7 +1304,7 @@ function openModal(good, q, mk, st){
   $('#modal-mascot').className = 'modal-mascot ' + (good ? 'happy' : 'sad');
   const endOfPhase = S.idx === 9 || QUESTIONS[S.idx + 1].phase !== q.phase;
   $('#btn-next').textContent = S.idx === 9 ? 'Lihat keputusan ▸'
-    : (endOfPhase ? 'Fasa seterusnya ▸' : 'Soalan seterusnya ▸');
+    : (endOfPhase ? 'Fasa seterusnya ▸' : 'Teruskan kayuhan ▸');
   $('#modal').hidden = false;
   setTimeout(() => { try { $('#btn-next').focus({ preventScroll: true }); } catch (e) {} }, 40);
 }
@@ -1264,8 +1318,8 @@ function nextQ(){
   const endOfPhase = QUESTIONS[S.idx + 1].phase !== q.phase;
   if (endOfPhase){ showPhaseSummary(q.phase); return; }
   S.idx++; S.wrong = 0; S.locked = false;
-  renderQuestion();
-  window.scrollTo(0, 0);
+  updateHud();
+  resumeRide();
 }
 
 /* ---- keputusan ---- */
@@ -1277,6 +1331,7 @@ function rankFor(m){
 }
 
 function showDone(){
+  if (typeof G !== 'undefined'){ G.paused = true; G.pedaling = false; G.speed = 0; }
   const total = S.marks;
   const r = rankFor(total);
   $('#final-score').textContent = total;
@@ -1305,18 +1360,465 @@ function showDone(){
 /* ---- aliran utama ---- */
 function startMission(){
   initAudio(); sfxClick(); stopVictory();
-  resetState(); updateHud();
+  resetState(); resetRide(); updateHud();
   startBGM();
   showScreen('screen-phase');
   showPhaseIntro(0);
 }
 function replay(){
   sfxClick(); stopVictory();
-  resetState(); updateHud();
+  resetState(); resetRide(); updateHud();
   startBGM();
   showScreen('screen-phase');
   showPhaseIntro(0);
 }
+
+
+/* =========================================================
+   8. ENJIN KAYUHAN — dunia 2D (canvas)
+   ========================================================= */
+const cv = document.getElementById('game');
+const gc = cv.getContext('2d');
+const V = { w: 0, h: 0, dpr: 1, gy: 0 };
+const CP = [];    /* checkpoint (10) */
+const OBS = [];   /* halangan di trek */
+const G = { dist: 0, speed: 0, base: 150, max: 345, h: 0, vh: 0, onGround: true, paused: true, pedaling: false,
+            stun: 0, camX: 0, time: 0, last: 0, flash: 0 };
+const CP_COL = ['#2f6fe0', '#7d54e8', '#f08c1a'];
+const CP_LAB = ['CUBA', 'FAHAM', 'TULIS'];
+let rideMsgTimer = 0;
+
+(function buildWorld(){
+  let seed = 11;
+  const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+  for (let k = 0; k < 10; k++){
+    const x = 760 + k * 1020;
+    CP.push({ x: x, k: k });
+    const from = k === 0 ? 320 : CP[k - 1].x + 260;
+    const to = x - 250;
+    const n = k === 0 ? 1 : 2;
+    for (let i = 0; i < n; i++){
+      const ox = from + (i + 0.5) * (to - from) / n + (rnd() * 50 - 25);
+      OBS.push({ x: ox, type: ((k + i) % 2) ? 'cone' : 'rock', hit: false });
+    }
+  }
+})();
+const TREES = (function(){
+  const t = []; let sd = 5;
+  const r = () => { sd = (sd * 9301 + 49297) % 233280; return sd / 233280; };
+  for (let x = 160; x < 12200; x += 240 + r() * 130) t.push({ x: x, s: 0.8 + r() * 0.55 });
+  return t;
+})();
+
+function sizeGame(){
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  V.w = cv.clientWidth || window.innerWidth;
+  V.h = cv.clientHeight || window.innerHeight;
+  V.dpr = dpr;
+  cv.width = Math.round(V.w * dpr); cv.height = Math.round(V.h * dpr);
+  gc.setTransform(dpr, 0, 0, dpr, 0, 0);
+  V.gy = Math.round(V.h * 0.74);
+}
+window.addEventListener('resize', sizeGame);
+
+/* ---- bunyi kecil enjin ---- */
+function sfxHop(){
+  if (!soundOn || !ac) return;
+  const t = ac.currentTime;
+  tone(520, t, 0.09, 'triangle', 0.05);
+  tone(790, t + 0.06, 0.1, 'triangle', 0.04);
+}
+function sfxBump(){
+  if (!soundOn || !ac) return;
+  const t = ac.currentTime;
+  tone(140, t, 0.16, 'sawtooth', 0.06);
+  noiseBurst(t, 0.12, 'lowpass', 600, 160, 0.07);
+}
+function sfxGate(){
+  if (!soundOn || !ac) return;
+  const t = ac.currentTime;
+  tone(784, t, 0.1, 'triangle', 0.05);
+  tone(988, t + 0.09, 0.12, 'triangle', 0.05);
+}
+
+/* ---- mesej atas trek ---- */
+function showRideMsg(txt){
+  const el = $('#ride-msg'); if (!el) return;
+  el.textContent = txt; el.hidden = false;
+  clearTimeout(rideMsgTimer);
+  rideMsgTimer = setTimeout(function(){ el.hidden = true; }, 1500);
+}
+function hideRideMsg(){ const el = $('#ride-msg'); if (el) el.hidden = true; }
+
+/* ---- kawalan ---- */
+function setPedal(on){
+  const ui = $('#ride-ui');
+  if (!ui || ui.hidden) { G.pedaling = false; return; }
+  G.pedaling = !!on;
+  const b = $('#btn-pedal'); if (b) b.classList.toggle('down', !!on);
+}
+function jump(){
+  if ($('#ride-ui').hidden || G.paused || !G.onGround) return;
+  G.onGround = false; G.vh = 690; sfxHop();
+}
+
+/* ---- aliran enjin ---- */
+function resetRide(){
+  G.dist = 0; G.speed = 0; G.h = 0; G.vh = 0; G.onGround = true; G.paused = true;
+  G.pedaling = false; G.stun = 0; G.flash = 0; G.camX = -V.w * 0.27;
+  for (const o of OBS) o.hit = false;
+  hideRideMsg(); setPedal(false);
+}
+function arriveCheckpoint(){
+  G.speed = 0; G.pedaling = false; G.stun = 0;
+  const b = $('#btn-pedal'); if (b) b.classList.remove('down');
+  hideRideMsg(); sfxGate();
+  showScreen('screen-play');
+  renderQuestion();
+}
+function resumeRide(){
+  hideModal(); hideToast();
+  showScreen(null);
+  G.paused = false; G.stun = 0; G.pedaling = false;
+}
+
+function stepRide(dt){
+  G.time += dt;
+  if (G.flash > 0) G.flash = Math.max(0, G.flash - dt * 2.2);
+  if (G.stun > 0) G.stun = Math.max(0, G.stun - dt);
+  const riding = !$('#ride-ui').hidden && !G.paused;
+  const target = (riding && G.stun <= 0) ? (G.pedaling ? G.max : G.base) : 0;
+  if (G.speed < target) G.speed = Math.min(target, G.speed + 640 * dt);
+  else if (G.speed > target) G.speed = Math.max(target, G.speed - 820 * dt);
+  if (riding && !G.onGround){
+    G.h += G.vh * dt; G.vh -= 2100 * dt;
+    if (G.h <= 0){ G.h = 0; G.vh = 0; G.onGround = true; }
+  }
+  if (riding && G.speed > 0){
+    const prev = G.dist;
+    G.dist += G.speed * dt;
+    if (G.onGround && G.h < 20){
+      for (const o of OBS){
+        if (o.hit || o.x <= prev - 30 || o.x > G.dist + 36) continue;
+        if (Math.abs(G.dist - o.x) < 28){
+          o.hit = true; G.speed = 0; G.stun = 0.55; G.flash = 1;
+          G.pedaling = false;
+          const b = $('#btn-pedal'); if (b) b.classList.remove('down');
+          sfxBump();
+          showRideMsg(o.type === 'rock' ? 'Aduh! Langgar batu. Kayuh lagi!' : 'Awas! Langgar kon. Kayuh lagi!');
+        }
+      }
+    }
+    if (S.idx <= 9 && G.dist >= CP[S.idx].x){
+      G.dist = CP[S.idx].x;
+      arriveCheckpoint();
+    }
+  }
+  G.camX = G.dist - V.w * 0.27;
+}
+
+/* ---- lukisan ---- */
+function rr(g, x, y, w, h, r){
+  g.beginPath();
+  g.moveTo(x + r, y);
+  g.arcTo(x + w, y, x + w, y + h, r);
+  g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r);
+  g.arcTo(x, y, x + w, y, r);
+  g.closePath();
+}
+function hillY(x, base, a1, f1, a2, f2){
+  return base - a1 * Math.sin(x / f1) - a2 * Math.sin(x / f2 + 1.4);
+}
+function drawSky(){
+  const g = gc, w = V.w, gy = V.gy;
+  const sky = g.createLinearGradient(0, 0, 0, gy);
+  sky.addColorStop(0, '#2f78d4'); sky.addColorStop(0.55, '#5faae9');
+  sky.addColorStop(0.86, '#a8d5ef'); sky.addColorStop(1, '#ffd9a4');
+  g.fillStyle = sky; g.fillRect(0, 0, w, gy);
+  const sx = w * 0.84, sy = Math.max(78, gy * 0.16), sr = 46;
+  const glow = g.createRadialGradient(sx, sy, 6, sx, sy, sr * 3.4);
+  glow.addColorStop(0, 'rgba(255,236,160,.95)'); glow.addColorStop(0.35, 'rgba(255,214,102,.42)'); glow.addColorStop(1, 'rgba(255,200,90,0)');
+  g.fillStyle = glow; g.beginPath(); g.arc(sx, sy, sr * 3.4, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#ffd257'; g.beginPath(); g.arc(sx, sy, sr, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#ffe89a'; g.beginPath(); g.arc(sx - 12, sy - 12, sr * 0.55, 0, Math.PI * 2); g.fill();
+  g.fillStyle = 'rgba(255,255,255,.9)';
+  const clouds = [[120, 96, 1], [560, 62, 0.72], [960, 130, 0.9], [1380, 82, 0.62], [1760, 118, 1.05]];
+  for (const c of clouds){
+    const span = 2100;
+    const cx = (((c[0] - G.camX * 0.12) % span) + span) % span - 160;
+    if (cx > w + 180 || cx < -180) continue;
+    const s = c[2];
+    const blob = function(ox, oy, rx, ry){ g.beginPath(); g.ellipse(cx + ox * s, c[1] + oy * s, rx * s, ry * s, 0, 0, Math.PI * 2); g.fill(); };
+    blob(0, 0, 54, 22); blob(40, -10, 38, 24); blob(-42, -4, 32, 20); blob(6, -16, 30, 20);
+  }
+}
+function drawHills(){
+  const g = gc, w = V.w, gy = V.gy;
+  const layers = [
+    { col: '#9fcfd6', base: gy - 54, a1: 46, f1: 520, a2: 22, f2: 210, par: 0.22 },
+    { col: '#7fc58f', base: gy - 16, a1: 30, f1: 360, a2: 16, f2: 150, par: 0.5 }
+  ];
+  for (const L of layers){
+    g.fillStyle = L.col; g.beginPath(); g.moveTo(0, gy + 6);
+    for (let x = 0; x <= w + 14; x += 14){
+      g.lineTo(x, hillY(x + G.camX * L.par, L.base, L.a1, L.f1, L.a2, L.f2));
+    }
+    g.lineTo(w + 14, gy + 6); g.closePath(); g.fill();
+  }
+}
+function drawTrees(){
+  const g = gc, w = V.w, gy = V.gy;
+  for (const t of TREES){
+    const x = t.x - G.camX * 0.86;
+    if (x < -80 || x > w + 80) continue;
+    let near = false;
+    for (const c of CP){ if (Math.abs(x - (c.x - G.camX)) < 150) { near = true; break; } }
+    if (near) continue;
+    const s = t.s, by = gy - 14;
+    g.fillStyle = '#8a5a3b'; rr(g, x - 5 * s, by - 58 * s, 10 * s, 58 * s, 4); g.fill();
+    g.fillStyle = '#3f9e5a'; g.beginPath(); g.arc(x, by - 78 * s, 30 * s, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#56b96e'; g.beginPath(); g.arc(x - 14 * s, by - 86 * s, 20 * s, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#6fcd85'; g.beginPath(); g.arc(x + 12 * s, by - 95 * s, 16 * s, 0, Math.PI * 2); g.fill();
+  }
+}
+function drawGround(){
+  const g = gc, w = V.w, h = V.h, gy = V.gy;
+  g.fillStyle = '#67bf6b'; g.fillRect(0, gy - 9, w, 9);
+  g.fillStyle = '#58a95a'; g.fillRect(0, gy - 4, w, 4);
+  /* permukaan trek (tempat tayar menapak) */
+  const surf = g.createLinearGradient(0, gy, 0, gy + 34);
+  surf.addColorStop(0, '#e2b271'); surf.addColorStop(1, '#cf9a58');
+  g.fillStyle = surf; g.fillRect(0, gy, w, 34);
+  g.fillStyle = 'rgba(255,244,214,.55)';
+  const off = (((-G.camX) % 220) + 220) % 220;
+  for (let x = off - 220; x < w + 60; x += 220){ rr(g, x, gy + 14, 84, 6, 3); g.fill(); }
+  /* cerun tanah di bawah trek */
+  const soil = g.createLinearGradient(0, gy + 34, 0, h);
+  soil.addColorStop(0, '#a96f39'); soil.addColorStop(1, '#7d4c22');
+  g.fillStyle = soil; g.fillRect(0, gy + 34, w, h - gy - 34);
+  g.fillStyle = 'rgba(60,30,10,.25)'; g.fillRect(0, gy + 34, w, 4);
+  g.fillStyle = 'rgba(255,220,170,.16)';
+  const off2 = (((-G.camX * 1.1) % 300) + 300) % 300;
+  for (let x = off2 - 300; x < w + 60; x += 300){
+    g.beginPath(); g.ellipse(x + 60, gy + 74, 44, 8, 0, 0, Math.PI * 2); g.fill();
+  }
+}
+function drawGates(){
+  const g = gc, w = V.w, gy = V.gy;
+  for (const c of CP){
+    const x = c.x - G.camX;
+    if (x < -150 || x > w + 150) continue;
+    const ph = QUESTIONS[c.k] ? QUESTIONS[c.k].phase : 0;
+    const reached = !!S.results[c.k];
+    const isNext = (c.k === S.idx) && !$('#ride-ui').hidden;
+    const H = 148;
+    g.fillStyle = '#6d4423'; rr(g, x - 62, gy - H, 13, H, 5); g.fill(); rr(g, x + 49, gy - H, 13, H, 5); g.fill();
+    g.fillStyle = '#8d5a30'; rr(g, x - 59, gy - H + 4, 5, H - 8, 2); g.fill(); rr(g, x + 52, gy - H + 4, 5, H - 8, 2); g.fill();
+    const bw = 124, bh = 46, bx = x - bw / 2, by = gy - H - 22;
+    g.fillStyle = reached ? '#2ec27e' : CP_COL[ph];
+    rr(g, bx, by, bw, bh, 12); g.fill();
+    g.fillStyle = 'rgba(0,0,0,.18)'; rr(g, bx, by + bh - 9, bw, 9, 5); g.fill();
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillStyle = '#fff';
+    g.font = '800 24px "Baloo 2", "Arial Rounded MT Bold", sans-serif';
+    g.fillText(reached ? '\u2713' : String(c.k + 1), x, by + bh / 2 + 2);
+    g.font = '800 13px "Baloo 2", "Arial Rounded MT Bold", sans-serif';
+    g.fillStyle = reached ? '#d7ffe9' : 'rgba(255,255,255,.95)';
+    g.fillText(CP_LAB[ph], x, by - 12);
+    if (isNext){
+      const bob = Math.sin(G.time * 5) * 7;
+      g.fillStyle = '#ffd257'; g.strokeStyle = 'rgba(0,0,0,.3)'; g.lineWidth = 3;
+      g.beginPath();
+      g.moveTo(x, by - 28 + bob); g.lineTo(x - 16, by - 52 + bob); g.lineTo(x + 16, by - 52 + bob);
+      g.closePath(); g.fill(); g.stroke();
+    }
+  }
+}
+function drawFinish(){
+  const g = gc, w = V.w, gy = V.gy;
+  const x = CP[9].x + 400 - G.camX;
+  if (x < -180 || x > w + 180) return;
+  const H = 168;
+  g.fillStyle = '#6d4423'; rr(g, x - 66, gy - H, 13, H, 5); g.fill(); rr(g, x + 53, gy - H, 13, H, 5); g.fill();
+  const bw = 150, bh = 44, bx = x - bw / 2, by = gy - H - 22;
+  g.fillStyle = '#fff'; rr(g, bx, by, bw, bh, 10); g.fill();
+  g.save(); rr(g, bx, by, bw, bh, 10); g.clip();
+  g.fillStyle = '#231a3f';
+  for (let i = 0; i < 6; i++) for (let j = 0; j < 2; j++){
+    if ((i + j) % 2 === 0) g.fillRect(bx + i * 25, by + j * 22, 25, 22);
+  }
+  g.restore();
+  g.fillStyle = '#fff';
+  g.font = '800 20px "Baloo 2", "Arial Rounded MT Bold", sans-serif';
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.strokeStyle = 'rgba(10,20,50,.85)'; g.lineWidth = 6; g.lineJoin = 'round';
+  g.strokeText('TAMAT', x, by + bh / 2 + 1);
+  g.fillText('TAMAT', x, by + bh / 2 + 1);
+}
+function drawObstacles(){
+  const g = gc, w = V.w, gy = V.gy;
+  for (const o of OBS){
+    const x = o.x - G.camX;
+    if (x < -60 || x > w + 60) continue;
+    g.fillStyle = 'rgba(0,0,0,.18)';
+    g.beginPath(); g.ellipse(x, gy + 6, 24, 6, 0, 0, Math.PI * 2); g.fill();
+    if (o.type === 'rock'){
+      g.fillStyle = '#8b8f9c'; g.strokeStyle = '#3c3f4d'; g.lineWidth = 3;
+      g.beginPath();
+      g.moveTo(x - 22, gy + 2); g.lineTo(x - 16, gy - 22); g.lineTo(x - 2, gy - 30);
+      g.lineTo(x + 12, gy - 24); g.lineTo(x + 22, gy + 2); g.closePath();
+      g.fill(); g.stroke();
+      g.strokeStyle = 'rgba(255,255,255,.4)'; g.lineWidth = 3;
+      g.beginPath(); g.moveTo(x - 12, gy - 20); g.lineTo(x - 2, gy - 25); g.stroke();
+    } else {
+      g.fillStyle = '#ff7a1f'; g.strokeStyle = '#5a2a00'; g.lineWidth = 3;
+      g.beginPath(); g.moveTo(x, gy - 40); g.lineTo(x + 19, gy + 2); g.lineTo(x - 19, gy + 2); g.closePath();
+      g.fill(); g.stroke();
+      g.fillStyle = '#fff'; g.fillRect(x - 11, gy - 16, 22, 7);
+    }
+  }
+}
+function drawBike(x, gyBase, lift, t){
+  const g = gc;
+  g.fillStyle = 'rgba(0,0,0,.2)';
+  const sh = 1 - Math.min(0.6, lift / 170);
+  g.beginPath(); g.ellipse(x, gyBase + 4, 46 * sh, 9 * sh, 0, 0, Math.PI * 2); g.fill();
+  g.save();
+  g.translate(x, gyBase - lift);
+  if (!G.onGround) g.rotate(Math.max(-0.2, Math.min(0.2, G.vh / 4200)));
+  const rot = G.dist / 23;
+  const stroke2 = function(col, wd){ g.strokeStyle = col; g.lineWidth = wd; g.lineJoin = 'round'; g.lineCap = 'round'; };
+  /* roda */
+  for (const dx of [-36, 36]){
+    g.save(); g.translate(dx, -23); g.rotate(rot);
+    stroke2('#231a3f', 6); g.beginPath(); g.arc(0, 0, 23, 0, Math.PI * 2); g.stroke();
+    stroke2('#cfe3ff', 2); g.beginPath(); g.arc(0, 0, 17, 0, Math.PI * 2); g.stroke();
+    stroke2('rgba(207,227,255,.85)', 2);
+    for (let i = 0; i < 6; i++){
+      const a = i * Math.PI / 3;
+      g.beginPath(); g.moveTo(Math.cos(a) * 4, Math.sin(a) * 4); g.lineTo(Math.cos(a) * 16, Math.sin(a) * 16); g.stroke();
+    }
+    g.fillStyle = '#ffb02e'; g.beginPath(); g.arc(0, 0, 4.5, 0, Math.PI * 2); g.fill();
+    g.restore();
+  }
+  /* rangka */
+  const frame = function(){
+    g.beginPath();
+    g.moveTo(-36, -23); g.lineTo(-16, -64); g.lineTo(28, -62); g.lineTo(-2, -26); g.closePath();
+    g.moveTo(-2, -26); g.lineTo(-16, -64);
+    g.moveTo(-2, -26); g.lineTo(28, -62);
+    g.moveTo(28, -62); g.lineTo(36, -23);
+    g.stroke();
+  };
+  stroke2('#231a3f', 9); frame();
+  stroke2('#ff5a1f', 5); frame();
+  /* stereng */
+  stroke2('#231a3f', 8); g.beginPath(); g.moveTo(28, -62); g.lineTo(32, -78); g.stroke();
+  stroke2('#231a3f', 8); g.beginPath(); g.moveTo(24, -79); g.lineTo(45, -76); g.stroke();
+  g.fillStyle = '#ffb02e'; g.beginPath(); g.arc(45, -76, 4.5, 0, Math.PI * 2); g.fill();
+  /* tempat duduk */
+  g.fillStyle = '#231a3f'; rr(g, -29, -70, 24, 8, 4); g.fill();
+  /* pedal */
+  const ca = G.dist / 16;
+  const px = -2 + Math.cos(ca) * 14, py = -26 + Math.sin(ca) * 14;
+  stroke2('#231a3f', 4); g.beginPath(); g.moveTo(px, py); g.lineTo(-2 - Math.cos(ca) * 14, -26 - Math.sin(ca) * 14); g.stroke();
+  g.fillStyle = '#231a3f'; g.beginPath(); g.arc(-2, -26, 6, 0, Math.PI * 2); g.fill();
+  /* kaki */
+  stroke2('#231a3f', 12); g.beginPath(); g.moveTo(-12, -74); g.lineTo(px, py); g.stroke();
+  stroke2('#ffb02e', 8); g.beginPath(); g.moveTo(-12, -74); g.lineTo(px, py); g.stroke();
+  /* badan */
+  const lean = Math.sin(t * 9) * (G.speed / 345) * 1.2;
+  g.save(); g.translate(-6, -98 + lean); g.rotate(-0.24);
+  g.fillStyle = '#231a3f'; g.beginPath(); g.ellipse(0, 0, 30, 36, 0, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#3fa4f5'; g.beginPath(); g.ellipse(0, 0, 26, 32, 0, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#fff3df'; g.beginPath(); g.ellipse(9, 5, 13, 21, 0.1, 0, Math.PI * 2); g.fill();
+  g.restore();
+  /* sirip ke stereng */
+  stroke2('#231a3f', 12); g.beginPath(); g.moveTo(2, -112 + lean); g.lineTo(28, -80); g.stroke();
+  stroke2('#3fa4f5', 7); g.beginPath(); g.moveTo(2, -112 + lean); g.lineTo(28, -80); g.stroke();
+  /* kepala */
+  const hx = 14, hy = -140 + lean;
+  g.fillStyle = '#231a3f'; g.beginPath(); g.arc(hx, hy, 23, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#3fa4f5'; g.beginPath(); g.arc(hx, hy, 20, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#fff3df'; g.beginPath(); g.ellipse(hx + 7, hy + 3, 13, 14, 0, 0, Math.PI * 2); g.fill();
+  /* paruh */
+  g.fillStyle = '#231a3f';
+  g.beginPath(); g.moveTo(hx + 8, hy - 2); g.lineTo(hx + 38, hy + 4); g.lineTo(hx + 9, hy + 11); g.closePath(); g.fill();
+  g.fillStyle = '#ffb02e';
+  g.beginPath(); g.moveTo(hx + 11, hy); g.lineTo(hx + 34, hy + 4); g.lineTo(hx + 12, hy + 8); g.closePath(); g.fill();
+  /* mata */
+  g.fillStyle = '#fff'; g.beginPath(); g.arc(hx + 11, hy - 7, 6.5, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#231a3f'; g.beginPath(); g.arc(hx + 13, hy - 7, 3.6, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#fff'; g.beginPath(); g.arc(hx + 14.4, hy - 8.4, 1.3, 0, Math.PI * 2); g.fill();
+  /* topi kapten */
+  g.strokeStyle = '#231a3f'; g.lineWidth = 4; g.lineJoin = 'round'; g.fillStyle = '#5b2dbe';
+  g.beginPath();
+  g.moveTo(hx - 21, hy - 8);
+  g.quadraticCurveTo(hx - 21, hy - 31, hx - 1, hy - 28);
+  g.quadraticCurveTo(hx + 14, hy - 26, hx + 17, hy - 10);
+  g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = '#ffd257'; g.beginPath(); g.arc(hx - 4, hy - 22, 4, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#231a3f';
+  g.beginPath(); g.moveTo(hx + 12, hy - 15); g.lineTo(hx + 34, hy - 11); g.lineTo(hx + 16, hy - 5); g.closePath(); g.fill();
+  /* skarf */
+  stroke2('#231a3f', 11); g.beginPath(); g.moveTo(hx - 15, hy + 20); g.lineTo(hx + 6, hy + 25); g.stroke();
+  stroke2('#fff3df', 7); g.beginPath(); g.moveTo(hx - 15, hy + 20); g.lineTo(hx + 6, hy + 25); g.stroke();
+  const tw = Math.sin(t * 11) * 6 + G.speed * 0.02;
+  const tail = function(){
+    g.beginPath(); g.moveTo(hx - 14, hy + 21);
+    g.quadraticCurveTo(hx - 30, hy + 14 + tw, hx - 44, hy + 24 + tw * 0.4);
+    g.quadraticCurveTo(hx - 52, hy + 30 + tw * 0.4, hx - 58, hy + 22 + tw * 0.3);
+    g.stroke();
+  };
+  stroke2('#231a3f', 11); tail();
+  stroke2('#fff3df', 7); tail();
+  g.restore();
+}
+function drawScene(t){
+  const g = gc;
+  g.clearRect(0, 0, V.w, V.h);
+  g.save();
+  if (G.flash > 0){
+    const k = G.flash * 7;
+    g.translate((Math.random() - 0.5) * k, (Math.random() - 0.5) * k);
+  }
+  drawSky(); drawHills(); drawTrees(); drawGates(); drawFinish(); drawGround(); drawObstacles();
+  drawBike(V.w * 0.27, V.gy, G.h, t);
+  g.restore();
+}
+
+let rafLast = 0;
+function loop(now){
+  const dt = rafLast ? Math.min(0.05, (now - rafLast) / 1000) : 0;
+  rafLast = now;
+  stepRide(dt);
+  drawScene(G.time);
+  requestAnimationFrame(loop);
+}
+
+/* ---- kawalan sentuh / tetikus ---- */
+(function bindRide(){
+  const ped = $('#btn-pedal'), jmp = $('#btn-jump');
+  if (ped){
+    const on = e => { e.preventDefault(); setPedal(true); };
+    const off = e => { e.preventDefault(); setPedal(false); };
+    ped.addEventListener('pointerdown', on);
+    ped.addEventListener('pointerup', off);
+    ped.addEventListener('pointercancel', off);
+    ped.addEventListener('pointerleave', off);
+    ped.addEventListener('contextmenu', e => e.preventDefault());
+  }
+  if (jmp){
+    jmp.addEventListener('pointerdown', e => { e.preventDefault(); jmp.classList.add('down'); jump(); });
+    const up = () => jmp.classList.remove('down');
+    jmp.addEventListener('pointerup', up); jmp.addEventListener('pointercancel', up); jmp.addEventListener('pointerleave', up);
+    jmp.addEventListener('contextmenu', e => e.preventDefault());
+  }
+})();
+
+sizeGame(); resetRide();
+requestAnimationFrame(function(t){ rafLast = t; requestAnimationFrame(loop); });
 
 /* =========================================================
    7. PERISTIWA
@@ -1337,8 +1839,15 @@ $('#btn-notes-done').addEventListener('click', () => { sfxClick(); openNotes(); 
 $('#btn-notes-close').addEventListener('click', () => { sfxClick(); closeNotes(); });
 $('#notes').addEventListener('click', e => { if (e.target === $('#notes')) closeNotes(); });
 
+document.addEventListener('keyup', e => { if (e.code === 'Space') setPedal(false); });
+
 document.addEventListener('keydown', e => {
   if (e.defaultPrevented) return;
+  if (!$('#ride-ui').hidden){
+    if (e.code === 'Space'){ e.preventDefault(); if (!e.repeat) setPedal(true); }
+    else if (e.code === 'ArrowUp' || e.code === 'KeyW'){ e.preventDefault(); jump(); }
+    return;
+  }
   if (!$('#notes').hidden){ if (e.key === 'Escape') closeNotes(); return; }
   if (!$('#modal').hidden){
     if (e.key === 'Enter' || e.key === ' '){
@@ -1359,6 +1868,8 @@ document.addEventListener('keydown', e => {
     if (sb && !sb.disabled && document.activeElement !== sb) sb.click();
   }
 });
+
+showScreen('screen-title');
 </script>
 </body>
 </html>
