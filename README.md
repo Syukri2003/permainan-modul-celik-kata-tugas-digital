@@ -5,6 +5,13 @@ Laman modul pembelajaran **Bahasa Melayu Tingkatan 2 — Celik Kata Tugas** bers
 - **Laman modul:** https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/
 - **Permainan mini — Kata Bantu Ragam:** https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-bantu-ragam.html
 
+## Senarai permainan
+
+| Topik | Permainan | Pautan |
+|---|---|---|
+| Kata Bantu — **Ragam** | Misi Kapten Piko: Kata Bantu Ragam | [permainan/kata-bantu-ragam.html](permainan/kata-bantu-ragam.html) · [Main](https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-bantu-ragam.html) |
+| Kata Bantu — **Aspek** | Misi Merentas Masa | https://piko-misi-merentas-masa.stormysandpiper8.chatgpt.site/ (hos luar; dipaut dari halaman Aspek dalam modul) |
+
 ## Struktur fail
 
 ```
