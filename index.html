@@ -275,7 +275,7 @@ const groups=[
 const topics={
  "Kata Bantu":[["Aspek","sedang","Menunjukkan perbuatan yang berlangsung.","Piko sedang membaca."],["Ragam","mesti","Menunjukkan keperluan.","Penunggang basikal mesti memakai topi keledar."]],
  "Kata Penguat":[["Hadapan","terlalu","Hadir sebelum kata adjektif.","Baju itu terlalu besar."],["Belakang","sekali","Hadir selepas kata adjektif.","Rumah itu cantik sekali."],["Bebas","sangat","Boleh hadir sebelum atau selepas kata adjektif.","Bilik darjah itu sangat bersih."]],
- "Kata Penegas":[["Partikel","-lah","Menegaskan bahagian yang diberikan tumpuan.","Dialah ketua kumpulan itu."]],
+ "Kata Penegas":[["Partikel","-kah","Partikel penegas -kah, -tah, -lah. Hanya berlaku apabila bahagian yang ditegaskan didepankan; semuanya bentuk pascafrasa.","Siapakah majikan kamu itu?"],["Penegas Bebas","juga","Kata penegas bebas: juga, jua, pun, sahaja, lagi, memang, hanya. Kedudukannya bebas — dalam subjek atau predikat.","Hanya dia sahabat karib saya."]],
  "Kata Arah":[["Kedudukan","hadapan","Menunjukkan kedudukan relatif.","Bas itu berhenti di hadapan sekolah."]],
  "Kata Bilangan":[["Tentu","dua","Menunjukkan jumlah yang tepat.","Dua murid membawa kamus."],["Tak tentu","beberapa","Menunjukkan jumlah yang tidak dinyatakan dengan tepat.","Beberapa murid membawa kamus."]],
  "Kata Adverba":[["Kekerapan","kadang-kadang","Menerangkan kekerapan sesuatu perbuatan.","Piko kadang-kadang berjalan kaki ke sekolah."]],
@@ -830,7 +830,18 @@ function topic(i,name){
  const grid=add(app,"div","grid");
  if(pairs[name]) pairs[name].forEach(item=>subtopicLink(grid,item.words.join(" / "),()=>pair(i,name,item)));
  else topics[name].forEach(item=>subtopicLink(grid,item[0],()=>readTopic(i,name,item)));
-
+ if(name==="Kata Penegas"){
+  const cover=add(app,"section","pg-cover");
+  const art2=add(cover,"div","pg-cover-art");
+  const img2=add(art2,"img");img2.src="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280"><defs><radialGradient id="b" cx="35%" cy="30%"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#bfe9ff" stop-opacity=".55"/><stop offset="1" stop-color="#b48cff" stop-opacity=".35"/></radialGradient></defs><rect width="280" height="280" rx="44" fill="#4a2a8f"/><circle cx="88" cy="98" r="52" fill="url(#b)" stroke="#fff" stroke-opacity=".85" stroke-width="3"/><circle cx="196" cy="64" r="33" fill="url(#b)" stroke="#fff" stroke-opacity=".85" stroke-width="3"/><circle cx="180" cy="176" r="58" fill="url(#b)" stroke="#fff" stroke-opacity=".85" stroke-width="3"/><circle cx="66" cy="198" r="25" fill="url(#b)" stroke="#fff" stroke-opacity=".7" stroke-width="2.5"/><text x="88" y="108" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#1d3f6e" text-anchor="middle">-kah</text><text x="196" y="73" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#1d3f6e" text-anchor="middle">-lah</text><text x="180" y="190" font-family="Arial,sans-serif" font-size="38" font-weight="700" fill="#1d3f6e" text-anchor="middle">? </text></svg>');img2.alt="Gelembung sabun: -kah, -lah dan tanda soal";
+  const copy=add(cover,"div","pg-cover-copy");
+  add(copy,"p","pg-cover-kicker","Permainan Kata Penegas");
+  add(copy,"h2","","Misi Penegas: Gelembung Sabun");
+  add(copy,"p","","Tap gelembung sabun yang betul: partikel -kah, -tah, -lah dan kata penegas bebas. 14 soalan, 3 fasa.");
+  const act2=add(copy,"div","buttons");
+  const go2=add(act2,"a","btn pg-cover-play","▶ Main permainan ↗");go2.href="https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-penegas-gelembung.html";go2.target="_blank";go2.rel="noopener noreferrer";
+  button(act2,"← Kembali",()=>group(i),"btn ghost");
+ }
 }
 function bread(i,name){crumbs(["Menu utama",home],[groups[i].name,()=>group(i)],[name,()=>topic(i,name)])}
 function readTopic(i,name,item){
@@ -860,25 +871,25 @@ function readTopic(i,name,item){
   button(actions,"Latihan Faham →",()=>studyGame(i,name,soloExercise(word,note),art),"btn ghost");
   return;
  }
- if(name==="Kata Penegas" && bantuPosters["Kata Penegas I"] && bantuPosters["Kata Penegas II"]){
-  start(word,note,name);
-  bread(i,name);
-  const figs=[
-   ["Kata Penegas I","Infografik Kata Penegas (i): partikel -kah, -tah, -lah berserta contoh ayat."],
-   ["Kata Penegas II","Infografik Kata Penegas (ii): juga, jua, pun, sahaja, lagi, memang, hanya berserta contoh ayat."]
-  ];
-  figs.forEach(function(f){
+ if(name==="Kata Penegas"){
+  const isPartikel=item[0].indexOf("Partikel")===0;
+  const pKey=isPartikel?"Kata Penegas I":"Kata Penegas II";
+  if(bantuPosters[pKey]){
+   start(word,note,name);
+   bread(i,name);
    const poster=add(app,"figure","bantu-poster");
    const image=add(poster,"img");
-   image.src=bantuPosters[f[0]];
-   image.alt=f[1];
-  });
-  const actions=add(app,"div","buttons");
-  button(actions,"Mula permainan Faham →",()=>studyGame(i,name,soloExercise(word,note),art));
-  button(actions,"← Kembali",()=>topic(i,name),"btn ghost");
-  return;
+   image.src=bantuPosters[pKey];
+   image.alt=isPartikel?"Infografik Kata Penegas (i): partikel -kah, -tah, -lah berserta contoh ayat.":"Infografik Kata Penegas (ii): juga, jua, pun, sahaja, lagi, memang, hanya berserta contoh ayat.";
+   const actions=add(app,"div","buttons");
+   const gp=add(actions,"a","btn pg-cover-play","▶ Main Permainan Penegas ↗");gp.href="https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-penegas-gelembung.html";gp.target="_blank";gp.rel="noopener noreferrer";
+   const exWord=topicExercises[word]?word:"-lah";
+   button(actions,"Latihan Faham →",()=>studyGame(i,name,soloExercise(exWord,note),art),"btn ghost");
+   button(actions,"← Kembali",()=>topic(i,name),"btn ghost");
+   return;
+  }
  }
- openStudy(i,name,word,note,example,art,()=>studyGame(i,name,soloExercise(word,note),art));
+openStudy(i,name,word,note,example,art,()=>studyGame(i,name,soloExercise(word,note),art));
 }
 function pair(i,name,item){start(item.words.join(" / "),"Baca kedua-dua contoh dan perhatikan perbezaan penggunaan.","Perbandingan kata tugas");bread(i,name);const grid=add(app,"div","grid compare");item.words.forEach((word,j)=>{const card=add(grid,"article","tile");add(card,"h2","",word);add(card,"p","example",item.ex[j]);add(card,"h3","","Nota penggunaan");add(card,"p","",item.notes[j])});button(app,"Mula latihan Faham →",()=>play(i,name,item,0))}
 const cockpitQuestions = [
