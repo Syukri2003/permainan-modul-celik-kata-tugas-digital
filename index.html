@@ -538,6 +538,22 @@ function nafiMenu(i){
    add(card,"strong","subtopic-name",word);
    const arrow=add(card,"span","subtopic-arrow","→");arrow.setAttribute("aria-hidden","true");
  });
+
+ const games=[
+  {art:'<svg xmlns="http://www.w3.org/2000/svg" width="280" height="280" viewBox="0 0 280 280"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9b5"/><stop offset="1" stop-color="#ff9e7a"/></linearGradient></defs><rect width="280" height="280" rx="44" fill="url(#bg)"/><g font-family="Arial,sans-serif" font-weight="700" text-anchor="middle"><rect x="132" y="112" width="16" height="124" rx="6" fill="#a9682f"/><rect x="80" y="228" width="120" height="18" rx="9" fill="#7a4519"/><rect x="26" y="94" width="228" height="14" rx="7" fill="#c9853f" transform="rotate(-7 140 101)"/><circle cx="140" cy="98" r="13" fill="#ffd980" stroke="#c9853f" stroke-width="4"/><line x1="34" y1="118" x2="34" y2="166" stroke="#9a6a2e" stroke-width="4" stroke-dasharray="8 6"/><line x1="246" y1="86" x2="246" y2="162" stroke="#9a6a2e" stroke-width="4" stroke-dasharray="8 6"/><rect x="40" y="120" width="88" height="24" rx="12" fill="#1fa869"/><text x="84" y="138" font-size="15" fill="#fff">TEPAT</text><rect x="152" y="112" width="88" height="24" rx="12" fill="#d93b45"/><text x="196" y="130" font-size="15" fill="#fff">SALAH</text><path d="M34 164 h100 a50 34 0 0 1 -100 0 z" fill="#f1c274" stroke="#fff" stroke-width="5"/><path d="M146 160 h100 a50 34 0 0 1 -100 0 z" fill="#f1c274" stroke="#fff" stroke-width="5"/><rect x="52" y="140" width="64" height="40" rx="10" fill="#fffdf5" stroke="#e2c79c" stroke-width="3"/><text x="84" y="167" font-size="17" fill="#3a2a52">bukan</text></g></svg>',alt:"Dacing dua dulang TEPAT dan SALAH dengan kad ayat mengandungi bukan",title:"Misi Nafi: Dacing Nafi",desc:"Fokus BUKAN — seret kad ayat ke dulang TEPAT atau SALAH dan dacing akan miring! 14 soalan, 3 fasa.",href:"https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-nafi-bukan-dacing.html"},
+  {art:'<svg xmlns="http://www.w3.org/2000/svg" width="280" height="280" viewBox="0 0 280 280"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfeaff"/><stop offset="1" stop-color="#1d86b3"/></linearGradient></defs><rect width="280" height="280" rx="44" fill="url(#bg)"/><g font-family="Arial,sans-serif" font-weight="700" text-anchor="middle"><path d="M0 214 q36 -16 72 0 t72 0 t72 0 t64 0 V280 H0z" fill="#0f6f96" opacity=".55"/><rect x="48" y="34" width="184" height="48" rx="24" fill="#fff" stroke="#cfe9f5" stroke-width="4"/><text x="140" y="66" font-size="24" fill="#1f3557">tidak</text><ellipse cx="108" cy="134" rx="58" ry="26" fill="#ffe2a8" stroke="#fff" stroke-width="5"/><path d="M162 134 l30 -20 v40 z" fill="#f2a23c"/><circle cx="72" cy="128" r="5" fill="#2b1d0e"/><text x="106" y="141" font-size="18" fill="#3a2a10">benar</text><ellipse cx="176" cy="196" rx="60" ry="26" fill="#c8b6ff" stroke="#fff" stroke-width="5"/><path d="M112 196 l-30 -20 v40 z" fill="#8d74d8"/><circle cx="222" cy="190" r="5" fill="#2b1d0e"/><text x="170" y="203" font-size="18" fill="#33206a">ke sawah</text><path d="M34 252 L92 218" stroke="#b07a3f" stroke-width="9" stroke-linecap="round"/><path d="M92 218 q18 12 26 28" fill="none" stroke="#fffbe6" stroke-width="4" stroke-dasharray="6 5"/><circle cx="120" cy="248" r="7" fill="none" stroke="#ffe06a" stroke-width="4"/></g></svg>',alt:"Ikan-ikan membawa frasa dengan joran dan mata kali",title:"Misi Nafi: Pancing Nafi",desc:"Fokus TIDAK — pancing ikan yang membawa frasa atau perkataan yang betul untuk “tidak”. 14 soalan, 3 fasa.",href:"https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-nafi-tidak-pancing.html"}
+ ];
+ games.forEach(g=>{
+  const cover=add(app,"section","pg-cover");
+  const art2=add(cover,"div","pg-cover-art");
+  const img2=add(art2,"img");img2.src="data:image/svg+xml,"+encodeURIComponent(g.art);img2.alt=g.alt;
+  const copy=add(cover,"div","pg-cover-copy");
+  add(copy,"p","pg-cover-kicker","Permainan Kata Nafi");
+  add(copy,"h2","",g.title);
+  add(copy,"p","",g.desc);
+  const act2=add(copy,"div","buttons");
+  const go2=add(act2,"a","btn pg-cover-play","▶ Main permainan ↗");go2.href=g.href;go2.target="_blank";go2.rel="noopener noreferrer";
+ });
 }
 function readNafi(i,index){
  const item=pairs["Kata Nafi"][0], word=item.words[index];
@@ -550,6 +566,8 @@ function readNafi(i,index){
   image.src=bantuPosters[pKey];
   image.alt=index?"Infografik Kata Nafi (tidak): menafikan frasa kerja & frasa adjektif berserta contoh ayat.":"Infografik Kata Nafi (bukan): menafikan frasa nama & frasa sendi nama berserta contoh ayat.";
   const actions=add(app,"div","buttons");
+  const nafiGameHref=index?"https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-nafi-tidak-pancing.html":"https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-nafi-bukan-dacing.html";
+  const nafiGameGo=add(actions,"a","btn pg-cover-play",index?"▶ Main Permainan: Pancing Nafi ↗":"▶ Main Permainan: Dacing Nafi ↗");nafiGameGo.href=nafiGameHref;nafiGameGo.target="_blank";nafiGameGo.rel="noopener noreferrer";
   button(actions,"Latihan Faham →",()=>nafiGame(i,item),"btn ghost");
   button(actions,"Lihat nota "+item.words[1-index]+" →",()=>readNafi(i,1-index),"btn ghost");
   button(actions,"← Kembali",()=>nafiMenu(i),"btn ghost");

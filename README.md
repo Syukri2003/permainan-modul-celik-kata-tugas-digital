@@ -15,7 +15,8 @@ Setiap topik ada **permainan dengan konsep berbeza** (satu konsep = satu topik; 
 | Kata Bantu — **Aspek** | Misi Merentas Masa (hos luar) | — | https://piko-misi-merentas-masa.stormysandpiper8.chatgpt.site/ |
 | Kata Penguat | Misi Penguat: Kolam Lili (katak Piko melompat ke daun lili jawapan) | [permainan/kata-penguat-kolam-lili.html](permainan/kata-penguat-kolam-lili.html) | [Main](https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-penguat-kolam-lili.html) |
 | Kata Penegas | Misi Penegas: Stack It! (4 jubin jawapan → menara gula-gula) | [permainan/kata-penegas-stackit.html](permainan/kata-penegas-stackit.html) | [Main](https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-penegas-stackit.html) |
-| Kata Nafi | *belum ada* | — | — |
+| Kata Nafi — **Bukan** | Misi Nafi: Dacing Nafi (seret kad ayat ke dulang TEPAT/SALAH, dacing miring) | [permainan/kata-nafi-bukan-dacing.html](permainan/kata-nafi-bukan-dacing.html) | [Main](https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-nafi-bukan-dacing.html) |
+| Kata Nafi — **Tidak** | Misi Nafi: Pancing Nafi (pancing ikan yang membawa frasa / perkataan betul untuk “tidak”) | [permainan/kata-nafi-tidak-pancing.html](permainan/kata-nafi-tidak-pancing.html) | [Main](https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-nafi-tidak-pancing.html) |
 | Kata Pemeri | *belum ada* | — | — |
 | Kata Sendi Nama | *belum ada* | — | — |
 | Kata Arah | *belum ada* | — | — |
@@ -31,6 +32,8 @@ permainan/
   kata-bantu-ragam.html           <- Kayuhan Kapten Piko (Kata Bantu Ragam)
   kata-penguat-kolam-lili.html    <- Kolam Lili (Kata Penguat)
   kata-penegas-stackit.html       <- Stack It! (Kata Penegas)
+  kata-nafi-bukan-dacing.html     <- Dacing Nafi (Kata Nafi — Bukan)
+  kata-nafi-tidak-pancing.html    <- Pancing Nafi (Kata Nafi — Tidak)
   (letak fail game baharu di sini — satu topik, satu konsep)
 README.md
 .nojekyll
