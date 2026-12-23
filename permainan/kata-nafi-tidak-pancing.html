@@ -107,7 +107,7 @@ h1,h2,h3,.btn,.phase-name{font-family:var(--font-head)}
 
 /* ---------- papan permainan ---------- */
 .board{overflow:hidden;padding:0;width:100%;max-width:760px;margin:0 auto}
-.scene{position:relative;overflow:hidden;width:100%;height:clamp(500px,64vh,570px);
+.scene{position:relative;overflow:hidden;width:100%;height:auto;min-height:clamp(520px,66vh,580px);display:flex;flex-direction:column;
   background:linear-gradient(180deg,#b9edff 0%,#8fdcf6 22%,#57c6e6 38%,#2497c2 62%,#0e6d94 100%)}
 .scene::before{content:"";position:absolute;left:0;right:0;top:0;height:34%;z-index:1;pointer-events:none;
   background:radial-gradient(60% 100% at 18% 6%, rgba(255,255,255,.85) 0 32%, transparent 34%),radial-gradient(50% 90% at 78% 2%, rgba(255,255,255,.75) 0 30%, transparent 32%)}
@@ -117,15 +117,20 @@ h1,h2,h3,.btn,.phase-name{font-family:var(--font-head)}
 .w2{right:5%;bottom:9%;font-size:clamp(22px,4.6vw,32px)}
 
 /* soalan */
-.qwrap{position:absolute;z-index:7;left:50%;top:16px;transform:translateX(-50%);width:min(88%,470px);background:#fffdf5;border:4px solid #fff;border-radius:20px;padding:12px 18px 12px;text-align:center;box-shadow:0 7px 0 #bcd9ea,0 14px 20px rgba(10,50,80,.24)}
-.qwrap .ask{font-family:var(--font-head);font-weight:700;font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:#5c86a3;margin-bottom:4px}
+.qwrap{position:relative;z-index:7;width:min(92%,480px);margin:14px auto 0;background:#fffdf5;border:4px solid #fff;border-radius:20px;padding:12px 16px 10px;text-align:center;box-shadow:0 7px 0 #bcd9ea,0 14px 20px rgba(10,50,80,.24)}
+.qwrap .ask{font-family:var(--font-head);font-weight:700;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;color:#2f6288;margin-bottom:5px}
+.qwrap .qtext.eq{display:flex;align-items:center;justify-content:center;gap:10px}
+.nfchip{display:inline-flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:clamp(1.25rem,3.6vw,1.6rem);color:#fff;background:linear-gradient(180deg,#ff9a4d,#f0701a);padding:4px 16px;border-radius:14px;box-shadow:0 4px 0 #a34e00}
+.nfchip.bukan{background:linear-gradient(180deg,#7a3fd0,#5a28b0);box-shadow:0 4px 0 #3a1780}
+.plus{font-family:var(--font-head);font-weight:800;font-size:1.5rem;color:#3f7194}
+.slot{display:inline-grid;place-items:center;min-width:58px;height:46px;padding:0 12px;border-radius:14px;border:3px dashed #d98d00;color:#a35c00;font-family:var(--font-head);font-weight:800;font-size:1.45rem;background:#fff5cc;animation:blink 1.4s ease-in-out infinite}
 .qtext{font-family:var(--font-head);font-weight:800;font-size:clamp(1.02rem,2.9vw,1.28rem);line-height:1.38;color:#1f3557}
 .blank{display:inline-block;min-width:62px;border-bottom:4px dashed #f0a800;color:#c47a00;text-align:center;letter-spacing:2px;animation:blink 1.4s ease-in-out infinite}
 @keyframes blink{50%{opacity:.5}}
 
 /* sekolah ikan */
-.school{position:absolute;z-index:6;left:0;right:0;top:29%;display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,2.4vw,20px);padding:0 clamp(16px,5vw,54px) 0 clamp(12px,4vw,44px)}
-.fish{position:relative;display:flex;align-items:center;justify-content:center;height:clamp(68px,13vw,94px);border:0;background:transparent;padding:0;cursor:pointer;touch-action:manipulation;
+.school{position:relative;z-index:6;flex:0 0 auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,2vw,16px);margin:clamp(16px,3.2vh,24px) 0 0;padding:0 clamp(16px,5vw,54px) 0 clamp(12px,4vw,44px)}
+.fish{position:relative;display:flex;align-items:center;justify-content:center;height:clamp(64px,10vw,86px);border:0;background:transparent;padding:0;cursor:pointer;touch-action:manipulation;
   color:#e8931f;--fishbg:#fff4d8;animation:swim 3.8s ease-in-out infinite;transition:transform .35s cubic-bezier(.3,1.4,.45,1),opacity .35s,filter .3s;filter:drop-shadow(0 6px 0 rgba(8,50,80,.22))}
 .fish:nth-child(1){animation-delay:-.3s}
 .fish:nth-child(2){animation-delay:-1.1s;color:#2fae7e;--fishbg:#e6fff3}
@@ -137,7 +142,8 @@ h1,h2,h3,.btn,.phase-name{font-family:var(--font-head)}
 .fish .art .ff{fill:currentColor}
 .fish .art .fh{stroke:currentColor}
 .fish .body{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;text-align:center;width:100%;height:100%;
-  font-family:var(--font-head);font-weight:800;font-size:clamp(.86rem,2.3vw,1.02rem);line-height:1.16;color:#3a2a10;padding:0 6% 0 26%}
+  font-family:var(--font-head);font-weight:800;font-size:clamp(.92rem,2.4vw,1.08rem);line-height:1.14;color:#3a2a10;padding:0 6% 0 26%}
+.fish .num{position:absolute;z-index:3;left:4px;top:-8px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-family:var(--font-head);font-weight:800;font-size:1rem;color:#fff;background:#1f7fa8;border:3px solid #fff;box-shadow:0 3px 0 rgba(6,50,80,.3)}
 .fish:hover{filter:drop-shadow(0 8px 0 rgba(8,50,80,.22)) brightness(1.05)}
 .fish.hooked{animation:none;transform:translate(-14px,-34px) scale(1.06) rotate(-11deg);z-index:9;filter:drop-shadow(0 0 10px rgba(255,236,150,.95))}
 .fish.caught{animation:none;transition:transform .55s cubic-bezier(.4,0,.6,1),opacity .55s;transform:translate(-30vw,24vh) scale(.35) rotate(-24deg);opacity:0;pointer-events:none}
@@ -148,11 +154,12 @@ h1,h2,h3,.btn,.phase-name{font-family:var(--font-head)}
 @keyframes revealPulse{from{transform:translate(-6px,-14px) scale(1)}to{transform:translate(-6px,-18px) scale(1.04)}}
 
 /* bot & joran */
-.boatwrap{position:absolute;left:2%;bottom:8px;width:clamp(128px,27vw,200px);z-index:5;pointer-events:none}
+.boatrow{position:relative;z-index:5;flex:1 0 auto;display:flex;align-items:flex-end;padding:clamp(8px,1.8vh,16px) 0 calc(10px + env(safe-area-inset-bottom, 0px)) 2%}
+.boatwrap{position:relative;width:clamp(112px,18vw,162px);pointer-events:none}
 .boatwrap .piko{display:block;width:74%;margin:0 auto -20px;filter:drop-shadow(0 6px 0 rgba(6,50,80,.22))}
 .boat{position:relative;height:clamp(38px,7.4vw,52px);background:linear-gradient(180deg,#d3995a,#8a5326);border-radius:6px 6px 60px 60px / 6px 6px 44px 44px;border:3px solid #fff;box-shadow:0 8px 12px rgba(4,45,75,.3)}
 .boat::after{content:"";position:absolute;left:10%;right:10%;top:30%;height:5px;border-radius:4px;background:rgba(255,255,255,.28)}
-.rod{position:absolute;left:52%;bottom:64%;width:clamp(72px,15vw,108px);height:7px;border-radius:5px;background:linear-gradient(180deg,#b47d45,#6d451f);transform-origin:0 50%;transform:rotate(-26deg);box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.rod{position:absolute;left:56%;bottom:66%;width:clamp(74px,15vw,104px);height:7px;border-radius:5px;background:linear-gradient(180deg,#b47d45,#6d451f);transform-origin:0 50%;transform:rotate(-68deg);box-shadow:0 2px 0 rgba(0,0,0,.2)}
 .rod::after{content:"";position:absolute;right:-5px;top:-2px;width:13px;height:13px;border-radius:50%;background:#ffe27a;box-shadow:0 2px 0 rgba(0,0,0,.24)}
 .rod::before{content:"";position:absolute;right:2px;top:11px;width:2px;height:40px;background:repeating-linear-gradient(180deg,#ffffff 0 5px,#cfeefc 5px 8px);border-radius:2px;opacity:.95}
 .rod i{position:absolute;right:-2px;top:49px;width:9px;height:9px;border-radius:50%;border:2px solid #ffe27a}
@@ -165,7 +172,7 @@ h1,h2,h3,.btn,.phase-name{font-family:var(--font-head)}
 @keyframes lineFlow{to{stroke-dashoffset:-2.7}}
 .ripple{position:absolute;z-index:5;border-radius:50%;border:4px solid rgba(255,255,255,.95);box-shadow:0 0 0 6px rgba(255,255,255,.22);pointer-events:none;transform:translate(-50%,-50%) scale(.2);opacity:.95;animation:rip .75s ease-out forwards}
 @keyframes rip{to{transform:translate(-50%,-50%) scale(1.5);opacity:0}}
-.hintbar{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:9;display:inline-flex;align-items:center;gap:6px;font-family:var(--font-head);font-weight:700;font-size:.72rem;letter-spacing:.04em;color:#0a3b55;background:rgba(255,253,245,.94);padding:6px 14px;border-radius:999px;box-shadow:0 3px 0 rgba(10,60,90,.25);white-space:nowrap;pointer-events:none}
+.hintbar{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-family:var(--font-head);font-weight:800;font-size:.8rem;letter-spacing:.02em;color:#7a4a00;background:linear-gradient(180deg,#fff3c4,#ffe27a);padding:6px 14px;border-radius:999px;box-shadow:0 3px 0 #d9a72e;max-width:100%}
 .floaty{position:absolute;z-index:11;font-family:var(--font-head);font-weight:800;font-size:1.35rem;color:#fff;text-shadow:0 3px 0 rgba(10,80,110,.65),0 0 12px rgba(255,255,255,.7);pointer-events:none;animation:floatyTxt 1s ease-out forwards;white-space:nowrap;transform:translate(-50%,0)}
 @keyframes floatyTxt{to{transform:translate(-50%,-64px) scale(1.15);opacity:0}}
 
@@ -226,14 +233,15 @@ h1,h2,h3,.btn,.phase-name{font-family:var(--font-head)}
   .brand{font-size:.6rem;padding:8px 12px}.brand .b2{display:none}
   .hero-mascot{width:104px}
   .map-node{width:98px}.map-dot{width:46px;height:46px;font-size:1.05rem}.map-link{width:12px;margin-top:21px}
-  .scene{height:clamp(500px,64vh,540px)}
-  .qwrap{top:12px;width:min(94%,340px);padding:10px 12px}
+  .scene{min-height:clamp(520px,64vh,548px);height:auto}
+  .qwrap{width:min(94%,340px);margin-top:12px;padding:10px 12px 9px}
   .qtext{font-size:1rem}
-  .school{top:30%;gap:9px;padding:0 12px 0 10px}
+  .hintbar{font-size:.74rem;padding:5px 11px;margin-top:6px}
+  .school{gap:9px;padding:0 12px 0 10px}
   .fish{height:clamp(62px,17vw,76px)}
-  .fish .body{font-size:.78rem;padding:0 4% 0 27%;line-height:1.12}
+  .fish .body{font-size:.84rem;padding:0 4% 0 26%;line-height:1.12}
+  .fish .num{width:26px;height:26px;font-size:.88rem;left:2px;top:-7px}
   .boatwrap{width:132px}
-  .hintbar{font-size:.66rem;padding:5px 11px;bottom:8px}
   .toast{font-size:.86rem;padding:9px 13px}
   .fb{padding:12px 13px 14px}.fb .btn{width:100%;text-align:center}
   .p-stats{gap:7px}.p-stat b{font-size:1.1rem}
@@ -342,15 +350,16 @@ h1,h2,h3,.btn,.phase-name{font-family:var(--font-head)}
     <div class="card board" id="board">
       <div class="scene" id="scene">
         <span class="deco w2" aria-hidden="true">🪷</span>
-        <div class="qwrap"><div class="ask" id="ask">Pancing ikan yang betul</div><div class="qtext" id="qtext"></div></div>
+        <div class="qwrap"><div class="ask" id="ask">Pancing ikan yang betul</div><div class="qtext" id="qtext"></div><div><span class="hintbar" id="hintbar">Tekan satu ikan untuk menjawab</span></div></div>
         <div class="school" id="school" role="group" aria-label="Pilihan ikan"></div>
-        <div class="boatwrap" aria-hidden="true">
-          <svg class="piko" viewBox="0 0 220 250"><use href="#piko"/></svg>
-          <div class="boat"></div>
-          <div class="rod" id="rod"><b class="rodtip"></b><i></i></div>
+        <div class="boatrow" aria-hidden="true">
+          <div class="boatwrap">
+            <svg class="piko" viewBox="0 0 220 250"><use href="#piko"/></svg>
+            <div class="boat"></div>
+            <div class="rod" id="rod"><b class="rodtip"></b><i></i></div>
+          </div>
         </div>
         <svg class="hookline" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line id="hline" x1="0" y1="0" x2="0" y2="0"/><circle id="hring" cx="0" cy="0" r="0" fill="none" stroke="#ffe06a" stroke-width="1.1" opacity="0"/></svg>
-        <span class="hintbar" id="hintbar">Tap ikan untuk memancingnya</span>
       </div>
       <div id="fb" class="fb" hidden></div>
     </div>
@@ -449,8 +458,8 @@ const QS = [
     why:"“Tidak takut akan kegelapan” — frasa adjektif." },
   { ph:2, kind:"blank", text:"Kereta api itu ___ datang dari Ipoh.", opts:["tidak","bukan","ialah","adalah"], ans:0,
     why:"“datang dari Ipoh” ialah frasa kerja — gunakan “tidak”. Tiada pertentangan di sini." },
-  { ph:2, kind:"frasa", text:"Frasa mana TIDAK boleh didahului dengan “tidak”?", opts:["doktor","pergi ke pekan","akan tiba nanti","benar"], ans:0,
-    why:"“doktor” ialah frasa nama — gunakan “bukan doktor”. Yang lain frasa kerja atau adjektif." }
+  { ph:2, kind:"frasa", lead:"bukan", text:"Frasa mana boleh didahului dengan “bukan”?", opts:["doktor","pergi ke pekan","akan tiba nanti","benar"], ans:0,
+    why:"“doktor” ialah frasa nama — “bukan doktor”. Frasa kerja & adjektif (“pergi ke pekan”, “akan tiba nanti”, “benar”) guna “tidak”." }
 ];
 const TOTAL = QS.length;
 const STARTS = [0, 6, 10];
@@ -665,21 +674,32 @@ function fishArt(){
 function renderQ(){
   const q = QS[S.idx];
   S.wrong = 0; S.locked = false; hideToast(); lineOff();
-  $("#hintbar").textContent = "Tap ikan untuk memancingnya";
+  $("#hintbar").textContent = "Tekan satu ikan untuk menjawab";
   const fb = $("#fb"); fb.hidden = true; fb.innerHTML = ""; fb.className = "fb";
-  const qt = $("#qtext"); qt.innerHTML = "";
-  const parts = q.text.split("___");
-  qt.appendChild(document.createTextNode(parts[0]));
-  if (parts.length > 1){ qt.appendChild(el("span", "blank", "?")); qt.appendChild(document.createTextNode(parts[1])); }
-  $("#ask").textContent = q.kind === "blank" ? "Lengkapkan ayat — pancing perkataan yang betul" : "Pancing ikan yang betul";
+  const qt = $("#qtext"); qt.innerHTML = ""; qt.classList.remove("eq");
+  if (q.kind === "blank"){
+    $("#ask").textContent = "Lengkapkan ayat — pilih perkataan yang betul";
+    const parts = q.text.split("___");
+    qt.appendChild(document.createTextNode(parts[0]));
+    qt.appendChild(el("span", "blank", "?"));
+    qt.appendChild(document.createTextNode(parts[1]));
+  } else {
+    const lead = q.lead || "tidak";
+    $("#ask").textContent = "Pilih ikan yang boleh disambung dengan kata nafi ini:";
+    qt.classList.add("eq");
+    qt.appendChild(el("span", "nfchip" + (lead === "bukan" ? " bukan" : ""), lead));
+    qt.appendChild(el("span", "plus", "+"));
+    qt.appendChild(el("span", "slot", "?"));
+  }
   S.order = shuffle([0, 1, 2, 3]);
   const school = $("#school"); school.innerHTML = "";
-  S.order.forEach(origIdx => {
+  S.order.forEach((origIdx, slotIdx) => {
     const f = el("button", "fish"); f.type = "button"; f.dataset.orig = String(origIdx);
     f.innerHTML = fishArt();
+    const num = el("span", "num", String(slotIdx + 1));
     const body = el("span", "body", q.opts[origIdx]);
-    f.appendChild(body);
-    f.setAttribute("aria-label", "Ikan: " + q.opts[origIdx]);
+    f.appendChild(num); f.appendChild(body);
+    f.setAttribute("aria-label", "Pilihan " + (slotIdx + 1) + ": " + q.opts[origIdx]);
     f.addEventListener("click", () => tapFish(q, origIdx, f));
     school.appendChild(f);
   });
@@ -706,8 +726,8 @@ function tapFish(q, origIdx, node){
     sfxStack(); sfxCorrect(S.streak);
     floaty("+" + mk + " ✨", f.left + f.width / 2, f.top);
     sparkle(node); confetti(S.streak >= 3 ? 64 : 38);
-    setTimeout(() => { node.classList.add("caught"); lineOff(); }, 280);
-    setTimeout(() => { if (S.locked) showFb(true, q, mk, st, S.wrong); }, 620);
+    setTimeout(() => { node.classList.add("caught"); lineOff(); }, 540);
+    setTimeout(() => { if (S.locked) showFb(true, q, mk, st, S.wrong); }, 900);
     return;
   }
   node.classList.add("wrong"); S.wrong++; S.streak = 0; sfxWrong(); updateHud();
