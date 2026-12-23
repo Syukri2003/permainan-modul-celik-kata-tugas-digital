@@ -283,6 +283,21 @@ header strong{color:#502280}.hero{background:linear-gradient(126deg,#45216f,#763
 .nafi-go.nafi-pop{animation:nafiPop .5s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes nafiPop{from{opacity:0;transform:scale(.8)}}
 @media(max-width:760px){.nafi-station{grid-template-columns:1fr}.nafi-play{padding-top:16px}.nafi-art{max-width:150px}}
+
+.share-wrap{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);align-items:start;margin-top:18px;background:#fff;border:1px solid #d9c9f2;border-radius:24px;box-shadow:0 10px 24px #3b1a661f}
+.share-notes{padding:16px;background:#faf7ff;border-radius:24px 0 0 24px;display:flex;flex-direction:column;gap:16px}
+.share-note{background:#fff;border:1.5px solid #e6dbf7;border-radius:18px;padding:12px 12px 10px}
+.share-note.read{border-color:#b7e2c8;background:#f4fcf7}
+.share-note .bantu-poster{margin:8px 0 10px}
+.share-note .bantu-poster img{border-radius:14px}
+.share-note .buttons{margin:6px 0 0}
+.share-game{padding:18px 18px 20px;background:linear-gradient(160deg,#2d1b4d,#6e349b);color:#fff;display:flex;flex-direction:column;gap:8px;border-radius:0 24px 24px 0;position:sticky;top:14px}
+.share-wrap.open .nafi-lockchip{color:#c9f8d9;background:#1f8a4f38;border-color:#7fdca0}
+.share-game h2{margin:2px 0 4px;font-size:clamp(22px,3.2vw,32px);line-height:1.1}
+.share-game p{color:#f1e7ff;margin:0}
+.share-game .nafi-art{max-width:210px}
+.share-game .buttons{margin:6px 0 0}
+@media(max-width:760px){.share-wrap{grid-template-columns:1fr}.share-game .nafi-art{max-width:150px}.share-notes{border-radius:24px 24px 0 0}.share-game{border-radius:0 0 24px 24px;position:static}}
 </style>
 <header><strong>Celik Kata Tugas Digital</strong><button class="btn ghost" id="home">Menu utama</button></header>
 <main id="app"></main><footer>Bahasa Melayu Tingkatan 2 · Prototaip pembelajaran</footer>
@@ -908,6 +923,52 @@ function studyStations(items){
  items.forEach(d=>studyStation(wrap,d));
  return wrap;
 }
+function sharedGamePage(cfg){
+ const wrap=add(app,"div","share-wrap");
+ const notesCol=add(wrap,"div","share-notes");
+ const game=add(wrap,"div","share-game");
+ let readCount=0;
+ const total=cfg.notes.length;
+ add(game,"span","nafi-tag play","Langkah 2 · Main permainan");
+ const image=add(game,"img","nafi-art"); image.src=posterArtSrc(cfg.game.art||""); image.alt=cfg.game.artAlt||"";
+ add(game,"h2","",cfg.game.title);
+ add(game,"p","",cfg.game.desc);
+ const lockChip=add(game,"span","nafi-lockchip","🔒 Baca semua nota dahulu (0/"+total+")");
+ const bwrap=add(game,"div","buttons");
+ const lock=button(bwrap,"🔒 Baca semua nota dahulu",null,"btn nafi-lock"); lock.disabled=true;
+ const go=add(bwrap,"a","btn pg-cover-play nafi-go","▶ Main permainan ↗"); go.href=cfg.game.href; go.target="_blank"; go.rel="noopener noreferrer"; go.style.display="none";
+ cfg.notes.forEach((n,idx)=>{
+  const card=add(notesCol,"div","share-note");
+  add(card,"span","nafi-tag","Langkah 1 · Nota "+(idx+1)+" · "+n.label);
+  if(bantuPosters[n.posterKey]){
+   const fig=add(card,"figure","bantu-poster"); fig.style.cursor="zoom-in"; fig.title="Klik untuk buka nota penuh";
+   if(n.onNote) fig.onclick=()=>n.onNote();
+   const im=add(fig,"img"); im.src=bantuPosters[n.posterKey]; im.alt=n.alt;
+  }
+  const acts=add(card,"div","buttons");
+  const rb=button(acts,"✓ Saya sudah baca nota ini",()=>mark(),"btn nafi-read");
+  if(n.extras) n.extras.forEach(x=>button(acts,x.label,x.fn,"btn ghost"));
+  function mark(){
+   if(card.classList.contains("read")) return;
+   card.classList.add("read");
+   rb.textContent="✓ Sudah dibaca"; rb.disabled=true; rb.classList.add("done");
+   readCount++; update();
+  }
+ });
+ function update(){
+  if(readCount>=total){
+   lockChip.textContent="✓ Semua nota sudah dibaca";
+   if(wrap.classList.contains("open")) return;
+   wrap.classList.add("open");
+   lock.style.display="none";
+   go.style.display=""; go.classList.add("nafi-pop");
+   try{ go.scrollIntoView({behavior:"smooth",block:"nearest"}); }catch(e){}
+  } else {
+   lockChip.textContent="🔒 Baca semua nota dahulu ("+readCount+"/"+total+")";
+  }
+ }
+ return wrap;
+}
 function bantuNote(i,unit){
  start("Kata Bantu "+unit.name,"","Nota Kata Bantu");
  bantuBack(i,unit);
@@ -932,26 +993,6 @@ function topic(i,name){
  const grid=add(app,"div","grid");
  if(pairs[name]) pairs[name].forEach(item=>subtopicLink(grid,item.words.join(" / "),()=>pair(i,name,item)));
  else topics[name].forEach(item=>subtopicLink(grid,item[0],()=>readTopic(i,name,item)));
-}
-function penegasMenu(i){
- start("Kata Penegas","Langkah 1: baca nota. Langkah 2: tekan “Saya sudah baca” — butang permainan akan terbuka.","Jenis kata tugas");
- crumbs(["Menu utama",home],[groups[i].name,()=>group(i)]);
- studyStations(topics["Kata Penegas"].map(item=>{
-  const isPartikel=item[0].indexOf("Partikel")===0;
-  const pKey=isPartikel?"Kata Penegas I":"Kata Penegas II";
-  const exWord=topicExercises[item[1]]?item[1]:"-lah";
-  const art=illustratedWords[item[1]]||illustratedNotes["Kata Penegas"]||topicIcons["Kata Penegas"];
-  return {
-   key:isPartikel?"partikel":"bebas", posterKey:pKey,
-   alt:isPartikel?"Infografik Kata Penegas (i): partikel -kah, -tah, -lah berserta contoh ayat.":"Infografik Kata Penegas (ii): juga, jua, pun, sahaja, lagi, memang, hanya berserta contoh ayat.",
-   title:"Misi Penegas: Stack It!",
-   desc:"Tap jubin jawapan yang betul — setiap jawapan disusun menjadi menara gula-gula! Partikel -kah, -tah, -lah dan penegas bebas. 14 soalan, 3 fasa.",
-   href:"https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-penegas-stackit.html",
-   art:"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"280\" height=\"280\" viewBox=\"0 0 280 280\"><defs><linearGradient id=\"bg\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#22c8dc\"/><stop offset=\"1\" stop-color=\"#ff7fb5\"/></linearGradient></defs><rect width=\"280\" height=\"280\" rx=\"44\" fill=\"url(#bg)\"/><g font-family=\"Arial,sans-serif\" font-weight=\"700\" text-anchor=\"middle\"><rect x=\"30\" y=\"30\" width=\"104\" height=\"50\" rx=\"14\" fill=\"#fff\"/><text x=\"82\" y=\"65\" font-size=\"28\" fill=\"#22306b\">-kah</text><rect x=\"146\" y=\"30\" width=\"104\" height=\"50\" rx=\"14\" fill=\"#fff\"/><text x=\"198\" y=\"65\" font-size=\"28\" fill=\"#22306b\">-tah</text><rect x=\"30\" y=\"90\" width=\"104\" height=\"50\" rx=\"14\" fill=\"#fff\"/><text x=\"82\" y=\"125\" font-size=\"28\" fill=\"#22306b\">-lah</text><rect x=\"146\" y=\"90\" width=\"104\" height=\"50\" rx=\"14\" fill=\"#fff\"/><text x=\"198\" y=\"126\" font-size=\"30\" fill=\"#22306b\">?</text><rect x=\"92\" y=\"188\" width=\"96\" height=\"22\" rx=\"8\" fill=\"#ffe27a\"/><rect x=\"78\" y=\"212\" width=\"124\" height=\"22\" rx=\"8\" fill=\"#9de8ff\"/><rect x=\"64\" y=\"236\" width=\"152\" height=\"22\" rx=\"8\" fill=\"#ffd0e8\"/><rect x=\"52\" y=\"260\" width=\"176\" height=\"14\" rx=\"7\" fill=\"#c7b6ff\"/></g></svg>", artAlt:"Jubin Stack It: -kah, -tah, -lah dan tanda soal",
-   onNote:()=>readTopic(i,"Kata Penegas",item),
-   extras:[{label:"Latihan Faham →",fn:()=>studyGame(i,"Kata Penegas",soloExercise(exWord,item[2]),art)},{label:"Buka nota penuh →",fn:()=>readTopic(i,"Kata Penegas",item)}]
-  };
- }));
 }
 function bread(i,name){crumbs(["Menu utama",home],[groups[i].name,()=>group(i)],[name,()=>topic(i,name)])}
 function readTopic(i,name,item){
@@ -1200,23 +1241,37 @@ const penguatHints = {
 
 function pgSet(parent,svg,cls){const box=add(parent,"div",cls);box.innerHTML=svg;box.setAttribute("aria-hidden","true");return box}
 function penguatMenu(i){
- start("Kata Penguat","Langkah 1: baca nota. Langkah 2: tekan “Saya sudah baca” — butang permainan akan terbuka.","Jenis kata tugas");
+ start("Kata Penguat","Baca ketiga-tiga nota (Hadapan, Belakang, Bebas). Selepas semua ditanda sudah baca, butang permainan akan terbuka.","Jenis kata tugas");
  crumbs(["Menu utama",home],[groups[i].name,()=>group(i)]);
  const alts={Hadapan:"Infografik Kata Penguat Hadapan bersama Piko: terlalu, paling, agak, cukup, makin, kurang dan contoh frasa.",Belakang:"Infografik Kata Penguat Belakang bersama Piko: sekali, benar, betul, nian dan contoh frasa.",Bebas:"Infografik Kata Penguat Bebas bersama Piko: amat, sangat, sungguh dan contoh frasa."};
- studyStations(topics["Kata Penguat"].map(item=>{
-  const posterKey=item[0]==="Belakang"?"Kata Penguat Belakang":item[0]==="Bebas"?"Kata Penguat Bebas":"Kata Penguat";
-  const word=item[1], note=item[2];
-  const art=illustratedWords[word]||illustratedNotes["Kata Penguat"];
-  return {
-   key:item[0].toLowerCase(), posterKey:posterKey, alt:alts[item[0]],
-   title:"Misi Penguat: Kolam Lili",
-   desc:"Katak Piko melompat ke daun lili yang membawa jawapan betul — kata penguat hadapan, belakang dan bebas. 14 soalan, 3 fasa.",
-   href:"https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-penguat-kolam-lili.html",
-   art:"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"280\" height=\"280\" viewBox=\"0 0 280 280\"><defs><linearGradient id=\"bg\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#93e2ff\"/><stop offset=\"1\" stop-color=\"#1c8fc0\"/></linearGradient></defs><rect width=\"280\" height=\"280\" rx=\"44\" fill=\"url(#bg)\"/><g font-family=\"Arial,sans-serif\" font-weight=\"700\" text-anchor=\"middle\"><ellipse cx=\"140\" cy=\"238\" rx=\"150\" ry=\"70\" fill=\"#2aa5cc\" opacity=\".55\"/><ellipse cx=\"140\" cy=\"84\" rx=\"62\" ry=\"32\" fill=\"#43a047\" stroke=\"#2e7d32\" stroke-width=\"4\"/><text x=\"140\" y=\"90\" font-size=\"15\" fill=\"#fff\">benar</text><ellipse cx=\"80\" cy=\"150\" rx=\"60\" ry=\"34\" fill=\"#4caf50\" stroke=\"#2e7d32\" stroke-width=\"4\"/><text x=\"80\" y=\"156\" font-size=\"15\" fill=\"#fff\">sekali</text><ellipse cx=\"198\" cy=\"146\" rx=\"60\" ry=\"34\" fill=\"#58c463\" stroke=\"#2e7d32\" stroke-width=\"4\"/><text x=\"198\" y=\"152\" font-size=\"15\" fill=\"#fff\">terlalu</text><circle cx=\"236\" cy=\"214\" r=\"28\" fill=\"#8ed24f\" stroke=\"#2e7d32\" stroke-width=\"4\"/><circle cx=\"225\" cy=\"206\" r=\"7\" fill=\"#fff\"/><circle cx=\"247\" cy=\"206\" r=\"7\" fill=\"#fff\"/><circle cx=\"225\" cy=\"206\" r=\"3.4\" fill=\"#1b3b0e\"/><circle cx=\"247\" cy=\"206\" r=\"3.4\" fill=\"#1b3b0e\"/><path d=\"M224 224 q12 9 24 0\" fill=\"none\" stroke=\"#1b3b0e\" stroke-width=\"3\" stroke-linecap=\"round\"/></g></svg>", artAlt:"Kolam lili dengan tiga daun jawapan (sekali, terlalu, benar) dan katak Piko",
-   onNote:()=>readTopic(i,"Kata Penguat",item),
-   extras:[{label:"Latihan Faham →",fn:()=>studyGame(i,"Kata Penguat",soloExercise(word,note),art)},{label:"Buka nota penuh →",fn:()=>readTopic(i,"Kata Penguat",item)}]
-  };
- }));
+ sharedGamePage({
+  notes:topics["Kata Penguat"].map(item=>{
+   const posterKey=item[0]==="Belakang"?"Kata Penguat Belakang":item[0]==="Bebas"?"Kata Penguat Bebas":"Kata Penguat";
+   const word=item[1], note=item[2];
+   const art=illustratedWords[word]||illustratedNotes["Kata Penguat"];
+   return {label:item[0], posterKey:posterKey, alt:alts[item[0]],
+    onNote:()=>readTopic(i,"Kata Penguat",item),
+    extras:[{label:"Latihan Faham →",fn:()=>studyGame(i,"Kata Penguat",soloExercise(word,note),art)},{label:"Buka nota penuh →",fn:()=>readTopic(i,"Kata Penguat",item)}]};
+  }),
+  game:{title:"Misi Penguat: Kolam Lili",desc:"Katak Piko melompat ke daun lili yang membawa jawapan betul — kata penguat hadapan, belakang dan bebas. 14 soalan, 3 fasa.",href:"https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-penguat-kolam-lili.html",art:"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"280\" height=\"280\" viewBox=\"0 0 280 280\"><defs><linearGradient id=\"bg\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#93e2ff\"/><stop offset=\"1\" stop-color=\"#1c8fc0\"/></linearGradient></defs><rect width=\"280\" height=\"280\" rx=\"44\" fill=\"url(#bg)\"/><g font-family=\"Arial,sans-serif\" font-weight=\"700\" text-anchor=\"middle\"><ellipse cx=\"140\" cy=\"238\" rx=\"150\" ry=\"70\" fill=\"#2aa5cc\" opacity=\".55\"/><ellipse cx=\"140\" cy=\"84\" rx=\"62\" ry=\"32\" fill=\"#43a047\" stroke=\"#2e7d32\" stroke-width=\"4\"/><text x=\"140\" y=\"90\" font-size=\"15\" fill=\"#fff\">benar</text><ellipse cx=\"80\" cy=\"150\" rx=\"60\" ry=\"34\" fill=\"#4caf50\" stroke=\"#2e7d32\" stroke-width=\"4\"/><text x=\"80\" y=\"156\" font-size=\"15\" fill=\"#fff\">sekali</text><ellipse cx=\"198\" cy=\"146\" rx=\"60\" ry=\"34\" fill=\"#58c463\" stroke=\"#2e7d32\" stroke-width=\"4\"/><text x=\"198\" y=\"152\" font-size=\"15\" fill=\"#fff\">terlalu</text><circle cx=\"236\" cy=\"214\" r=\"28\" fill=\"#8ed24f\" stroke=\"#2e7d32\" stroke-width=\"4\"/><circle cx=\"225\" cy=\"206\" r=\"7\" fill=\"#fff\"/><circle cx=\"247\" cy=\"206\" r=\"7\" fill=\"#fff\"/><circle cx=\"225\" cy=\"206\" r=\"3.4\" fill=\"#1b3b0e\"/><circle cx=\"247\" cy=\"206\" r=\"3.4\" fill=\"#1b3b0e\"/><path d=\"M224 224 q12 9 24 0\" fill=\"none\" stroke=\"#1b3b0e\" stroke-width=\"3\" stroke-linecap=\"round\"/></g></svg>",artAlt:"Kolam lili dengan tiga daun jawapan (sekali, terlalu, benar) dan katak Piko"}
+ });
+}
+function penegasMenu(i){
+ start("Kata Penegas","Baca kedua-dua nota (Partikel, Penegas Bebas). Selepas semua ditanda sudah baca, butang permainan akan terbuka.","Jenis kata tugas");
+ crumbs(["Menu utama",home],[groups[i].name,()=>group(i)]);
+ sharedGamePage({
+  notes:topics["Kata Penegas"].map(item=>{
+   const isPartikel=item[0].indexOf("Partikel")===0;
+   const pKey=isPartikel?"Kata Penegas I":"Kata Penegas II";
+   const exWord=topicExercises[item[1]]?item[1]:"-lah";
+   const art=illustratedWords[item[1]]||illustratedNotes["Kata Penegas"]||topicIcons["Kata Penegas"];
+   return {label:item[0], posterKey:pKey,
+    alt:isPartikel?"Infografik Kata Penegas (i): partikel -kah, -tah, -lah berserta contoh ayat.":"Infografik Kata Penegas (ii): juga, jua, pun, sahaja, lagi, memang, hanya berserta contoh ayat.",
+    onNote:()=>readTopic(i,"Kata Penegas",item),
+    extras:[{label:"Latihan Faham →",fn:()=>studyGame(i,"Kata Penegas",soloExercise(exWord,item[2]),art)},{label:"Buka nota penuh →",fn:()=>readTopic(i,"Kata Penegas",item)}]};
+  }),
+  game:{title:"Misi Penegas: Stack It!",desc:"Tap jubin jawapan yang betul — setiap jawapan disusun menjadi menara gula-gula! Partikel -kah, -tah, -lah dan penegas bebas. 14 soalan, 3 fasa.",href:"https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-penegas-stackit.html",art:"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"280\" height=\"280\" viewBox=\"0 0 280 280\"><defs><linearGradient id=\"bg\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#22c8dc\"/><stop offset=\"1\" stop-color=\"#ff7fb5\"/></linearGradient></defs><rect width=\"280\" height=\"280\" rx=\"44\" fill=\"url(#bg)\"/><g font-family=\"Arial,sans-serif\" font-weight=\"700\" text-anchor=\"middle\"><rect x=\"30\" y=\"30\" width=\"104\" height=\"50\" rx=\"14\" fill=\"#fff\"/><text x=\"82\" y=\"65\" font-size=\"28\" fill=\"#22306b\">-kah</text><rect x=\"146\" y=\"30\" width=\"104\" height=\"50\" rx=\"14\" fill=\"#fff\"/><text x=\"198\" y=\"65\" font-size=\"28\" fill=\"#22306b\">-tah</text><rect x=\"30\" y=\"90\" width=\"104\" height=\"50\" rx=\"14\" fill=\"#fff\"/><text x=\"82\" y=\"125\" font-size=\"28\" fill=\"#22306b\">-lah</text><rect x=\"146\" y=\"90\" width=\"104\" height=\"50\" rx=\"14\" fill=\"#fff\"/><text x=\"198\" y=\"126\" font-size=\"30\" fill=\"#22306b\">?</text><rect x=\"92\" y=\"188\" width=\"96\" height=\"22\" rx=\"8\" fill=\"#ffe27a\"/><rect x=\"78\" y=\"212\" width=\"124\" height=\"22\" rx=\"8\" fill=\"#9de8ff\"/><rect x=\"64\" y=\"236\" width=\"152\" height=\"22\" rx=\"8\" fill=\"#ffd0e8\"/><rect x=\"52\" y=\"260\" width=\"176\" height=\"14\" rx=\"7\" fill=\"#c7b6ff\"/></g></svg>",artAlt:"Jubin Stack It: -kah, -tah, -lah dan tanda soal"}
+ });
 }
 document.querySelector("#home").onclick=home;home();
 </script></html>
