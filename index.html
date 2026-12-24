@@ -589,13 +589,6 @@ function home(){
    section.focus();
    section.scrollIntoView({block:"start"});
  },"btn spotlight");
- const cont=add(app,"section","cont-card");
- const cico=add(cont,"div","cont-ico"); const cimg=document.createElement("img"); cimg.src=topicIcons["Kata Nafi"]; cimg.alt=""; cico.append(cimg);
- const cc=add(cont,"div","cont-copy");
- add(cc,"small","","Tersedia sekarang");
- add(cc,"strong","","Kata Nafi: Bukan & Tidak");
- add(cc,"p","","Baca nota infografik dahulu, kemudian buka permainan.");
- button(cont,"▶ Mula sekarang",()=>{topic(2,"Kata Nafi");},"btn");
  const section=add(app,"section","group-section");
  const heading=add(section,"h2","","Teroka kelompok kata tugas");
  heading.id="groupTitle";heading.tabIndex=-1;
