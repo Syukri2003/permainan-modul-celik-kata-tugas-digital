@@ -490,10 +490,12 @@ h1,h2,h3,h4,strong,.btn,.group-name,.subtopic-name,.skill-card strong,.skill-car
 .tile.enabled.tc-color:hover,.tile.enabled.tc-color:focus-visible,.tile.enabled.tc-color:active{background:linear-gradient(140deg,var(--c1),var(--c2))!important;border-color:transparent!important;color:#fff!important;filter:brightness(1.07)}
 
 /* Akan datang: kad topik & permainan */
-.tile.soon{cursor:default;filter:saturate(.72);opacity:.94}
-.subtopic-card.soon{grid-template-columns:70px minmax(0,1fr) auto!important}
-.subtopic-card.soon:not(.topic-card){grid-template-columns:minmax(0,1fr) auto!important}
-.subtopic-card.soon .soon-badge{justify-self:end;font-size:.66rem;padding:6px 12px}
+.tile.soon{cursor:default;position:relative;overflow:hidden;filter:saturate(.72)}
+.tile.soon .subtopic-name,.tile.soon .topic-icon{filter:blur(1.8px);opacity:.45;user-select:none}
+.tile.soon .soon-cover{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:3;pointer-events:none}
+.tile.soon .soon-badge{font-family:var(--font-head);font-weight:800;font-size:.8rem;letter-spacing:.07em;text-transform:uppercase;background:#fff;color:#3a1a86;border-radius:999px;padding:8px 16px;box-shadow:0 5px 0 rgba(0,0,0,.2),0 8px 16px rgba(20,10,60,.2);white-space:nowrap}
+.subtopic-card.soon{grid-template-columns:70px minmax(0,1fr)!important}
+.subtopic-card.soon:not(.topic-card){grid-template-columns:minmax(0,1fr)!important}
 .tile.tc-color.soon:hover,.tile.tc-color.soon:focus-visible{transform:none!important;filter:saturate(.72)!important;box-shadow:0 9px 0 rgba(0,0,0,.16),0 16px 24px rgba(30,10,60,.18)!important}
 .tile.tc-color .soon-badge{flex:none;font-family:var(--font-head);font-weight:800;font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;background:#fff;color:#3a1a86;border-radius:999px;padding:5px 10px;box-shadow:0 3px 0 rgba(0,0,0,.18);white-space:nowrap}
 .tile:not(.tc-color) .soon-badge{flex:none;font-family:var(--font-head);font-weight:800;font-size:.62rem;text-transform:uppercase;background:#ece6f7;color:#5b4b7a;border-radius:999px;padding:5px 10px;white-space:nowrap}
@@ -672,7 +674,7 @@ function topicCard(grid,i,name){
   icon.src=topicIcons[name]||illustratedNotes[name];icon.alt="";icon.width=300;icon.height=300;
  }
  add(card,"strong","subtopic-name",name);
- if(soon){ add(card,"span","soon-badge","Akan datang"); }
+ if(soon){ const cv=add(card,"span","soon-cover"); add(cv,"span","soon-badge","Akan datang"); }
  else { const arrow=add(card,"span","subtopic-arrow","→"); arrow.setAttribute("aria-hidden","true"); }
 }
 function group(i){
