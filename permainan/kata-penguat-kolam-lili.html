@@ -333,13 +333,13 @@ h1,h2,h3,.btn,.phase-name{font-family:var(--font-head)}
       <svg class="hero-mascot" viewBox="0 0 140 128" role="img" aria-label="Kiko si katak bertopi kapten"><use href="#kiko"/></svg>
       <div class="kicker"><span class="dot"></span> Misi Penguat · Kolam Lili!</div>
       <h1><span class="t1">Kata</span><span class="t2">Penguat</span></h1>
-      <p class="hero-sub">Tap daun lili yang betul — Kiko si katak akan melompat! 14 soalan, 3 fasa.</p>
+      <p class="hero-sub">Tap daun lili yang betul — Kiko si katak akan melompat! 10 soalan, 3 fasa.</p>
       <div class="map" aria-label="Tiga fasa permainan">
-        <div class="map-node on"><span class="map-dot">1</span><span class="map-name">Hadapan</span><span class="map-sub">6 soalan</span></div>
+        <div class="map-node on"><span class="map-dot">1</span><span class="map-name">Hadapan</span><span class="map-sub">4 soalan</span></div>
         <span class="map-link" aria-hidden="true"></span>
-        <div class="map-node"><span class="map-dot">2</span><span class="map-name">Belakang</span><span class="map-sub">4 soalan</span></div>
+        <div class="map-node"><span class="map-dot">2</span><span class="map-name">Belakang</span><span class="map-sub">3 soalan</span></div>
         <span class="map-link" aria-hidden="true"></span>
-        <div class="map-node"><span class="map-dot">3</span><span class="map-name">Bebas</span><span class="map-sub">4 soalan</span></div>
+        <div class="map-node"><span class="map-dot">3</span><span class="map-name">Bebas</span><span class="map-sub">3 soalan</span></div>
       </div>
       <button id="btn-start" class="btn btn-play" type="button">▶ MULA LOMPAT!</button>
       <div class="hero-foot">
@@ -367,10 +367,10 @@ h1,h2,h3,.btn,.phase-name{font-family:var(--font-head)}
   <section id="screen-play" class="screen" hidden>
     <div class="hud">
       <span class="hud-phase" id="hud-phase">Fasa 1 · HADAPAN</span>
-      <span class="qcount" id="qcount">Soalan 1 / 14</span>
+      <span class="qcount" id="qcount">Soalan 1 / 10</span>
       <div class="hud-right">
         <span class="streak-chip" id="streak" hidden>🔥 <span id="streak-n">2</span></span>
-        <span class="score-chip"><span class="star" aria-hidden="true">★</span><b id="marks">0</b><small>/140</small></span>
+        <span class="score-chip"><span class="star" aria-hidden="true">★</span><b id="marks">0</b><small>/100</small></span>
       </div>
       <div class="dots" id="dots" role="progressbar" aria-label="Kemajuan misi" aria-valuemin="0" aria-valuemax="14" aria-valuenow="0"></div>
     </div>
@@ -395,8 +395,8 @@ h1,h2,h3,.btn,.phase-name{font-family:var(--font-head)}
       <h2 class="done-rank" id="final-rank">Kapten Kolam</h2>
       <p class="done-desc" id="final-desc"></p>
       <div class="big-stars" id="big-stars" aria-hidden="true"><span>★</span><span>★</span><span>★</span></div>
-      <div class="done-score"><span class="big" id="final-score">0</span><span class="of">/ 140</span></div>
-      <div class="done-sub" id="final-sub">Tepat kali pertama: 0 / 14</div>
+      <div class="done-score"><span class="big" id="final-score">0</span><span class="of">/ 100</span></div>
+      <div class="done-sub" id="final-sub">Tepat kali pertama: 0 / 10</div>
       <div class="breakdown" id="breakdown"></div>
       <div class="best-line" id="best-line-done"></div>
       <button id="btn-replay" class="btn btn-primary" type="button">Main lagi</button>
@@ -445,52 +445,29 @@ h1,h2,h3,.btn,.phase-name{font-family:var(--font-head)}
 const PHASES = [
   { name:"HADAPAN", tag:"Penguat di hadapan adjektif",
     brief:"Penguat hadapan letaknya DI HADAPAN kata adjektif. Tap daun lili yang betul — Kiko akan melompat!",
-    chips:["terlalu","paling","agak","cukup","makin","kurang"], count:6, max:60 },
+    chips:["terlalu","paling","agak","cukup","makin","kurang"], count:4, max:40 },
   { name:"BELAKANG", tag:"Penguat di belakang adjektif",
     brief:"Penguat belakang letaknya DI BELAKANG kata adjektif. Jangan tertukar dengan penguat hadapan!",
-    chips:["sekali","benar","betul","nian"], count:4, max:40 },
+    chips:["sekali","benar","betul","nian"], count:3, max:30 },
   { name:"BEBAS", tag:"Boleh di hadapan atau di belakang",
     brief:"Penguat bebas boleh duduk di depan ATAU di belakang adjektif. Fikir betul-betul sebelum tap daun!",
-    chips:["amat","sangat","sungguh"], count:4, max:40 }
+    chips:["amat","sangat","sungguh"], count:3, max:30 }
 ];
 
 const QS = [
-  /* ---- FASA 1: HADAPAN (6) ---- */
-  { ph:0, text:"Baju itu ___ besar.", opts:["sekali","terlalu","benar"], ans:1,
-    why:"“terlalu” penguat HADAPAN — letaknya sebelum adjektif “besar”. “sekali” dan “benar” penguat belakang." },
-  { ph:0, text:"Nasi itu ___ sedap.", opts:["paling","nian","betul"], ans:0,
-    why:"“paling sedap” — “paling” hadir di hadapan adjektif “sedap”." },
-  { ph:0, text:"Perigi itu ___ dalam.", opts:["sekali","agak","benar"], ans:1,
-    why:"“agak dalam” — “agak” penguat hadapan, hadir sebelum “dalam”." },
-  { ph:0, text:"Harga barang itu ___ mahal.", opts:["betul","nian","makin"], ans:2,
-    why:"“makin mahal” — “makin” di hadapan adjektif “mahal”." },
-  { ph:0, text:"Pemandangan itu ___ indah.", opts:["cukup","nian","benar"], ans:0,
-    why:"“cukup indah” — “cukup” penguat hadapan. “nian” dan “benar” penguat belakang." },
-  { ph:0, text:"Baju merah jambu itu ___ sesuai.", opts:["sekali","kurang","betul"], ans:1,
-    why:"“kurang sesuai” — “kurang” di hadapan adjektif “sesuai”." },
-
-  /* ---- FASA 2: BELAKANG (4) ---- */
-  { ph:1, text:"Murid itu baik ___.", opts:["terlalu","sekali","paling"], ans:1,
-    why:"“baik sekali” — “sekali” penguat BELAKANG, hadir selepas adjektif “baik”." },
-  { ph:1, text:"Siput itu lambat ___.", opts:["benar","agak","makin"], ans:0,
-    why:"“lambat benar” — “benar” penguat belakang, selepas adjektif “lambat”." },
-  { ph:1, text:"Pulau itu indah ___.", opts:["nian","terlalu","paling"], ans:0,
-    why:"“indah nian” — “nian” penguat belakang. “terlalu” dan “paling” hanya di hadapan." },
-  { ph:1, text:"Payung itu buruk ___.", opts:["cukup","paling","betul"], ans:2,
-    why:"“buruk betul” — “betul” penguat belakang, hadir selepas adjektif “buruk”." },
-
-  /* ---- FASA 3: BEBAS (4) ---- */
-  { ph:2, text:"Kata penguat yang boleh di HADAPAN dan di BELAKANG adjektif:", opts:["terlalu","sungguh","nian"], ans:1,
-    why:"“sungguh” penguat BEBAS: “sungguh indah” ✓ dan “indah sungguh” ✓." },
-  { ph:2, text:"Yang mana BUKAN kata penguat bebas?", opts:["sekali","amat","sungguh"], ans:0,
-    why:"“sekali” hanya di belakang: “baik sekali”. “amat” dan “sungguh” penguat bebas." },
-  { ph:2, text:"Frasa mana yang BETUL?", opts:["besar terlalu","sangat besar","besar paling"], ans:1,
-    why:"“sangat besar” ✓ — “sangat” penguat bebas. “besar terlalu” dan “besar paling” salah." },
-  { ph:2, text:"Kata penguat “amat” boleh hadir…", opts:["di hadapan sahaja","di belakang sahaja","di hadapan atau di belakang adjektif"], ans:2,
-    why:"“amat kemas” ✓ dan “kemas amat” ✓ — “amat” ialah penguat bebas." }
-];
+  { ph:0, text:"Baju itu ___ besar.", opts:["sekali","terlalu","benar"], ans:1, why:"“terlalu” penguat HADAPAN — letaknya sebelum adjektif “besar”. “sekali” dan “benar” penguat belakang." },
+  { ph:0, text:"Nasi itu ___ sedap.", opts:["paling","nian","betul"], ans:0, why:"“paling sedap” — “paling” hadir di hadapan adjektif “sedap”." },
+  { ph:0, text:"Perigi itu ___ dalam.", opts:["sekali","agak","benar"], ans:1, why:"“agak dalam” — “agak” penguat hadapan, hadir sebelum “dalam”." },
+  { ph:0, text:"Harga barang itu ___ mahal.", opts:["betul","nian","makin"], ans:2, why:"“makin mahal” — “makin” di hadapan adjektif “mahal”." },
+  { ph:1, text:"Murid itu baik ___.", opts:["terlalu","sekali","paling"], ans:1, why:"“baik sekali” — “sekali” penguat BELAKANG, hadir selepas adjektif “baik”." },
+  { ph:1, text:"Siput itu lambat ___.", opts:["benar","agak","makin"], ans:0, why:"“lambat benar” — “benar” penguat belakang, selepas adjektif “lambat”." },
+  { ph:1, text:"Pulau itu indah ___.", opts:["nian","terlalu","paling"], ans:0, why:"“indah nian” — “nian” penguat belakang. “terlalu” dan “paling” hanya di hadapan." },
+  { ph:2, text:"Kata penguat yang boleh di HADAPAN dan di BELAKANG adjektif:", opts:["terlalu","sungguh","nian"], ans:1, why:"“sungguh” penguat BEBAS: “sungguh indah” ✓ dan “indah sungguh” ✓." },
+  { ph:2, text:"Yang mana BUKAN kata penguat bebas?", opts:["sekali","amat","sungguh"], ans:0, why:"“sekali” hanya di belakang: “baik sekali”. “amat” dan “sungguh” penguat bebas." },
+  { ph:2, text:"Frasa mana yang BETUL?", opts:["besar terlalu","sangat besar","besar paling"], ans:1, why:"“sangat besar” ✓ — “sangat” penguat bebas. “besar terlalu” dan “besar paling” salah." }
+];;
 const TOTAL = QS.length;
-const STARTS = [0, 6, 10];
+const STARTS = [0, 4, 7];
 const BEST_KEY = "piko_penguat_lili_best_v1";
 
 /* =========================================================
@@ -605,7 +582,7 @@ function updateHud(){
   if (S.streak >= 2 && !$("#screen-play").hidden){ st.hidden = false; $("#streak-n").textContent = S.streak; } else st.hidden = true;
   $("#dots").setAttribute("aria-valuenow", String(S.results.filter(Boolean).length));
 }
-function renderBestTitle(){ const el = $("#best-line"); if (el) el.textContent = S.best ? `Rekod terbaik: ${S.best.marks}/140 · ${S.best.stars}/42 bintang` : "Belum ada rekod."; }
+function renderBestTitle(){ const el = $("#best-line"); if (el) el.textContent = S.best ? `Rekod terbaik: ${S.best.marks}/100 · ${S.best.stars}/30 bintang` : "Belum ada rekod."; }
 
 let toastTimer = null;
 function showToast(msg){ const t = $("#toast"); $("#toast-text").textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 2400); }
@@ -808,16 +785,16 @@ function rankFor(pct){
   return { title:"Pelatih Kolam", desc:"Jangan risau — buka Nota ringkas dan cuba misi ini sekali lagi." };
 }
 function showDone(){
-  const pct = Math.round(S.marks / 140 * 100), r = rankFor(pct);
+  const pct = Math.round(S.marks / 100 * 100), r = rankFor(pct);
   $("#final-rank").textContent = r.title; $("#final-desc").textContent = r.desc;
   $("#final-score").textContent = S.marks;
-  $("#final-sub").textContent = `Tepat kali pertama: ${S.phaseFirst[0]+S.phaseFirst[1]+S.phaseFirst[2]} / ${TOTAL} · Bintang: ${S.stars} / 42`;
+  $("#final-sub").textContent = `Tepat kali pertama: ${S.phaseFirst[0]+S.phaseFirst[1]+S.phaseFirst[2]} / ${TOTAL} · Bintang: ${S.stars} / 30`;
   const n = pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 50 ? 1 : 0;
   [...$("#big-stars").children].forEach((s, i) => s.classList.toggle("on", i < n));
   $("#breakdown").innerHTML = PHASES.map((p, i) => `<div class="brow"><span>Fasa ${i + 1} · ${p.name}</span><b>${S.phaseMarks[i]} / ${p.max}</b></div>`).join("");
   const prev = S.best ? S.best.marks : 0, rec = S.marks > prev;
   if (rec){ saveBest(S.marks, S.stars); S.best = { marks: S.marks, stars: S.stars }; }
-  $("#best-line-done").innerHTML = rec ? `<b>Rekod baharu!</b> Markah terbaik kamu: ${S.marks}/140` : `Rekod terbaik kamu: ${prev}/140 · Markah misi ini: ${S.marks}/140`;
+  $("#best-line-done").innerHTML = rec ? `<b>Rekod baharu!</b> Markah terbaik kamu: ${S.marks}/100` : `Rekod terbaik kamu: ${prev}/100 · Markah misi ini: ${S.marks}/100`;
   showScreen("screen-done");
   stopBGM(); sfxWin(); confetti(pct >= 70 ? 120 : 70);
 }

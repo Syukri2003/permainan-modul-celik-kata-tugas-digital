@@ -565,7 +565,7 @@ function home(){
  });
  inp.addEventListener("blur",()=>setTimeout(()=>{sug.hidden=true;},160));
  const pills=add(app.querySelector(".hero-copy"),"div","hero-pills");
- [["book","11 topik"],["game","7 permainan"],["star","140 markah"]].forEach(([k,t])=>{const sp=add(pills,"span","");sp.innerHTML=ICON[k]+"<b>"+t+"</b>";});
+ [["book","11 topik"],["game","7 permainan"],["star","100 markah"]].forEach(([k,t])=>{const sp=add(pills,"span","");sp.innerHTML=ICON[k]+"<b>"+t+"</b>";});
  button(app.querySelector(".hero-copy"),"Teroka kata tugas ↓",()=>{
    const section=document.getElementById("groupTitle");
    section.focus();
@@ -666,7 +666,7 @@ function pemeriMenu(i){
     onNote:()=>readPemeri(i,index),
     extras:[{label:"Buka nota penuh →",fn:()=>readPemeri(i,index)}]};
   }),
-  game:{title:"Misi Pemeri: Stesen Sortir",desc:"Seret tiket ayat ke gerbang IALAH (frasa nama) atau ADALAH (frasa adjektif / frasa sendi nama). 14 soalan, 3 fasa.",href:"https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-pemeri-stesen-sortir.html",art:GAME_ART["Pemeri"],artAlt:"Muka depan permainan Misi Pemeri: Stesen Sortir."}
+  game:{title:"Misi Pemeri: Stesen Sortir",desc:"Seret tiket ayat ke gerbang IALAH (frasa nama) atau ADALAH (frasa adjektif / frasa sendi nama). 10 soalan, 3 fasa.",href:"https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-pemeri-stesen-sortir.html",art:GAME_ART["Pemeri"],artAlt:"Muka depan permainan Misi Pemeri: Stesen Sortir."}
  });
  pw.classList.add("theme-pemeri");
 }
@@ -804,8 +804,8 @@ function nafiMenu(i){
  start("Kata Nafi","Langkah 1: baca nota. Langkah 2: tekan “Saya sudah baca” — butang permainan akan terbuka.","Jenis kata tugas");
  crumbs(["Menu utama",home],[groups[i].name,()=>group(i)]);
  const defs=[
-  {index:0,word:"bukan",posterKey:"Kata Nafi Bukan",alt:"Infografik Kata Nafi (bukan): menafikan frasa nama dan frasa sendi nama berserta contoh ayat.",title:"Misi Nafi: Dacing Nafi",desc:"Fokus BUKAN — seret kad ayat ke dulang TEPAT atau SALAH dan dacing akan miring! 14 soalan, 3 fasa.",href:"https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-nafi-bukan-dacing.html",art:GAME_ART["Nafi Bukan"],artAlt:"Muka depan permainan Misi Nafi: Dacing Nafi."},
-  {index:1,word:"tidak",posterKey:"Kata Nafi Tidak",alt:"Infografik Kata Nafi (tidak): menafikan frasa kerja dan frasa adjektif berserta contoh ayat.",title:"Misi Nafi: Pancing Nafi",desc:"Fokus TIDAK — pancing ikan yang membawa frasa atau perkataan betul untuk “tidak”. 14 soalan, 3 fasa.",href:"https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-nafi-tidak-pancing.html",art:GAME_ART["Nafi Tidak"],artAlt:"Muka depan permainan Misi Nafi: Pancing Nafi."}
+  {index:0,word:"bukan",posterKey:"Kata Nafi Bukan",alt:"Infografik Kata Nafi (bukan): menafikan frasa nama dan frasa sendi nama berserta contoh ayat.",title:"Misi Nafi: Dacing Nafi",desc:"Fokus BUKAN — seret kad ayat ke dulang TEPAT atau SALAH dan dacing akan miring! 10 soalan, 3 fasa.",href:"https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-nafi-bukan-dacing.html",art:GAME_ART["Nafi Bukan"],artAlt:"Muka depan permainan Misi Nafi: Dacing Nafi."},
+  {index:1,word:"tidak",posterKey:"Kata Nafi Tidak",alt:"Infografik Kata Nafi (tidak): menafikan frasa kerja dan frasa adjektif berserta contoh ayat.",title:"Misi Nafi: Pancing Nafi",desc:"Fokus TIDAK — pancing ikan yang membawa frasa atau perkataan betul untuk “tidak”. 10 soalan, 3 fasa.",href:"https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-nafi-tidak-pancing.html",art:GAME_ART["Nafi Tidak"],artAlt:"Muka depan permainan Misi Nafi: Pancing Nafi."}
  ];
  const wrap=add(app,"div","nafi-stations"); wrap.classList.add("theme-nafi");
  defs.forEach(d=>{
@@ -929,7 +929,6 @@ function openStudy(i,name,word,rule,example,art,onPlay,playLabel){
  showDetailedNote(app,word);
  const actions=add(app,"div","buttons");
 
- button(actions,playLabel||"Mula permainan Faham →",onPlay);
  return actions;
 }
 function sendiMenu(i){
@@ -1303,7 +1302,6 @@ function readTopic(i,name,item){
    return;
   }
   const actions=openStudy(i,name,word,note,example,art,()=>studyGame(i,name,soloExercise(word,note),art));
-  button(actions,"Latihan Faham →",()=>studyGame(i,name,soloExercise(word,note),art),"btn ghost");
   return;
  }
  if(name==="Kata Penegas"){
@@ -1325,7 +1323,7 @@ function readTopic(i,name,item){
 openStudy(i,name,word,note,example,art,()=>studyGame(i,name,soloExercise(word,note),art));
 }
 function pair(i,name,item){
- setTheme(name); setTab("topics");start(item.words.join(" / "),"Baca kedua-dua contoh dan perhatikan perbezaan penggunaan.","Perbandingan kata tugas");bread(i,name);const grid=add(app,"div","grid compare");item.words.forEach((word,j)=>{const card=add(grid,"article","tile");add(card,"h2","",word);add(card,"p","example",item.ex[j]);add(card,"h3","","Nota penggunaan");add(card,"p","",item.notes[j])});button(app,"Mula latihan Faham →",()=>play(i,name,item,0))}
+ setTheme(name); setTab("topics");start(item.words.join(" / "),"Baca kedua-dua contoh dan perhatikan perbezaan penggunaan.","Perbandingan kata tugas");bread(i,name);const grid=add(app,"div","grid compare");item.words.forEach((word,j)=>{const card=add(grid,"article","tile");add(card,"h2","",word);add(card,"p","example",item.ex[j]);add(card,"h3","","Nota penggunaan");add(card,"p","",item.notes[j])});}
 const cockpitQuestions = [
  ["Kakak saya ___ seorang jururawat.","ialah","adalah","“Seorang jururawat” ialah frasa nama. Gunakan “ialah”."],
  ["Maklumat itu ___ benar.","adalah","ialah","“Benar” ialah kata adjektif. Gunakan “adalah”."],
@@ -1538,7 +1536,7 @@ function penguatMenu(i){
     onNote:()=>readTopic(i,"Kata Penguat",item),
     extras:[{label:"Buka nota penuh →",fn:()=>readTopic(i,"Kata Penguat",item)}]};
   }),
-  game:{title:"Misi Penguat: Kolam Lili",desc:"Kiko si katak melompat ke daun lili yang membawa jawapan betul — kata penguat hadapan, belakang dan bebas. 14 soalan, 3 fasa.",href:"https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-penguat-kolam-lili.html",art:GAME_ART["Kata Penguat"],artAlt:"Muka depan permainan Misi Penguat: Kolam Lili."}
+  game:{title:"Misi Penguat: Kolam Lili",desc:"Kiko si katak melompat ke daun lili yang membawa jawapan betul — kata penguat hadapan, belakang dan bebas. 10 soalan, 3 fasa.",href:"https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-penguat-kolam-lili.html",art:GAME_ART["Kata Penguat"],artAlt:"Muka depan permainan Misi Penguat: Kolam Lili."}
  });
  pw.classList.add("theme-penguat");
 }
@@ -1558,7 +1556,7 @@ function penegasMenu(i){
     onNote:()=>readTopic(i,"Kata Penegas",item),
     extras:[{label:"Buka nota penuh →",fn:()=>readTopic(i,"Kata Penegas",item)}]};
   }),
-  game:{title:"Misi Penegas: Stack It!",desc:"Tap jubin jawapan yang betul — setiap jawapan disusun menjadi menara gula-gula! Partikel -kah, -tah, -lah dan penegas bebas. 14 soalan, 3 fasa.",href:"https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-penegas-stackit.html",art:GAME_ART["Penegas"],artAlt:"Muka depan permainan Misi Penegas: Stack It!."}
+  game:{title:"Misi Penegas: Stack It!",desc:"Tap jubin jawapan yang betul — setiap jawapan disusun menjadi menara gula-gula! Partikel -kah, -tah, -lah dan penegas bebas. 10 soalan, 3 fasa.",href:"https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-penegas-stackit.html",art:GAME_ART["Penegas"],artAlt:"Muka depan permainan Misi Penegas: Stack It!."}
  });
  gw.classList.add("theme-penegas");
 }
@@ -1584,11 +1582,11 @@ function skillsBlock(parent){
 const GAME_LIST=[
  {k:"Aspek",t:"Misi Merentas Masa",d:"Kata Bantu Aspek · 10 soalan",href:"https://piko-misi-merentas-masa.stormysandpiper8.chatgpt.site/",need:["bantu:aspek"],go:()=>topic(2,"Kata Bantu")},
  {k:"Ragam",t:"Kayuhan Kapten Piko",d:"Kata Bantu Ragam · 10 soalan",href:"https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-bantu-ragam.html",need:["bantu:ragam"],go:()=>topic(2,"Kata Bantu")},
- {k:"Kata Penguat",t:"Misi Penguat: Kolam Lili",d:"Kata Penguat · Hadapan, Belakang, Bebas · 14 soalan",href:"https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-penguat-kolam-lili.html",need:["penguat:hadapan","penguat:belakang","penguat:bebas"],go:()=>topic(2,"Kata Penguat")},
- {k:"Penegas",t:"Misi Penegas: Stack It!",d:"Partikel & Penegas Bebas · 14 soalan",href:"https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-penegas-stackit.html",need:["penegas:partikel","penegas:penegas bebas"],go:()=>topic(2,"Kata Penegas")},
- {k:"Nafi Bukan",t:"Dacing Nafi",d:"Kata Nafi Bukan · 14 soalan",href:"https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-nafi-bukan-dacing.html",need:["nafi:bukan"],go:()=>topic(2,"Kata Nafi")},
- {k:"Nafi Tidak",t:"Pancing Nafi",d:"Kata Nafi Tidak · 14 soalan",href:"https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-nafi-tidak-pancing.html",need:["nafi:tidak"],go:()=>topic(2,"Kata Nafi")},
- {k:"Pemeri",t:"Misi Pemeri: Stesen Sortir",d:"Kata Pemeri · Ialah & Adalah · 14 soalan",href:"https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-pemeri-stesen-sortir.html",need:["pemeri:ialah","pemeri:adalah"],go:()=>topic(2,"Kata Pemeri")}
+ {k:"Kata Penguat",t:"Misi Penguat: Kolam Lili",d:"Kata Penguat · Hadapan, Belakang, Bebas · 10 soalan",href:"https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-penguat-kolam-lili.html",need:["penguat:hadapan","penguat:belakang","penguat:bebas"],go:()=>topic(2,"Kata Penguat")},
+ {k:"Penegas",t:"Misi Penegas: Stack It!",d:"Partikel & Penegas Bebas · 10 soalan",href:"https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-penegas-stackit.html",need:["penegas:partikel","penegas:penegas bebas"],go:()=>topic(2,"Kata Penegas")},
+ {k:"Nafi Bukan",t:"Dacing Nafi",d:"Kata Nafi Bukan · 10 soalan",href:"https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-nafi-bukan-dacing.html",need:["nafi:bukan"],go:()=>topic(2,"Kata Nafi")},
+ {k:"Nafi Tidak",t:"Pancing Nafi",d:"Kata Nafi Tidak · 10 soalan",href:"https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-nafi-tidak-pancing.html",need:["nafi:tidak"],go:()=>topic(2,"Kata Nafi")},
+ {k:"Pemeri",t:"Misi Pemeri: Stesen Sortir",d:"Kata Pemeri · Ialah & Adalah · 10 soalan",href:"https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-pemeri-stesen-sortir.html",need:["pemeri:ialah","pemeri:adalah"],go:()=>topic(2,"Kata Pemeri")}
 ];
 function setTab(name){document.querySelectorAll("#tabbar button").forEach(b=>b.classList.toggle("on",b.dataset.tab===name));}
 function topicsTab(){
@@ -1633,7 +1631,7 @@ function infoTab(){
  add(p,"h2","","Tentang modul");
  add(p,"p","","Celik Kata Tugas Digital ialah modul pembelajaran Bahasa Melayu Tingkatan 2. Setiap topik ada nota infografik, dan topik yang siap ada permainan interaktif sendiri.");
  const ul=add(p,"ul","info-list");
- ["11 topik · 7 permainan interaktif","Setiap permainan: 14 soalan, 3 fasa, 140 markah","Baca nota dahulu — permainan terbuka selepas nota ditanda baca","Rekod terbaik disimpan dalam setiap permainan"].forEach(t=>add(ul,"li","",t));
+ ["11 topik · 7 permainan interaktif","Setiap permainan: 10 soalan, 3 fasa, 100 markah","Baca nota dahulu — permainan terbuka selepas nota ditanda baca","Rekod terbaik disimpan dalam setiap permainan"].forEach(t=>add(ul,"li","",t));
 }
 function initTabs(){
  document.querySelectorAll("#tabbar button").forEach(b=>b.onclick=()=>{

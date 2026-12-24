@@ -292,13 +292,13 @@ h1,h2,h3,.btn,.phase-name{font-family:var(--font-head)}
       <svg class="hero-mascot" viewBox="0 0 220 250" role="img" aria-label="Kapten Piko"><use href="#piko"/></svg>
       <div class="kicker"><span class="dot"></span> Misi Pemeri · Stesen Sortir</div>
       <h1><span class="t1">Kata</span><span class="t2">Pemeri</span></h1>
-      <p class="hero-sub">Seret tiket ayat ke gerbang <b>IALAH</b> atau <b>ADALAH</b> — atau tekan gerbang! 14 tiket, 3 fasa.</p>
+      <p class="hero-sub">Seret tiket ayat ke gerbang <b>IALAH</b> atau <b>ADALAH</b> — atau tekan gerbang! 10 tiket, 3 fasa.</p>
       <div class="map" aria-label="Tiga fasa permainan">
-        <div class="map-node on"><span class="map-dot">1</span><span class="map-name">Frasa Nama</span><span class="map-sub">5 soalan</span></div>
+        <div class="map-node on"><span class="map-dot">1</span><span class="map-name">Frasa Nama</span><span class="map-sub">4 soalan</span></div>
         <span class="map-link" aria-hidden="true"></span>
-        <div class="map-node"><span class="map-dot">2</span><span class="map-name">Adjektif/Sendi</span><span class="map-sub">5 soalan</span></div>
+        <div class="map-node"><span class="map-dot">2</span><span class="map-name">Adjektif/Sendi</span><span class="map-sub">3 soalan</span></div>
         <span class="map-link" aria-hidden="true"></span>
-        <div class="map-node"><span class="map-dot">3</span><span class="map-name">Cabaran</span><span class="map-sub">4 soalan</span></div>
+        <div class="map-node"><span class="map-dot">3</span><span class="map-name">Cabaran</span><span class="map-sub">3 soalan</span></div>
       </div>
       <button id="btn-start" class="btn btn-play" type="button">▶ MULA SORTIR!</button>
       <div class="hero-foot">
@@ -324,7 +324,7 @@ h1,h2,h3,.btn,.phase-name{font-family:var(--font-head)}
   <section id="screen-play" class="screen" hidden>
     <div class="hud">
       <span class="hud-phase" id="hud-phase">Fasa 1 · FRASA NAMA</span>
-      <span class="qcount" id="qcount">Tiket 1 / 14</span>
+      <span class="qcount" id="qcount">Tiket 1 / 10</span>
       <div class="hud-right"><span class="streak-chip" id="streak" hidden>STREAK ×<span id="streak-n">2</span></span></div>
       <div class="dots" id="dots" role="progressbar" aria-label="Kemajuan misi" aria-valuemin="0" aria-valuemax="14" aria-valuenow="0"></div>
     </div>
@@ -359,8 +359,8 @@ h1,h2,h3,.btn,.phase-name{font-family:var(--font-head)}
       <h2 class="done-rank" id="final-rank">Juara Stesen</h2>
       <p class="done-desc" id="final-desc"></p>
       <div class="big-stars" id="big-stars" aria-hidden="true"><span>★</span><span>★</span><span>★</span></div>
-      <div class="done-score"><span class="big" id="final-score">0</span><span class="of">/ 140</span></div>
-      <div class="done-sub" id="final-sub">Tepat kali pertama: 0 / 14</div>
+      <div class="done-score"><span class="big" id="final-score">0</span><span class="of">/ 100</span></div>
+      <div class="done-sub" id="final-sub">Tepat kali pertama: 0 / 10</div>
       <div class="breakdown" id="breakdown"></div>
       <div class="best-line" id="best-line-done"></div>
       <button id="btn-replay" class="btn btn-primary" type="button">Main lagi</button>
@@ -409,52 +409,29 @@ h1,h2,h3,.btn,.phase-name{font-family:var(--font-head)}
 const PHASES = [
   { name:"FRASA NAMA", tag:"ialah → frasa nama",
     brief:"Di hadapan frasa nama, kata pemeri yang tepat ialah “ialah”. Seret tiket ke gerbang IALAH!",
-    chips:["Masalah utama…","Yang mustahak…","Bahasa Melayu…"], count:5, max:50 },
+    chips:["Masalah utama…","Yang mustahak…","Bahasa Melayu…"], count:4, max:40 },
   { name:"ADJEKTIF & SENDI NAMA", tag:"adalah → frasa adjektif / frasa sendi nama",
     brief:"Di hadapan frasa adjektif dan frasa sendi nama, gunakan “adalah”. Seret tiket ke gerbang ADALAH!",
-    chips:["…adalah baik…","…adalah dari segi…","…adalah pada…"], count:5, max:50 },
+    chips:["…adalah baik…","…adalah dari segi…","…adalah pada…"], count:3, max:30 },
   { name:"CABARAN", tag:"Campuran ialah + adalah",
     brief:"Cabaran! Kenal pasti frasa selepas tempat kosong: frasa nama → IALAH; frasa adjektif / frasa sendi nama → ADALAH.",
-    chips:["frasa nama","frasa adjektif","frasa sendi nama"], count:4, max:40 }
+    chips:["frasa nama","frasa adjektif","frasa sendi nama"], count:3, max:30 }
 ];
 
 const QS = [
-  /* ---- FASA 1: FRASA NAMA (5) — ans 0 = IALAH ---- */
-  { ph:0, text:"Masalah utama buku itu ___ masalah moral negara.", ans:0,
-    why:"“Masalah moral negara” ialah frasa nama — gunakan “ialah” di hadapannya." },
-  { ph:0, text:"Yang mustahak ___ mesej yang hendak disampaikan.", ans:0,
-    why:"“Mesej yang hendak disampaikan” ialah frasa nama — “ialah”." },
-  { ph:0, text:"Bahasa Melayu ___ salah satu bahasa dalam keluarga Austronesia.", ans:0,
-    why:"“Salah satu bahasa dalam keluarga Austronesia” frasa nama — “ialah”." },
-  { ph:0, text:"Alat utama guru itu ___ komputer riba.", ans:0,
-    why:"“Komputer riba” frasa nama, jadi gunakan “ialah”." },
-  { ph:0, text:"Tun Dr. Mahathir ___ bekas Perdana Menteri Malaysia.", ans:0,
-    why:"“Bekas Perdana Menteri Malaysia” frasa nama — “ialah”." },
-
-  /* ---- FASA 2: FRASA ADJEKTIF & SENDI NAMA (5) — ans 1 = ADALAH ---- */
-  { ph:1, text:"Makanan seimbang ___ baik untuk kesihatan badan.", ans:1,
-    why:"“Baik untuk kesihatan badan” ialah frasa adjektif — gunakan “adalah”." },
-  { ph:1, text:"Sumbangan besar beliau ___ dari segi peningkatan ekonomi rakyat luar bandar.", ans:1,
-    why:"“Dari segi peningkatan ekonomi…” ialah frasa sendi nama — “adalah”." },
-  { ph:1, text:"Cuaca hari ini ___ sejuk dan berangin.", ans:1,
-    why:"“Sejuk dan berangin” frasa adjektif — gunakan “adalah”." },
-  { ph:1, text:"Ketibaan tetamu itu ___ pada pukul dua petang.", ans:1,
-    why:"“Pada pukul dua petang” frasa sendi nama — “adalah”." },
-  { ph:1, text:"Keadaan kampung itu ___ aman dan damai.", ans:1,
-    why:"“Aman dan damai” frasa adjektif — “adalah”." },
-
-  /* ---- FASA 3: CABARAN (4) ---- */
-  { ph:2, text:"Perkara yang perlu diutamakan ___ keselamatan murid.", ans:0,
-    why:"“Keselamatan murid” frasa nama — “ialah”." },
-  { ph:2, text:"Asal usul nama Melaka ___ daripada seorang pembesar.", ans:1,
-    why:"“Daripada seorang pembesar” frasa sendi nama — “adalah”." },
-  { ph:2, text:"Bidang yang diminatinya ___ seni lukis.", ans:0,
-    why:"“Seni lukis” frasa nama — “ialah”." },
-  { ph:2, text:"Kelebihan vitamin itu ___ sangat baik untuk mata.", ans:1,
-    why:"“Sangat baik untuk mata” frasa adjektif — “adalah”." }
-];
+  { ph:0, text:"Masalah utama buku itu ___ masalah moral negara.", ans:0, why:"“Masalah moral negara” ialah frasa nama — gunakan “ialah” di hadapannya." },
+  { ph:0, text:"Yang mustahak ___ mesej yang hendak disampaikan.", ans:0, why:"“Mesej yang hendak disampaikan” ialah frasa nama — “ialah”." },
+  { ph:0, text:"Bahasa Melayu ___ salah satu bahasa dalam keluarga Austronesia.", ans:0, why:"“Salah satu bahasa dalam keluarga Austronesia” frasa nama — “ialah”." },
+  { ph:0, text:"Alat utama guru itu ___ komputer riba.", ans:0, why:"“Komputer riba” frasa nama, jadi gunakan “ialah”." },
+  { ph:1, text:"Makanan seimbang ___ baik untuk kesihatan badan.", ans:1, why:"“Baik untuk kesihatan badan” ialah frasa adjektif — gunakan “adalah”." },
+  { ph:1, text:"Sumbangan besar beliau ___ dari segi peningkatan ekonomi rakyat luar bandar.", ans:1, why:"“Dari segi peningkatan ekonomi…” ialah frasa sendi nama — “adalah”." },
+  { ph:1, text:"Cuaca hari ini ___ sejuk dan berangin.", ans:1, why:"“Sejuk dan berangin” frasa adjektif — gunakan “adalah”." },
+  { ph:2, text:"Perkara yang perlu diutamakan ___ keselamatan murid.", ans:0, why:"“Keselamatan murid” frasa nama — “ialah”." },
+  { ph:2, text:"Asal usul nama Melaka ___ daripada seorang pembesar.", ans:1, why:"“Daripada seorang pembesar” frasa sendi nama — “adalah”." },
+  { ph:2, text:"Bidang yang diminatinya ___ seni lukis.", ans:0, why:"“Seni lukis” frasa nama — “ialah”." }
+];;
 const TOTAL = QS.length;
-const STARTS = [0, 5, 10];
+const STARTS = [0, 4, 7];
 const BEST_KEY = "piko_pemeri_sortir_best_v1";
 
 
@@ -591,7 +568,7 @@ function updateHud(){
   const st = $("#streak"); if (S.streak >= 2 && !$("#screen-play").hidden){ st.hidden = false; $("#streak-n").textContent = S.streak; } else st.hidden = true;
   $("#dots").setAttribute("aria-valuenow", String(S.results.filter(Boolean).length));
 }
-function renderBestTitle(){ const el = $("#best-line"); if (el) el.textContent = S.best ? `Rekod terbaik: ${S.best.marks}/140 · ${S.best.stars}/42 bintang` : "Belum ada rekod."; }
+function renderBestTitle(){ const el = $("#best-line"); if (el) el.textContent = S.best ? `Rekod terbaik: ${S.best.marks}/100 · ${S.best.stars}/30 bintang` : "Belum ada rekod."; }
 let toastTimer = null;
 function showToast(msg){ const t = $("#toast"); $("#toast-text").textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 2400); }
 function hideToast(){ $("#toast").hidden = true; }
@@ -745,16 +722,16 @@ function rankFor(pct){
   return { title:"Pelatih Stesen", desc:"Jangan risau — buka Nota ringkas dan cuba misi ini sekali lagi." };
 }
 function showDone(){
-  const pct = Math.round(S.marks / 140 * 100), r = rankFor(pct);
+  const pct = Math.round(S.marks / 100 * 100), r = rankFor(pct);
   $("#final-rank").textContent = r.title; $("#final-desc").textContent = r.desc;
   $("#final-score").textContent = S.marks;
-  $("#final-sub").textContent = `Tepat kali pertama: ${S.phaseFirst[0]+S.phaseFirst[1]+S.phaseFirst[2]} / ${TOTAL} · Bintang: ${S.stars} / 42`;
+  $("#final-sub").textContent = `Tepat kali pertama: ${S.phaseFirst[0]+S.phaseFirst[1]+S.phaseFirst[2]} / ${TOTAL} · Bintang: ${S.stars} / 30`;
   const n = pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 50 ? 1 : 0;
   [...$("#big-stars").children].forEach((s, i) => s.classList.toggle("on", i < n));
   $("#breakdown").innerHTML = PHASES.map((p, i) => `<div class="brow"><span>Fasa ${i + 1} · ${p.name}</span><b>${S.phaseMarks[i]} / ${p.max}</b></div>`).join("");
   const prev = S.best ? S.best.marks : 0, rec = S.marks > prev;
   if (rec){ saveBest(S.marks, S.stars); S.best = { marks: S.marks, stars: S.stars }; }
-  $("#best-line-done").innerHTML = rec ? `<b>Rekod baharu!</b> Markah terbaik kamu: ${S.marks}/140` : `Rekod terbaik kamu: ${prev}/140 · Markah misi ini: ${S.marks}/140`;
+  $("#best-line-done").innerHTML = rec ? `<b>Rekod baharu!</b> Markah terbaik kamu: ${S.marks}/100` : `Rekod terbaik kamu: ${prev}/100 · Markah misi ini: ${S.marks}/100`;
   showScreen("screen-done");
   stopBGM(); sfxWin(); confetti(pct >= 70 ? 120 : 70);
 }

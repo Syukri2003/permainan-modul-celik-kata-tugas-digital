@@ -301,13 +301,13 @@ h1,h2,h3,.btn,.phase-name{font-family:var(--font-head)}
       <svg class="hero-mascot" viewBox="0 0 220 250" role="img" aria-label="Kapten Piko"><use href="#piko"/></svg>
       <div class="kicker"><span class="dot"></span> Misi Penegas · Stack It!</div>
       <h1><span class="t1">Kata</span><span class="t2">Penegas</span></h1>
-      <p class="hero-sub">Tap jawapan yang betul — setiap jawapan disusun menjadi menara gula-gula! 14 soalan, 3 fasa.</p>
+      <p class="hero-sub">Tap jawapan yang betul — setiap jawapan disusun menjadi menara gula-gula! 10 soalan, 3 fasa.</p>
       <div class="map" aria-label="Tiga fasa permainan">
-        <div class="map-node on"><span class="map-dot">1</span><span class="map-name">Partikel</span><span class="map-sub">6 soalan</span></div>
+        <div class="map-node on"><span class="map-dot">1</span><span class="map-name">Partikel</span><span class="map-sub">4 soalan</span></div>
         <span class="map-link" aria-hidden="true"></span>
-        <div class="map-node"><span class="map-dot">2</span><span class="map-name">Penegas</span><span class="map-sub">4 soalan</span></div>
+        <div class="map-node"><span class="map-dot">2</span><span class="map-name">Penegas</span><span class="map-sub">3 soalan</span></div>
         <span class="map-link" aria-hidden="true"></span>
-        <div class="map-node"><span class="map-dot">3</span><span class="map-name">Cabaran</span><span class="map-sub">4 soalan</span></div>
+        <div class="map-node"><span class="map-dot">3</span><span class="map-name">Cabaran</span><span class="map-sub">3 soalan</span></div>
       </div>
       <button id="btn-start" class="btn btn-play" type="button">▶ MULA SUSUN!</button>
       <div class="hero-foot">
@@ -333,7 +333,7 @@ h1,h2,h3,.btn,.phase-name{font-family:var(--font-head)}
   <section id="screen-play" class="screen" hidden>
     <div class="hud">
       <span class="hud-phase" id="hud-phase">Fasa 1 · PARTIKEL</span>
-      <span class="qcount" id="qcount">Soalan 1 / 14</span>
+      <span class="qcount" id="qcount">Soalan 1 / 10</span>
       <div class="hud-right"><span class="streak-chip" id="streak" hidden>🔥 <span id="streak-n">2</span></span></div>
       <div class="dots" id="dots" role="progressbar" aria-label="Kemajuan misi" aria-valuemin="0" aria-valuemax="14" aria-valuenow="0"></div>
     </div>
@@ -367,8 +367,8 @@ h1,h2,h3,.btn,.phase-name{font-family:var(--font-head)}
       <h2 class="done-rank" id="final-rank">Juara Menara</h2>
       <p class="done-desc" id="final-desc"></p>
       <div class="big-stars" id="big-stars" aria-hidden="true"><span>★</span><span>★</span><span>★</span></div>
-      <div class="done-score"><span class="big" id="final-score">0</span><span class="of">/ 140</span></div>
-      <div class="done-sub" id="final-sub">Tepat kali pertama: 0 / 14</div>
+      <div class="done-score"><span class="big" id="final-score">0</span><span class="of">/ 100</span></div>
+      <div class="done-sub" id="final-sub">Tepat kali pertama: 0 / 10</div>
       <div class="breakdown" id="breakdown"></div>
       <div class="best-line" id="best-line-done"></div>
       <button id="btn-replay" class="btn btn-primary" type="button">Main lagi</button>
@@ -414,52 +414,29 @@ h1,h2,h3,.btn,.phase-name{font-family:var(--font-head)}
 const PHASES = [
   { name:"PARTIKEL", tag:"Partikel -kah · -tah · -lah",
     brief:"Partikel -kah, -tah dan -lah menegaskan bahagian yang didepankan. Tap jubin jawapan yang betul — jubin akan disusun ke menara!",
-    chips:["-kah","-tah","-lah"], count:6, max:60 },
+    chips:["-kah","-tah","-lah"], count:4, max:40 },
   { name:"PENEGAS BEBAS", tag:"juga · jua · pun · sahaja · lagi · memang · hanya",
     brief:"Kata penegas bebas kedudukannya bebas — dalam subjek atau predikat. Cari kata penegas dalam ayat!",
-    chips:["juga","jua","pun","sahaja","lagi","memang","hanya"], count:4, max:40 },
+    chips:["juga","jua","pun","sahaja","lagi","memang","hanya"], count:3, max:30 },
   { name:"CABARAN", tag:"Partikel + penegas bebas",
     brief:"Campuran partikel dan penegas bebas. Baca soalan elok-elok, kemudian tap jubin yang betul!",
-    chips:["-kah","-tah","-lah","memang","hanya"], count:4, max:40 }
+    chips:["-kah","-tah","-lah","memang","hanya"], count:3, max:30 }
 ];
 
 const QS = [
-  /* ---- FASA 1: PARTIKEL (6) ---- */
-  { ph:0, text:"Apakah partikel penegas dalam ayat “Siapakah majikan kamu itu?”", opts:["-tah","-kah","-lah","-kan"], ans:1,
-    why:"“Siapakah” mengandungi partikel -kah. Bahagian yang ditegaskan (majikan kamu) didepankan." },
-  { ph:0, text:"Lengkapkan: “Pernah datang___ dia?”", opts:["-lah","-tah","-kah","-kan"], ans:2,
-    why:"“Pernah datangkah dia?” — partikel -kah menegaskan “datang”." },
-  { ph:0, text:"Lengkapkan: “Apa___ daya kita?”", opts:["-tah","-kah","-lah","-pun"], ans:0,
-    why:"“Apatah daya kita?” — partikel -tah pada “apa”." },
-  { ph:0, text:"Ayat mana yang BETUL?", opts:["Bapanya orang itulah.","Orang itulah bapanya.","Orang itu bapanyalah.","Itulah orang bapanya."], ans:1,
-    why:"“Orang itulah bapanya.” — bahagian yang ditegaskan “orang itu” didepankan, diikuti partikel -lah." },
-  { ph:0, text:"Ayat mana yang BETUL?", opts:["Rumah idamanku itulah.","Rumah itulah idamanku.","Itulah rumah idamanku.","Rumah itulah idaman kami."], ans:2,
-    why:"“Itulah rumah idamanku.” — frasa pendek “itu” didepankan bersama -lah." },
-  { ph:0, text:"Partikel penegas hanya berfungsi apabila bahagian yang ditegaskan…", opts:["didepankan","diletakkan di belakang","diulang dua kali","dijadikan subjek baharu"], ans:0,
-    why:"Peringatan: hanya berlaku apabila bahagian yang ditegaskan didepankan. Semuanya bentuk pascafrasa." },
-
-  /* ---- FASA 2: PENEGAS BEBAS (4) ---- */
-  { ph:1, text:"Apakah kata penegas dalam ayat “Hanya dia sahabat karib saya.”?", opts:["dia","Hanya","sahabat","karib"], ans:1,
-    why:"“Hanya” ialah kata penegas bebas — menegaskan “dia” dalam subjek." },
-  { ph:1, text:"Lengkapkan: “Kami ___ ingin ke pekan.”", opts:["-kah","juga","-tah","-lah"], ans:1,
-    why:"“Kami juga ingin ke pekan.” — “juga” ialah kata penegas bebas." },
-  { ph:1, text:"Lengkapkan: “Rombongan pengantin lelaki belum tiba ___.”", opts:["lagi","-lah","ialah","adalah"], ans:0,
-    why:"“…belum tiba lagi.” — “lagi” menegaskan keadaan “belum tiba”." },
-  { ph:1, text:"Yang manakah kata penegas bebas?", opts:["-lah","memang","-kah","ialah"], ans:1,
-    why:"“memang” kata penegas bebas (juga, jua, pun, sahaja, lagi, memang, hanya)." },
-
-  /* ---- FASA 3: CABARAN (4) ---- */
-  { ph:2, text:"Yang manakah BUKAN kata penegas?", opts:["pun","ialah","sahaja","hanya"], ans:1,
-    why:"“ialah” ialah kata pemeri, bukan kata penegas. “pun”, “sahaja”, “hanya” kata penegas bebas." },
-  { ph:2, text:"Kata penegas bebas boleh hadir…", opts:["dalam subjek atau predikat","di hujung ayat sahaja","selepas kata kerja sahaja","sebelum kata nama sahaja"], ans:0,
-    why:"Kedudukannya bebas: boleh dalam subjek atau predikat, sebagai prafrasa atau pascafrasa." },
-  { ph:2, text:"Ayat mana yang BETUL?", opts:["Ketua kumpulan itu dialah.","Dia ketualah kumpulan itu.","Dialah ketua kumpulan itu.","Dia lah ketua kumpulan itu."], ans:2,
-    why:"“Dialah ketua kumpulan itu.” — frasa “dia” didepankan bersama partikel -lah." },
-  { ph:2, text:"Yang manakah partikel penegas?", opts:["-tah","jua","hanya","memang"], ans:0,
-    why:"Partikel penegas ialah -kah, -tah dan -lah. “jua”, “hanya”, “memang” kata penegas bebas." }
-];
+  { ph:0, text:"Apakah partikel penegas dalam ayat “Siapakah majikan kamu itu?”", opts:["-tah","-kah","-lah","-kan"], ans:1, why:"“Siapakah” mengandungi partikel -kah. Bahagian yang ditegaskan (majikan kamu) didepankan." },
+  { ph:0, text:"Lengkapkan: “Pernah datang___ dia?”", opts:["-lah","-tah","-kah","-kan"], ans:2, why:"“Pernah datangkah dia?” — partikel -kah menegaskan “datang”." },
+  { ph:0, text:"Lengkapkan: “Apa___ daya kita?”", opts:["-tah","-kah","-lah","-pun"], ans:0, why:"“Apatah daya kita?” — partikel -tah pada “apa”." },
+  { ph:0, text:"Partikel penegas hanya berfungsi apabila bahagian yang ditegaskan…", opts:["didepankan","diletakkan di belakang","diulang dua kali","dijadikan subjek baharu"], ans:0, why:"Peringatan: hanya berlaku apabila bahagian yang ditegaskan didepankan. Semuanya bentuk pascafrasa." },
+  { ph:1, text:"Apakah kata penegas dalam ayat “Hanya dia sahabat karib saya.”?", opts:["dia","Hanya","sahabat","karib"], ans:1, why:"“Hanya” ialah kata penegas bebas — menegaskan “dia” dalam subjek." },
+  { ph:1, text:"Lengkapkan: “Kami ___ ingin ke pekan.”", opts:["-kah","juga","-tah","-lah"], ans:1, why:"“Kami juga ingin ke pekan.” — “juga” ialah kata penegas bebas." },
+  { ph:1, text:"Lengkapkan: “Rombongan pengantin lelaki belum tiba ___.”", opts:["lagi","-lah","ialah","adalah"], ans:0, why:"“…belum tiba lagi.” — “lagi” menegaskan keadaan “belum tiba”." },
+  { ph:2, text:"Yang manakah BUKAN kata penegas?", opts:["pun","ialah","sahaja","hanya"], ans:1, why:"“ialah” ialah kata pemeri, bukan kata penegas. “pun”, “sahaja”, “hanya” kata penegas bebas." },
+  { ph:2, text:"Kata penegas bebas boleh hadir…", opts:["dalam subjek atau predikat","di hujung ayat sahaja","selepas kata kerja sahaja","sebelum kata nama sahaja"], ans:0, why:"Kedudukannya bebas: boleh dalam subjek atau predikat, sebagai prafrasa atau pascafrasa." },
+  { ph:2, text:"Ayat mana yang BETUL?", opts:["Ketua kumpulan itu dialah.","Dia ketualah kumpulan itu.","Dialah ketua kumpulan itu.","Dia lah ketua kumpulan itu."], ans:2, why:"“Dialah ketua kumpulan itu.” — frasa “dia” didepankan bersama partikel -lah." }
+];;
 const TOTAL = QS.length;
-const STARTS = [0, 6, 10];
+const STARTS = [0, 4, 7];
 const BEST_KEY = "piko_penegas_stackit_best_v1";
 const STK_COLS = ["#ffe27a","#9de8ff","#ffb3d9","#c7b6ff","#a8f0c6","#ffc59e"];
 
@@ -596,7 +573,7 @@ function updateHud(){
   const st = $("#streak"); if (S.streak >= 2 && !$("#screen-play").hidden){ st.hidden = false; $("#streak-n").textContent = S.streak; } else st.hidden = true;
   $("#dots").setAttribute("aria-valuenow", String(S.results.filter(Boolean).length));
 }
-function renderBestTitle(){ const el = $("#best-line"); if (el) el.textContent = S.best ? `Rekod terbaik: ${S.best.marks}/140 · ${S.best.stars}/42 bintang` : "Belum ada rekod."; }
+function renderBestTitle(){ const el = $("#best-line"); if (el) el.textContent = S.best ? `Rekod terbaik: ${S.best.marks}/100 · ${S.best.stars}/30 bintang` : "Belum ada rekod."; }
 let toastTimer = null;
 function showToast(msg){ const t = $("#toast"); $("#toast-text").textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 2400); }
 function hideToast(){ $("#toast").hidden = true; }
@@ -750,16 +727,16 @@ function rankFor(pct){
   return { title:"Pelatih Manisan", desc:"Jangan risau — buka Nota ringkas dan cuba misi ini sekali lagi." };
 }
 function showDone(){
-  const pct = Math.round(S.marks / 140 * 100), r = rankFor(pct);
+  const pct = Math.round(S.marks / 100 * 100), r = rankFor(pct);
   $("#final-rank").textContent = r.title; $("#final-desc").textContent = r.desc;
   $("#final-score").textContent = S.marks;
-  $("#final-sub").textContent = `Tepat kali pertama: ${S.phaseFirst[0]+S.phaseFirst[1]+S.phaseFirst[2]} / ${TOTAL} · Bintang: ${S.stars} / 42`;
+  $("#final-sub").textContent = `Tepat kali pertama: ${S.phaseFirst[0]+S.phaseFirst[1]+S.phaseFirst[2]} / ${TOTAL} · Bintang: ${S.stars} / 30`;
   const n = pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 50 ? 1 : 0;
   [...$("#big-stars").children].forEach((s, i) => s.classList.toggle("on", i < n));
   $("#breakdown").innerHTML = PHASES.map((p, i) => `<div class="brow"><span>Fasa ${i + 1} · ${p.name}</span><b>${S.phaseMarks[i]} / ${p.max}</b></div>`).join("");
   const prev = S.best ? S.best.marks : 0, rec = S.marks > prev;
   if (rec){ saveBest(S.marks, S.stars); S.best = { marks: S.marks, stars: S.stars }; }
-  $("#best-line-done").innerHTML = rec ? `<b>Rekod baharu!</b> Markah terbaik kamu: ${S.marks}/140` : `Rekod terbaik kamu: ${prev}/140 · Markah misi ini: ${S.marks}/140`;
+  $("#best-line-done").innerHTML = rec ? `<b>Rekod baharu!</b> Markah terbaik kamu: ${S.marks}/100` : `Rekod terbaik kamu: ${prev}/100 · Markah misi ini: ${S.marks}/100`;
   showScreen("screen-done");
   stopBGM(); sfxWin(); confetti(pct >= 70 ? 120 : 70);
 }

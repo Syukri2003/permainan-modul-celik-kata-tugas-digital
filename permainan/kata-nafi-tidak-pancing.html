@@ -307,13 +307,13 @@ h1,h2,h3,.btn,.phase-name{font-family:var(--font-head)}
       <svg class="hero-mascot" viewBox="0 0 220 250" role="img" aria-label="Kapten Piko"><use href="#piko"/></svg>
       <div class="kicker"><span class="dot"></span> Misi Kata Nafi · Pancing Nafi</div>
       <h1><span class="t1">Kata Nafi</span><span class="t2">Tidak</span></h1>
-      <p class="hero-sub">Pancing ikan yang membawa frasa atau perkataan yang betul untuk <b>“tidak”</b>! 14 soalan, 3 fasa.</p>
+      <p class="hero-sub">Pancing ikan yang membawa frasa atau perkataan yang betul untuk <b>“tidak”</b>! 10 soalan, 3 fasa.</p>
       <div class="map" aria-label="Tiga fasa permainan">
-        <div class="map-node on"><span class="map-dot">1</span><span class="map-name">Frasa Kerja</span><span class="map-sub">6 soalan</span></div>
+        <div class="map-node on"><span class="map-dot">1</span><span class="map-name">Frasa Kerja</span><span class="map-sub">4 soalan</span></div>
         <span class="map-link" aria-hidden="true"></span>
-        <div class="map-node"><span class="map-dot">2</span><span class="map-name">Frasa Adjektif</span><span class="map-sub">4 soalan</span></div>
+        <div class="map-node"><span class="map-dot">2</span><span class="map-name">Frasa Adjektif</span><span class="map-sub">3 soalan</span></div>
         <span class="map-link" aria-hidden="true"></span>
-        <div class="map-node"><span class="map-dot">3</span><span class="map-name">Cabaran</span><span class="map-sub">4 soalan</span></div>
+        <div class="map-node"><span class="map-dot">3</span><span class="map-name">Cabaran</span><span class="map-sub">3 soalan</span></div>
       </div>
       <button id="btn-start" class="btn btn-play" type="button">▶ MULA PANCING!</button>
       <div class="hero-foot">
@@ -339,7 +339,7 @@ h1,h2,h3,.btn,.phase-name{font-family:var(--font-head)}
   <section id="screen-play" class="screen" hidden>
     <div class="hud">
       <span class="hud-phase" id="hud-phase">Fasa 1 · FRASA KERJA</span>
-      <span class="qcount" id="qcount">Soalan 1 / 14</span>
+      <span class="qcount" id="qcount">Soalan 1 / 10</span>
       <div class="hud-right">
         <span class="chip skor">SKOR <b id="skor">0</b></span>
         <span class="chip rekod">REKOD <b id="rekod">0</b></span>
@@ -372,8 +372,8 @@ h1,h2,h3,.btn,.phase-name{font-family:var(--font-head)}
       <h2 class="done-rank" id="final-rank">Juara Pancing</h2>
       <p class="done-desc" id="final-desc"></p>
       <div class="big-stars" id="big-stars" aria-hidden="true"><span>★</span><span>★</span><span>★</span></div>
-      <div class="done-score"><span class="big" id="final-score">0</span><span class="of">/ 140</span></div>
-      <div class="done-sub" id="final-sub">Tepat kali pertama: 0 / 14</div>
+      <div class="done-score"><span class="big" id="final-score">0</span><span class="of">/ 100</span></div>
+      <div class="done-sub" id="final-sub">Tepat kali pertama: 0 / 10</div>
       <div class="breakdown" id="breakdown"></div>
       <div class="best-line" id="best-line-done"></div>
       <button id="btn-replay" class="btn btn-primary" type="button">Main lagi</button>
@@ -417,52 +417,29 @@ h1,h2,h3,.btn,.phase-name{font-family:var(--font-head)}
 const PHASES = [
   { name:"FRASA KERJA", tag:"tidak + frasa kerja",
     brief:"Ikan di sungai ini membawa frasa. Pancing ikan yang frasanya boleh didahului dengan “tidak” — atau lengkapkan ayat dengan perkataan yang betul!",
-    chips:["turun ke sawah","akan datang lagi","pergi ke kenduri"], count:6, max:60 },
+    chips:["turun ke sawah","akan datang lagi","pergi ke kenduri"], count:4, max:40 },
   { name:"FRASA ADJEKTIF", tag:"tidak + frasa adjektif",
     brief:"“Tidak” juga menafikan frasa adjektif — sifat atau keadaan. Pancing ikan yang betul!",
-    chips:["benar","besar sangat","mahal"], count:4, max:40 },
+    chips:["benar","besar sangat","mahal"], count:3, max:30 },
   { name:"CABARAN", tag:"tidak… atau bukan?",
     brief:"Hati-hati! Ada ayat yang perlukan “bukan” kerana pertentangan maklumat. Baca soalan elok-elok sebelum memancing.",
-    chips:["bukan … tetapi …","frasa nama","frasa kerja"], count:4, max:40 }
+    chips:["bukan … tetapi …","frasa nama","frasa kerja"], count:3, max:30 }
 ];
 
 const QS = [
-  /* ---- FASA 1: FRASA KERJA (6) ---- */
-  { ph:0, kind:"frasa", text:"Frasa mana boleh didahului dengan “tidak”?", opts:["turun ke sawah","usaha saya","dari Ipoh","untuk Ratna"], ans:0,
-    why:"“Tidak turun ke sawah” — frasa kerja. “usaha saya”, “dari Ipoh”, “untuk Ratna” guna “bukan”." },
-  { ph:0, kind:"frasa", text:"Frasa mana boleh didahului dengan “tidak”?", opts:["akan datang lagi","seorang doktor","penjual kuih","untuk adik"], ans:0,
-    why:"“Tidak akan datang lagi” — frasa kerja. Frasa nama seperti “seorang doktor” guna “bukan”." },
-  { ph:0, kind:"blank", text:"Bapanya ___ turun ke sawah hari ini.", opts:["tidak","bukan","ialah","adalah"], ans:0,
-    why:"“turun ke sawah” ialah frasa kerja — gunakan “tidak”." },
-  { ph:0, kind:"frasa", text:"Frasa mana boleh didahului dengan “tidak”?", opts:["pergi ke kenduri","doktor","dari Ipoh","usaha saya"], ans:0,
-    why:"“Tidak pergi ke kenduri” — frasa kerja." },
-  { ph:0, kind:"blank", text:"Saya ___ akan datang lagi.", opts:["tidak","bukan","ialah","adalah"], ans:0,
-    why:"“akan datang lagi” ialah frasa kerja — gunakan “tidak”." },
-  { ph:0, kind:"frasa", text:"Frasa mana boleh didahului dengan “tidak”?", opts:["belajar bersungguh-sungguh","di sekolah","pada pagi","seorang guru"], ans:0,
-    why:"“Tidak belajar bersungguh-sungguh” — frasa kerja." },
-
-  /* ---- FASA 2: FRASA ADJEKTIF (4) ---- */
-  { ph:1, kind:"frasa", text:"Frasa mana boleh didahului dengan “tidak”?", opts:["benar","usaha saya","dari Ipoh","untuk Ratna"], ans:0,
-    why:"“Tidak benar” — frasa adjektif. “usaha saya”, “dari Ipoh”, “untuk Ratna” guna “bukan”." },
-  { ph:1, kind:"frasa", text:"Frasa mana boleh didahului dengan “tidak”?", opts:["besar sangat","doktor","kereta api","di sawah"], ans:0,
-    why:"“Tidak besar sangat” — frasa adjektif." },
-  { ph:1, kind:"blank", text:"Kenyataan itu ___ benar.", opts:["tidak","bukan","ialah","adalah"], ans:0,
-    why:"“benar” ialah frasa adjektif — gunakan “tidak”." },
-  { ph:1, kind:"blank", text:"Bandar itu ___ besar sangat.", opts:["tidak","bukan","ialah","adalah"], ans:0,
-    why:"“besar sangat” ialah frasa adjektif — gunakan “tidak”." },
-
-  /* ---- FASA 3: CABARAN (4) ---- */
-  { ph:2, kind:"blank", text:"Dia ___ hendak belajar, tetapi hendak bermain sahaja.", opts:["bukan","tidak","ialah","adalah"], ans:0,
-    why:"Pengecualian! Maksudnya pertentangan maklumat (belajar ↔ bermain) — gunakan “bukan”." },
-  { ph:2, kind:"frasa", text:"Frasa mana boleh didahului dengan “tidak”?", opts:["takut akan kegelapan","penjual kuih","dari Ipoh","untuk Ratna"], ans:0,
-    why:"“Tidak takut akan kegelapan” — frasa adjektif." },
-  { ph:2, kind:"blank", text:"Kereta api itu ___ datang dari Ipoh.", opts:["tidak","bukan","ialah","adalah"], ans:0,
-    why:"“datang dari Ipoh” ialah frasa kerja — gunakan “tidak”. Tiada pertentangan di sini." },
-  { ph:2, kind:"frasa", lead:"bukan", text:"Frasa mana boleh didahului dengan “bukan”?", opts:["doktor","pergi ke pekan","akan tiba nanti","benar"], ans:0,
-    why:"“doktor” ialah frasa nama — “bukan doktor”. Frasa kerja & adjektif (“pergi ke pekan”, “akan tiba nanti”, “benar”) guna “tidak”." }
-];
+  { ph:0, kind:"frasa", text:"Frasa mana boleh didahului dengan “tidak”?", opts:["turun ke sawah","usaha saya","dari Ipoh","untuk Ratna"], ans:0, why:"“Tidak turun ke sawah” — frasa kerja. “usaha saya”, “dari Ipoh”, “untuk Ratna” guna “bukan”." },
+  { ph:0, kind:"frasa", text:"Frasa mana boleh didahului dengan “tidak”?", opts:["akan datang lagi","seorang doktor","penjual kuih","untuk adik"], ans:0, why:"“Tidak akan datang lagi” — frasa kerja. Frasa nama seperti “seorang doktor” guna “bukan”." },
+  { ph:0, kind:"blank", text:"Bapanya ___ turun ke sawah hari ini.", opts:["tidak","bukan","ialah","adalah"], ans:0, why:"“turun ke sawah” ialah frasa kerja — gunakan “tidak”." },
+  { ph:0, kind:"frasa", text:"Frasa mana boleh didahului dengan “tidak”?", opts:["pergi ke kenduri","doktor","dari Ipoh","usaha saya"], ans:0, why:"“Tidak pergi ke kenduri” — frasa kerja." },
+  { ph:1, kind:"frasa", text:"Frasa mana boleh didahului dengan “tidak”?", opts:["benar","usaha saya","dari Ipoh","untuk Ratna"], ans:0, why:"“Tidak benar” — frasa adjektif. “usaha saya”, “dari Ipoh”, “untuk Ratna” guna “bukan”." },
+  { ph:1, kind:"frasa", text:"Frasa mana boleh didahului dengan “tidak”?", opts:["besar sangat","doktor","kereta api","di sawah"], ans:0, why:"“Tidak besar sangat” — frasa adjektif." },
+  { ph:1, kind:"blank", text:"Kenyataan itu ___ benar.", opts:["tidak","bukan","ialah","adalah"], ans:0, why:"“benar” ialah frasa adjektif — gunakan “tidak”." },
+  { ph:2, kind:"blank", text:"Dia ___ hendak belajar, tetapi hendak bermain sahaja.", opts:["bukan","tidak","ialah","adalah"], ans:0, why:"Pengecualian! Maksudnya pertentangan maklumat (belajar ↔ bermain) — gunakan “bukan”." },
+  { ph:2, kind:"frasa", text:"Frasa mana boleh didahului dengan “tidak”?", opts:["takut akan kegelapan","penjual kuih","dari Ipoh","untuk Ratna"], ans:0, why:"“Tidak takut akan kegelapan” — frasa adjektif." },
+  { ph:2, kind:"frasa", lead:"bukan", text:"Frasa mana boleh didahului dengan “bukan”?", opts:["doktor","pergi ke pekan","akan tiba nanti","benar"], ans:0, why:"“doktor” ialah frasa nama — “bukan doktor”. Frasa kerja & adjektif (“pergi ke pekan”, “akan tiba nanti”, “benar”) guna “tidak”." }
+];;
 const TOTAL = QS.length;
-const STARTS = [0, 6, 10];
+const STARTS = [0, 4, 7];
 const BEST_KEY = "piko_nafi_tidak_pancing_best_v1";
 
 let ac = null, master = null, comp = null, shaper = null, soundOn = true, isBgm = false, bgmTimer = null, seqStep = 0, nextNoteT = 0;
@@ -597,7 +574,7 @@ function updateHud(){
   const st = $("#streak"); if (S.streak >= 2 && !$("#screen-play").hidden){ st.hidden = false; $("#streak-n").textContent = S.streak; } else st.hidden = true;
   $("#dots").setAttribute("aria-valuenow", String(S.results.filter(Boolean).length));
 }
-function renderBestTitle(){ const el = $("#best-line"); if (el) el.textContent = S.best ? `Rekod terbaik: ${S.best.marks}/140 · ${S.best.stars}/42 bintang` : "Belum ada rekod."; }
+function renderBestTitle(){ const el = $("#best-line"); if (el) el.textContent = S.best ? `Rekod terbaik: ${S.best.marks}/100 · ${S.best.stars}/30 bintang` : "Belum ada rekod."; }
 let toastTimer = null;
 function showToast(msg){ const t = $("#toast"); $("#toast-text").textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 2600); }
 function hideToast(){ $("#toast").hidden = true; }
@@ -788,16 +765,16 @@ function rankFor(pct){
   return { title:"Pelatih Pancing", desc:"Jangan risau — baca Nota ringkas dan cuba misi ini sekali lagi." };
 }
 function showDone(){
-  const pct = Math.round(S.marks / 140 * 100), r = rankFor(pct);
+  const pct = Math.round(S.marks / 100 * 100), r = rankFor(pct);
   $("#final-rank").textContent = r.title; $("#final-desc").textContent = r.desc;
   $("#final-score").textContent = S.marks;
-  $("#final-sub").textContent = `Tepat kali pertama: ${S.phaseFirst[0]+S.phaseFirst[1]+S.phaseFirst[2]} / ${TOTAL} · Bintang: ${S.stars} / 42`;
+  $("#final-sub").textContent = `Tepat kali pertama: ${S.phaseFirst[0]+S.phaseFirst[1]+S.phaseFirst[2]} / ${TOTAL} · Bintang: ${S.stars} / 30`;
   const n = pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 50 ? 1 : 0;
   [...$("#big-stars").children].forEach((s, i) => s.classList.toggle("on", i < n));
   $("#breakdown").innerHTML = PHASES.map((p, i) => `<div class="brow"><span>Fasa ${i + 1} · ${p.name}</span><b>${S.phaseMarks[i]} / ${p.max}</b></div>`).join("");
   const prev = S.best ? S.best.marks : 0, rec = S.marks > prev;
   if (rec){ saveBest(S.marks, S.stars); S.best = { marks: S.marks, stars: S.stars }; }
-  $("#best-line-done").innerHTML = rec ? `<b>Rekod baharu!</b> Markah terbaik kamu: ${S.marks}/140` : `Rekod terbaik kamu: ${prev}/140 · Markah misi ini: ${S.marks}/140`;
+  $("#best-line-done").innerHTML = rec ? `<b>Rekod baharu!</b> Markah terbaik kamu: ${S.marks}/100` : `Rekod terbaik kamu: ${prev}/100 · Markah misi ini: ${S.marks}/100`;
   showScreen("screen-done");
   stopBGM(); sfxWin(); confetti(pct >= 70 ? 120 : 70);
 }

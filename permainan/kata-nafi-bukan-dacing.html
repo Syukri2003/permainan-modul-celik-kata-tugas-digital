@@ -295,13 +295,13 @@ h1,h2,h3,.btn,.phase-name{font-family:var(--font-head)}
       <svg class="hero-mascot" viewBox="0 0 220 250" role="img" aria-label="Kapten Piko"><use href="#piko"/></svg>
       <div class="kicker"><span class="dot"></span> Misi Kata Nafi · Dacing Nafi</div>
       <h1><span class="t1">Kata Nafi</span><span class="t2">Bukan</span></h1>
-      <p class="hero-sub">Seret kad ayat ke dulang <b>TEPAT</b> atau <b>SALAH</b> — dacing akan miring kalau betul! 14 soalan, 3 fasa.</p>
+      <p class="hero-sub">Seret kad ayat ke dulang <b>TEPAT</b> atau <b>SALAH</b> — dacing akan miring kalau betul! 10 soalan, 3 fasa.</p>
       <div class="map" aria-label="Tiga fasa permainan">
-        <div class="map-node on"><span class="map-dot">1</span><span class="map-name">Frasa</span><span class="map-sub">6 soalan</span></div>
+        <div class="map-node on"><span class="map-dot">1</span><span class="map-name">Frasa</span><span class="map-sub">4 soalan</span></div>
         <span class="map-link" aria-hidden="true"></span>
-        <div class="map-node"><span class="map-dot">2</span><span class="map-name">Pengecualian</span><span class="map-sub">4 soalan</span></div>
+        <div class="map-node"><span class="map-dot">2</span><span class="map-name">Pengecualian</span><span class="map-sub">3 soalan</span></div>
         <span class="map-link" aria-hidden="true"></span>
-        <div class="map-node"><span class="map-dot">3</span><span class="map-name">Cabaran</span><span class="map-sub">4 soalan</span></div>
+        <div class="map-node"><span class="map-dot">3</span><span class="map-name">Cabaran</span><span class="map-sub">3 soalan</span></div>
       </div>
       <button id="btn-start" class="btn btn-play" type="button">▶ MULA TIMBANG!</button>
       <div class="hero-foot">
@@ -327,7 +327,7 @@ h1,h2,h3,.btn,.phase-name{font-family:var(--font-head)}
   <section id="screen-play" class="screen" hidden>
     <div class="hud">
       <span class="hud-phase" id="hud-phase">Fasa 1 · FRASA</span>
-      <span class="qcount" id="qcount">Soalan 1 / 14</span>
+      <span class="qcount" id="qcount">Soalan 1 / 10</span>
       <div class="hud-right">
         <span class="chip skor">SKOR <b id="skor">0</b></span>
         <span class="chip rekod">REKOD <b id="rekod">0</b></span>
@@ -372,8 +372,8 @@ h1,h2,h3,.btn,.phase-name{font-family:var(--font-head)}
       <h2 class="done-rank" id="final-rank">Juara Dacing</h2>
       <p class="done-desc" id="final-desc"></p>
       <div class="big-stars" id="big-stars" aria-hidden="true"><span>★</span><span>★</span><span>★</span></div>
-      <div class="done-score"><span class="big" id="final-score">0</span><span class="of">/ 140</span></div>
-      <div class="done-sub" id="final-sub">Tepat kali pertama: 0 / 14</div>
+      <div class="done-score"><span class="big" id="final-score">0</span><span class="of">/ 100</span></div>
+      <div class="done-sub" id="final-sub">Tepat kali pertama: 0 / 10</div>
       <div class="breakdown" id="breakdown"></div>
       <div class="best-line" id="best-line-done"></div>
       <button id="btn-replay" class="btn btn-primary" type="button">Main lagi</button>
@@ -417,52 +417,29 @@ h1,h2,h3,.btn,.phase-name{font-family:var(--font-head)}
 const PHASES = [
   { name:"FRASA", tag:"bukan + frasa nama · frasa sendi nama",
     brief:"Baca ayat, perhatikan frasa selepas “bukan”. Seret kad ke dulang TEPAT atau SALAH — dacing akan miring!",
-    chips:["usaha saya","untuk Ratna","dari Ipoh"], count:6, max:60 },
+    chips:["usaha saya","untuk Ratna","dari Ipoh"], count:4, max:40 },
   { name:"PENGECUALIAN", tag:"pertentangan maklumat · tetapi",
     brief:"Ada kalanya “bukan” boleh di hadapan frasa kerja atau adjektif — asalkan maksudnya pertentangan maklumat. Timbang elok-elok!",
-    chips:["bukan … tetapi …","hendak belajar","malas"], count:4, max:40 },
+    chips:["bukan … tetapi …","hendak belajar","malas"], count:3, max:30 },
   { name:"CABARAN", tag:"bukan + frasa kerja? fikir dulu!",
     brief:"Ayat yang kelihatan betul boleh jadi salah. Periksa frasa selepas “bukan” sebelum seret kad!",
-    chips:["datang dari Ipoh","penjual kuih","pergi ke kenduri"], count:4, max:40 }
+    chips:["datang dari Ipoh","penjual kuih","pergi ke kenduri"], count:3, max:30 }
 ];
 
 const QS = [
-  /* ---- FASA 1: FRASA (6) ---- */
-  { ph:0, text:"Makanan itu bukan untuk Ratna.", betul:true,
-    why:"TEPAT — “untuk Ratna” ialah frasa sendi nama. “Bukan” menafikan frasa sendi nama." },
-  { ph:0, text:"Bapanya bukan turun ke sawah hari ini.", betul:false,
-    why:"SALAH — “turun ke sawah” ialah frasa kerja. Patut: “Bapanya tidak turun ke sawah hari ini.”" },
-  { ph:0, text:"Projek itu bukan usaha saya.", betul:true,
-    why:"TEPAT — “usaha saya” ialah frasa nama. “Bukan” menafikan frasa nama." },
-  { ph:0, text:"Kenyataan itu bukan benar.", betul:false,
-    why:"SALAH — “benar” ialah frasa adjektif. Patut: “Kenyataan itu tidak benar.”" },
-  { ph:0, text:"Kereta api itu bukan dari Ipoh.", betul:true,
-    why:"TEPAT — “dari Ipoh” ialah frasa sendi nama. “Bukan” menafikan frasa sendi nama." },
-  { ph:0, text:"Bandar itu bukan besar sangat.", betul:false,
-    why:"SALAH — “besar sangat” ialah frasa adjektif. Patut: “Bandar itu tidak besar sangat.”" },
-
-  /* ---- FASA 2: PENGECUALIAN (4) ---- */
-  { ph:1, text:"Dia bukan hendak belajar, tetapi hendak bermain sahaja.", betul:true,
-    why:"TEPAT — pengecualian: maksudnya pertentangan maklumat (belajar ↔ bermain)." },
-  { ph:1, text:"Hadiah ini bukan untuk saya, tetapi untuk adik.", betul:true,
-    why:"TEPAT — frasa sendi nama + pertentangan maklumat. “Bukan” betul di sini." },
-  { ph:1, text:"Dia bukan malas, tetapi letih.", betul:true,
-    why:"TEPAT — walaupun “malas” frasa adjektif, maksudnya pertentangan maklumat." },
-  { ph:1, text:"Murid itu bukan datang lewat walaupun dia keluar awal.", betul:false,
-    why:"SALAH — “datang lewat” frasa kerja, dan tiada pertentangan. Patut: “tidak datang lewat”." },
-
-  /* ---- FASA 3: CABARAN (4) ---- */
-  { ph:2, text:"Kereta api itu bukan datang dari Ipoh.", betul:false,
-    why:"SALAH — “datang dari Ipoh” ialah frasa kerja. Patut: “tidak datang dari Ipoh”." },
-  { ph:2, text:"Mak cik itu bukan penjual kuih, tetapi penjual nasi lemak.", betul:true,
-    why:"TEPAT — frasa nama + pertentangan maklumat (kuih ↔ nasi lemak)." },
-  { ph:2, text:"Hadiah ini untuk adik, bukan untuk saya.", betul:true,
-    why:"TEPAT — “bukan” di hadapan frasa sendi nama selepas predikat pertama." },
-  { ph:2, text:"Mereka bukan pergi ke kenduri semalam.", betul:false,
-    why:"SALAH — “pergi ke kenduri” ialah frasa kerja. Patut: “Mereka tidak pergi ke kenduri semalam.”" }
-];
+  { ph:0, text:"Makanan itu bukan untuk Ratna.", betul:true, why:"TEPAT — “untuk Ratna” ialah frasa sendi nama. “Bukan” menafikan frasa sendi nama." },
+  { ph:0, text:"Bapanya bukan turun ke sawah hari ini.", betul:false, why:"SALAH — “turun ke sawah” ialah frasa kerja. Patut: “Bapanya tidak turun ke sawah hari ini.”" },
+  { ph:0, text:"Projek itu bukan usaha saya.", betul:true, why:"TEPAT — “usaha saya” ialah frasa nama. “Bukan” menafikan frasa nama." },
+  { ph:0, text:"Kenyataan itu bukan benar.", betul:false, why:"SALAH — “benar” ialah frasa adjektif. Patut: “Kenyataan itu tidak benar.”" },
+  { ph:1, text:"Bandar itu bukan besar sangat.", betul:false, why:"SALAH — “besar sangat” ialah frasa adjektif. Patut: “Bandar itu tidak besar sangat.”" },
+  { ph:1, text:"Dia bukan hendak belajar, tetapi hendak bermain sahaja.", betul:true, why:"TEPAT — pengecualian: maksudnya pertentangan maklumat (belajar ↔ bermain)." },
+  { ph:1, text:"Hadiah ini bukan untuk saya, tetapi untuk adik.", betul:true, why:"TEPAT — frasa sendi nama + pertentangan maklumat. “Bukan” betul di sini." },
+  { ph:2, text:"Murid itu bukan datang lewat walaupun dia keluar awal.", betul:false, why:"SALAH — “datang lewat” frasa kerja, dan tiada pertentangan. Patut: “tidak datang lewat”." },
+  { ph:2, text:"Kereta api itu bukan datang dari Ipoh.", betul:false, why:"SALAH — “datang dari Ipoh” ialah frasa kerja. Patut: “tidak datang dari Ipoh”." },
+  { ph:2, text:"Mak cik itu bukan penjual kuih, tetapi penjual nasi lemak.", betul:true, why:"TEPAT — frasa nama + pertentangan maklumat (kuih ↔ nasi lemak)." }
+];;
 const TOTAL = QS.length;
-const STARTS = [0, 6, 10];
+const STARTS = [0, 4, 7];
 const BEST_KEY = "piko_nafi_bukan_dacing_best_v1";
 
 let ac = null, master = null, comp = null, shaper = null, soundOn = true, isBgm = false, bgmTimer = null, seqStep = 0, nextNoteT = 0;
@@ -597,7 +574,7 @@ function updateHud(){
   const st = $("#streak"); if (S.streak >= 2 && !$("#screen-play").hidden){ st.hidden = false; $("#streak-n").textContent = S.streak; } else st.hidden = true;
   $("#dots").setAttribute("aria-valuenow", String(S.results.filter(Boolean).length));
 }
-function renderBestTitle(){ const el = $("#best-line"); if (el) el.textContent = S.best ? `Rekod terbaik: ${S.best.marks}/140 · ${S.best.stars}/42 bintang` : "Belum ada rekod."; }
+function renderBestTitle(){ const el = $("#best-line"); if (el) el.textContent = S.best ? `Rekod terbaik: ${S.best.marks}/100 · ${S.best.stars}/30 bintang` : "Belum ada rekod."; }
 let toastTimer = null;
 function showToast(msg){ const t = $("#toast"); $("#toast-text").textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 2600); }
 function hideToast(){ $("#toast").hidden = true; }
@@ -811,16 +788,16 @@ function rankFor(pct){
   return { title:"Pelatih Dacing", desc:"Jangan risau — baca Nota ringkas dan cuba misi ini sekali lagi." };
 }
 function showDone(){
-  const pct = Math.round(S.marks / 140 * 100), r = rankFor(pct);
+  const pct = Math.round(S.marks / 100 * 100), r = rankFor(pct);
   $("#final-rank").textContent = r.title; $("#final-desc").textContent = r.desc;
   $("#final-score").textContent = S.marks;
-  $("#final-sub").textContent = `Tepat kali pertama: ${S.phaseFirst[0]+S.phaseFirst[1]+S.phaseFirst[2]} / ${TOTAL} · Bintang: ${S.stars} / 42`;
+  $("#final-sub").textContent = `Tepat kali pertama: ${S.phaseFirst[0]+S.phaseFirst[1]+S.phaseFirst[2]} / ${TOTAL} · Bintang: ${S.stars} / 30`;
   const n = pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 50 ? 1 : 0;
   [...$("#big-stars").children].forEach((s, i) => s.classList.toggle("on", i < n));
   $("#breakdown").innerHTML = PHASES.map((p, i) => `<div class="brow"><span>Fasa ${i + 1} · ${p.name}</span><b>${S.phaseMarks[i]} / ${p.max}</b></div>`).join("");
   const prev = S.best ? S.best.marks : 0, rec = S.marks > prev;
   if (rec){ saveBest(S.marks, S.stars); S.best = { marks: S.marks, stars: S.stars }; }
-  $("#best-line-done").innerHTML = rec ? `<b>Rekod baharu!</b> Markah terbaik kamu: ${S.marks}/140` : `Rekod terbaik kamu: ${prev}/140 · Markah misi ini: ${S.marks}/140`;
+  $("#best-line-done").innerHTML = rec ? `<b>Rekod baharu!</b> Markah terbaik kamu: ${S.marks}/100` : `Rekod terbaik kamu: ${prev}/100 · Markah misi ini: ${S.marks}/100`;
   showScreen("screen-done");
   stopBGM(); sfxWin(); confetti(pct >= 70 ? 120 : 70);
 }
