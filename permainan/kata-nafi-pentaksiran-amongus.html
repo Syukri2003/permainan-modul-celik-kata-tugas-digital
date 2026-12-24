@@ -165,6 +165,41 @@ body{
 .brow i{font-style:normal;color:var(--cyan)}
 .done-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:10px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:260;max-width:92vw;background:#fff5c2;border:3px solid #a97c00;color:#4a2d00;font-weight:800;font-size:.9rem;line-height:1.4;padding:10px 15px;border-radius:16px;box-shadow:0 10px 26px rgba(0,0,0,.45);animation:fbIn .2s ease both}
+
+/* ===== Among Us HUD & mechanics ===== */
+.map-wrap.dark .ship{filter:brightness(.4) saturate(.7);transition:filter .3s}
+.map-wrap.dark .taskbtn.active{filter:brightness(1.9)}
+.ctl-dock{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 10px 4px;flex-wrap:nowrap}
+#joy{position:relative;z-index:14;flex:none;width:98px;height:98px;border-radius:50%;background:#ffffff12;border:2px solid #6e82e8aa;display:grid;place-items:center;touch-action:none;box-shadow:inset 0 0 0 6px #0b113055}
+#joyKnob{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e6ecff,#7d92ee);border:2.5px solid #fff;box-shadow:0 5px 10px #0009;pointer-events:none}
+.hudbtn{position:relative;z-index:14;border-radius:50%;border:3px solid #fff;display:grid;place-items:center;font-family:var(--font-head);font-weight:800;cursor:pointer;padding:0;line-height:.95;text-align:center;user-select:none;flex:none}
+#btnUse{width:84px;height:84px;font-size:.86rem;background:linear-gradient(180deg,#c7d2ff,#8fa2f0);color:#101940;border-color:#e8edff;opacity:.55;box-shadow:0 5px 0 #0008}
+#btnUse.ready{opacity:1;background:linear-gradient(180deg,#fff58a,#ffd21f);color:#4a2d00;border-color:#fff8c9;animation:usePulse 1s infinite}
+@keyframes usePulse{0%,100%{box-shadow:0 5px 0 #0008,0 0 0 0 #ffd21f99}50%{box-shadow:0 5px 0 #0008,0 0 0 12px #ffd21f00}}
+#btnReport{display:none;width:74px;height:74px;font-size:.74rem;background:linear-gradient(180deg,#ff8a8a,#e03a3a);color:#fff;border-color:#ffdada;box-shadow:0 5px 5px #0008;margin-left:auto}
+#btnReport.show{display:grid;animation:usePulse 1s infinite}
+#btnReport.show + #btnUse{margin-left:0}
+.sab-banner{position:relative;z-index:16;width:fit-content;max-width:100%;margin:0 auto 8px;text-align:center;font-family:var(--font-head);font-weight:800;font-size:.74rem;line-height:1.35;color:#fff;background:#c51111f2;border:2px solid #ffb3b3;border-radius:18px;padding:7px 16px;box-shadow:0 4px 0 #4a0606,0 8px 20px #000a;animation:usePulse 1.2s infinite}
+.tasklist{position:relative;display:inline-block;margin:0 0 8px 2px;max-width:240px;background:#0b1130e6;border:1.5px solid #5f73d6;border-radius:12px;padding:3px 12px;font-family:var(--font-body);color:#e6ecff;font-size:.74rem;font-weight:700;box-shadow:0 3px 8px #0008}
+.tasklist summary{font-family:var(--font-head);font-weight:800;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--cyan);cursor:pointer;list-style:none;padding:2px 0}
+.tasklist summary::-webkit-details-marker{display:none}
+.tasklist summary::after{content:" ▾"}
+.tasklist[open] summary::after{content:" ▴"}
+.tasklist ul{list-style:none;margin:4px 0 4px;padding:0;display:grid;gap:3px;max-height:200px;overflow:auto}
+.tasklist li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.92}
+.tasklist li.done{color:#8ef0b0;text-decoration:line-through;opacity:.7}
+.npc.dead{display:none}
+.npc.imp{width:38px;height:48px;opacity:1;z-index:5}
+.body{position:absolute;width:42px;height:42px;transform:translate(-50%,-55%) rotate(-90deg);z-index:5;pointer-events:none;filter:drop-shadow(0 4px 3px #000a);opacity:.95}
+.body svg{width:100%;height:100%;display:block}
+.body::after{content:"";position:absolute;left:-6px;right:-6px;bottom:-6px;height:10px;border-radius:50%;background:#c51111aa;filter:blur(2px)}
+.player.ghost{opacity:.5;filter:drop-shadow(0 0 10px #9fd8ff)}
+.meetwin{text-align:center}
+.meetwin h2{font-family:var(--font-head);font-size:1.8rem;margin:2px 0 4px;color:var(--red);text-shadow:0 3px 0 #00000088}
+.meetwin p{font-weight:700;color:#d7defa;margin:0 0 10px;font-size:.94rem;line-height:1.45}
+.meet-crew{display:flex;justify-content:center;gap:6px;margin:4px 0 12px;flex-wrap:wrap}
+.meet-crew svg{width:52px;height:64px;filter:drop-shadow(0 5px 4px #0009)}
+.meetwin .btn{width:100%}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}}
 </style>
 </head>
@@ -188,7 +223,7 @@ body{
 <header class="topbar">
   <div class="brand"><span class="bstar">★</span> Aplikasi Kata Tugas Digital <span class="b2">· BM Tingkatan 2</span></div>
   <div class="top-right">
-    <a class="menu-btn" href="https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/?p=pentaksiran&v=76"><span>← Kembali</span></a>
+    <a class="menu-btn" href="https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/?p=pentaksiran&v=77"><span>← Kembali</span></a>
   </div>
 </header>
 
@@ -242,7 +277,9 @@ body{
       <div class="hud-right"><span class="chip">SKOR <b id="skor">0</b></span></div>
     </div>
     <div class="taskbar" aria-hidden="true"><span id="taskfill"></span></div>
+    <details class="tasklist" id="tasklist"><summary>Senarai Tugasan</summary><ul id="tasklistUl"></ul></details>
     <div class="map-wrap">
+      <div class="sab-banner" id="sabBanner" hidden>SABOTAJ! Lampu padam — selesaikan satu tugasan untuk baiki.<br>Impostor sedang memburu kamu!</div>
       <div class="ship" id="ship" aria-label="Peta kapal — sentuh untuk bergerak">
         <div class="room" style="left:31%;top:4%;width:38%;height:20%"><b>Kafeteria</b></div>
         <div class="room" style="left:4%;top:5%;width:23%;height:27%"><b>Reaktor</b></div>
@@ -253,11 +290,18 @@ body{
         <div class="room" style="left:73%;top:67%;width:23%;height:25%"><b>Storan</b></div>
         <div class="room corridor" style="left:32%;top:28%;width:36%;height:36%"><b>Koridor</b></div>
         <div id="npcLayer"></div>
+        <div id="bodyLayer"></div>
         <div id="taskLayer"></div>
+        <div class="npc imp" id="impostor" style="left:82%;top:86%"><svg viewBox="0 0 110 140" aria-hidden="true"><use href="#crew" style="color:#117F2D"/></svg></div>
         <div class="player" id="player"><svg viewBox="0 0 110 140"><use href="#crew" style="color:#C51111"/></svg><span class="player-tag">Kamu</span></div>
       </div>
+      <div class="ctl-dock">
+        <div id="joy" aria-label="Joystick gerakkan krew"><div id="joyKnob"></div></div>
+        <button id="btnReport" class="hudbtn" type="button">LAPOR</button>
+        <button id="btnUse" class="hudbtn" type="button">GUNA</button>
+      </div>
     </div>
-    <span class="map-hint">Gerakkan krew: sentuh peta / tekan anak panah — pergi ke stesen tugas berkelip!</span>
+    <span class="map-hint">Joystick / sentuh peta / anak panah untuk gerak — dekat stesen berkelip, tekan <b>GUNA</b>. Dekat mayat, tekan <b>LAPOR</b>.</span>
   </section>
 
   <!-- DONE -->
@@ -273,7 +317,7 @@ body{
       <p class="best-line" id="best-line-done"></p>
       <div class="done-actions">
         <button id="btn-replay" class="btn btn-play" type="button">Main lagi</button>
-        <a class="btn btn-ghost" href="https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/?p=pentaksiran&v=76">Kembali ke Pentaksiran</a>
+        <a class="btn btn-ghost" href="https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/?p=pentaksiran&v=77">Kembali ke Pentaksiran</a>
       </div>
     </div>
   </section>
@@ -286,6 +330,16 @@ body{
     <div class="tw-q" id="tw-q"></div>
     <div class="tw-opts" id="tw-opts"></div>
     <div class="tw-res" id="tw-res" hidden></div>
+  </div>
+</div>
+
+<div id="meetoverlay" class="overlay" hidden>
+  <div class="taskwin meetwin" role="dialog" aria-modal="true" aria-label="Laporan mayat">
+    <span class="tw-badge" style="background:#ff6b6b;color:#2b0606">LAPORAN MAYAT</span>
+    <h2>LAPORAN DARURAT!</h2>
+    <div class="meet-crew" id="meet-crew"></div>
+    <p id="meet-desc">Mayat dijumpai! Impostor melarikan diri.</p>
+    <button id="btnMeetClose" class="btn btn-yellow" type="button">Sambung Tugasan ▸</button>
   </div>
 </div>
 
@@ -348,15 +402,19 @@ const TASKPOS=[[43,12],[15,19],[85,19],[15,47],[85,47],[15,79],[85,79],[59,12],[
 const NPCS=[[26,70,"#38FEDC"],[74,30,"#F5F557"],[62,90,"#ED54BA"],[27,31,"#783DD8"]];
 const STAGE_OF=[0,0,0,0,1,1,1,2,2,2];
 const BEST_KEY="piko_nafi_pentaksiran_amongus_best_v1";
-let S={marks:0,done:0,results:new Array(TOTAL).fill(null),stageMarks:[0,0,0],stageCorrect:[0,0,0],stage:0,activeTask:null,answered:false,best:null};
+let S={marks:0,done:0,results:new Array(TOTAL).fill(null),stageMarks:[0,0,0],stageCorrect:[0,0,0],stage:0,activeTask:null,answered:false,ghost:false,sabotage:false,sab1:false,sab2:false,best:null};
 const P={x:50,y:50,tx:50,ty:50,walking:false};
 let dest=null, onArrive=null, moveTimer=null, lastTs=0;
+let npcs=[], bodies=[], useReadyTask=-1, reportReadyBody=-1;
+const imp={x:82,y:86,cd:2};
+let joy={active:false,dx:0,dy:0}, joyPid=null;
+const keys=new Set();
 let toastTimer=null;
 
 function loadBest(){ try{ S.best=JSON.parse(localStorage.getItem(BEST_KEY)||"null"); }catch(e){ S.best=null; } }
 function saveBest(m){ try{ localStorage.setItem(BEST_KEY,JSON.stringify({marks:m})); }catch(e){} }
-function resetState(){ S={marks:0,done:0,results:new Array(TOTAL).fill(null),stageMarks:[0,0,0],stageCorrect:[0,0,0],stage:0,activeTask:null,answered:false,best:S.best}; dest=null; onArrive=null; pendingTask=null; P.x=50;P.y=50;P.tx=50;P.ty=50;P.walking=false; clearInterval(moveTimer); moveTimer=null; }
-function showScreen(id){ ["screen-title","screen-stage","screen-play","screen-done"].forEach(x=>{ $("#"+x).hidden=x!==id; }); window.scrollTo({top:0,behavior:"instant"}); }
+function resetState(){ S={marks:0,done:0,results:new Array(TOTAL).fill(null),stageMarks:[0,0,0],stageCorrect:[0,0,0],stage:0,activeTask:null,answered:false,ghost:false,sabotage:false,sab1:false,sab2:false,best:S.best}; dest=null; onArrive=null; npcs=[]; bodies=[]; useReadyTask=-1; reportReadyBody=-1; joy.active=false; joy.dx=0; joy.dy=0; keys.clear(); P.x=50;P.y=50;P.tx=50;P.ty=50;P.walking=false; stopLoop(); const pl=$("#player"); if(pl){ pl.classList.remove("ghost"); const tg=pl.querySelector(".player-tag"); if(tg) tg.textContent="Kamu"; } const mo=$("#meetoverlay"); if(mo) mo.hidden=true; const to=$("#taskoverlay"); if(to) to.hidden=true; const mw=document.querySelector(".map-wrap"); if(mw) mw.classList.remove("dark"); const sb=$("#sabBanner"); if(sb) sb.hidden=true; if(joyPid!==null){ joyPid=null; const kn=$("#joyKnob"); if(kn) kn.style.transform=""; } }
+function showScreen(id){ ["screen-title","screen-stage","screen-play","screen-done"].forEach(x=>{ $("#"+x).hidden=x!==id; }); if(id!=="screen-play") stopLoop(); window.scrollTo({top:0,behavior:"instant"}); }
 function renderBestTitle(){ const el=$("#best-line"); if(el) el.textContent=S.best?`Skor terbaik: ${S.best.marks}/100`:"Belum ada rekod — jadilah krew terbaik!"; }
 function crewSvg(color){ return `<svg viewBox="0 0 110 140" aria-hidden="true"><use href="#crew" style="color:${color}"/></svg>`; }
 function showToast(msg){ const t=$("#toast"); t.textContent=msg; t.hidden=false; clearTimeout(toastTimer); toastTimer=setTimeout(()=>{ t.hidden=true; },2600); }
@@ -365,6 +423,10 @@ function showToast(msg){ const t=$("#toast"); t.textContent=msg; t.hidden=false;
 function buildMap(){
  const layer=$("#npcLayer"); layer.innerHTML="";
  NPCS.forEach(n=>{ const d=document.createElement("div"); d.className="npc"; d.style.left=n[0]+"%"; d.style.top=n[1]+"%"; d.innerHTML=crewSvg(n[2]); layer.appendChild(d); });
+ npcs=NPCS.map((n,i)=>({x:n[0],y:n[1],color:n[2],dead:false,el:layer.children[i]}));
+ bodies=[]; const bl=$("#bodyLayer"); if(bl) bl.innerHTML="";
+ imp.x=82; imp.y=86; imp.cd=2; const ie=$("#impostor"); if(ie){ ie.style.left=imp.x+"%"; ie.style.top=imp.y+"%"; ie.classList.remove("dead"); }
+ const mw=document.querySelector(".map-wrap"); if(mw) mw.classList.remove("dark"); const sb=$("#sabBanner"); if(sb) sb.hidden=true;
  const tl=$("#taskLayer"); tl.innerHTML="";
  FLAT.forEach((f,i)=>{
   const b=document.createElement("button"); b.type="button"; b.className="taskbtn"; b.id="task-"+i; b.style.left=TASKPOS[i][0]+"%"; b.style.top=TASKPOS[i][1]+"%";
@@ -385,57 +447,147 @@ function updateMapState(){
   b.disabled=false;
   b.innerHTML = done ? "✓" : (unlocked ? `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wrench"/></svg>` : `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#lock"/></svg>`);
  });
+ const ul=$("#tasklistUl");
+ const sm=document.querySelector("#tasklist summary"); if(sm) sm.textContent=`Tugasan · Tahap ${S.stage+1}`;
+ if(ul){ ul.innerHTML=FLAT.map((f,i)=> f.ti===S.stage ? `<li class="${S.results[i]?"done":""}">${S.results[i]?"✓":"▢"} Stesen ${i+1} · ${f.t.name}</li>` : "").join(""); }
+ updateActionButtons();
 }
 function placePlayer(){ const el=$("#player"); el.style.left=P.x+"%"; el.style.top=P.y+"%"; el.classList.toggle("walk",P.walking); }
-
+function startLoop(){ if(moveTimer) return; lastTs=performance.now(); moveTimer=setInterval(moveTick,30); }
+function stopLoop(){ if(moveTimer){ clearInterval(moveTimer); moveTimer=null; } P.walking=false; const el=$("#player"); if(el) el.classList.remove("walk"); }
 function walkTo(x,y,cb){
- P.tx=Math.max(5,Math.min(95,x)); P.ty=Math.max(6,Math.min(94,y));
- onArrive=cb||null; P.walking=true; placePlayer(); sfxTap();
- if(!moveTimer){ lastTs=performance.now(); moveTimer=setInterval(stepMove, 30); }
+ dest={x:Math.max(4,Math.min(96,x)),y:Math.max(4,Math.min(96,y))}; onArrive=cb||null; P.walking=true; placePlayer(); startLoop(); sfxTap();
 }
-function stepMove(){
+function moveTick(){
+ if($("#screen-play").hidden) return;
  const ts=performance.now(); const dt=Math.min(0.06,(ts-lastTs)/1000); lastTs=ts;
- const ship=$("#ship"); const w=ship.clientWidth||360, h=ship.clientHeight||460;
- const dx=(P.tx-P.x)/100*w, dy=(P.ty-P.y)/100*h;
- const d=Math.hypot(dx,dy); const sp=250;
- if(d<=sp*dt+2){
-  P.x=P.tx; P.y=P.ty; P.walking=false; placePlayer();
-  clearInterval(moveTimer); moveTimer=null;
-  const cb=onArrive; onArrive=null;
-  if(cb) cb(); else autoOpenNear();
-  return;
+ if(!$("#taskoverlay").hidden || !$("#meetoverlay").hidden){ return; }
+ const ship=$("#ship"); const w=ship.clientWidth||380, h=ship.clientHeight||470;
+ let vx=0, vy=0;
+ if(joy.active && (Math.abs(joy.dx)>0.08||Math.abs(joy.dy)>0.08)){ dest=null; onArrive=null; vx=joy.dx*245; vy=joy.dy*245; }
+ else {
+  let kx=0,ky=0; if(keys.has("ArrowLeft")||keys.has("a")||keys.has("A"))kx--; if(keys.has("ArrowRight")||keys.has("d")||keys.has("D"))kx++; if(keys.has("ArrowUp")||keys.has("w")||keys.has("W"))ky--; if(keys.has("ArrowDown")||keys.has("s")||keys.has("S"))ky++;
+  if(kx||ky){ const m=Math.hypot(kx,ky); vx=kx/m*245; vy=ky/m*245; dest=null; onArrive=null; }
+  else if(dest){
+   const dx=(dest.x-P.x)/100*w, dy=(dest.y-P.y)/100*h, d=Math.hypot(dx,dy);
+   if(d<=250*dt+2.5){ P.x=dest.x; P.y=dest.y; const cb=onArrive; dest=null; onArrive=null; P.walking=false; placePlayer(); updateActionButtons(); if(cb) cb(); impTick(dt); return; }
+   vx=dx/d*250; vy=dy/d*250;
+  }
  }
- P.x+=(dx/d*sp*dt)/w*100; P.y+=(dy/d*sp*dt)/h*100; placePlayer();
+ if(vx||vy){ P.x=Math.max(4,Math.min(96,P.x+vx*dt/w*100)); P.y=Math.max(4,Math.min(96,P.y+vy*dt/h*100)); P.walking=true; placePlayer(); }
+ else if(P.walking){ P.walking=false; placePlayer(); }
+ updateActionButtons();
+ impTick(dt);
 }
-function autoOpenNear(){
- const near=FLAT.findIndex((f,i)=>!S.results[i] && f.ti===S.stage && Math.hypot((TASKPOS[i][0]-P.x),(TASKPOS[i][1]-P.y))<5.5);
- if(near>=0) openTask(near);
+function nearestTask(){ let best=-1,bd=99; FLAT.forEach((f,i)=>{ if(S.results[i]||f.ti!==S.stage) return; const d=Math.hypot(TASKPOS[i][0]-P.x,TASKPOS[i][1]-P.y); if(d<bd){bd=d;best=i;} }); return bd<7?best:-1; }
+function nearestBody(){ let best=-1,bd=99; bodies.forEach((b,i)=>{ const d=Math.hypot(b.x-P.x,b.y-P.y); if(d<bd){bd=d;best=i;} }); return bd<7?best:-1; }
+function updateActionButtons(){
+ const overlaysOpen = !$("#taskoverlay").hidden || !$("#meetoverlay").hidden;
+ useReadyTask = overlaysOpen ? -1 : nearestTask();
+ const ub=$("#btnUse"); if(ub) ub.classList.toggle("ready", useReadyTask>=0);
+ reportReadyBody = overlaysOpen ? -1 : nearestBody();
+ const rb=$("#btnReport"); if(rb) rb.classList.toggle("show", reportReadyBody>=0);
 }
+function autoOpenNear(){}
 function tapTask(i){
  if(S.results[i]) { showToast("Tugasan ini sudah selesai ✓"); return; }
  const f=FLAT[i];
  if(f.ti>S.stage){ showToast("Stesen ini terkunci — selesaikan Tahap "+(S.stage+1)+" dahulu."); return; }
- if($("#taskoverlay").hidden===false) return;
+ if(!$("#taskoverlay").hidden || !$("#meetoverlay").hidden) return;
  walkTo(TASKPOS[i][0], TASKPOS[i][1], ()=>openTask(i));
 }
 function onMapClick(e){
- if($("#taskoverlay").hidden===false) return;
+ if(!$("#taskoverlay").hidden || !$("#meetoverlay").hidden) return;
  const rect=$("#ship").getBoundingClientRect();
  const x=(e.clientX-rect.left)/rect.width*100, y=(e.clientY-rect.top)/rect.height*100;
  if(x<3||x>97||y<3||y>97) return;
  walkTo(x,y);
 }
-
-/* keyboard movement */
+/* impostor AI */
+function impTick(dt){
+ if($("#screen-play").hidden) return;
+ const ie=$("#impostor"); if(!ie) return;
+ imp.cd=Math.max(0,imp.cd-dt);
+ const w=$("#ship").clientWidth||380, h=$("#ship").clientHeight||470;
+ const living=npcs.filter(n=>!n.dead);
+ let tx=imp.x, ty=imp.y, speed=0;
+ if(S.sabotage && !S.ghost){ tx=P.x; ty=P.y; speed=105; }
+ else if(living.length){
+  let best=living[0], bd=1e9; living.forEach(n=>{ const d=Math.hypot(n.x-imp.x,n.y-imp.y); if(d<bd){bd=d;best=n;} });
+  tx=best.x; ty=best.y; speed=46;
+ }
+ const dx=(tx-imp.x)/100*w, dy=(ty-imp.y)/100*h, d=Math.hypot(dx,dy);
+ if(d>1 && speed>0 && $("#taskoverlay").hidden && $("#meetoverlay").hidden){
+  const mv=Math.min(d, speed*dt); imp.x+=dx/d*mv/w*100; imp.y+=dy/d*mv/h*100;
+  imp.x=Math.max(5,Math.min(95,imp.x)); imp.y=Math.max(6,Math.min(94,imp.y));
+ }
+ ie.style.left=imp.x+"%"; ie.style.top=imp.y+"%";
+ if(S.sabotage && !S.ghost && Math.hypot(P.x-imp.x,P.y-imp.y)<4.4) killPlayer();
+ if(!S.sabotage && imp.cd<=0 && living.length>1){
+  const v=living.find(n=>Math.hypot(n.x-imp.x,n.y-imp.y)<4.4);
+  if(v){ killNPC(v); imp.cd=14; }
+ }
+}
+function killNPC(n){
+ n.dead=true; if(n.el) n.el.classList.add("dead");
+ const bl=$("#bodyLayer"); if(!bl) return;
+ const b=document.createElement("div"); b.className="body"; b.style.left=n.x+"%"; b.style.top=n.y+"%"; b.innerHTML=crewSvg(n.color); bl.appendChild(b);
+ bodies.push({x:n.x,y:n.y,color:n.color,el:b});
+ showToast("Mayat krew ditemui! Dekati dan tekan LAPOR.");
+ sfxWrong(); updateActionButtons();
+}
+function killPlayer(){
+ if(S.ghost) return; S.ghost=true;
+ const pl=$("#player"); pl.classList.add("ghost"); const tg=pl.querySelector(".player-tag"); if(tg) tg.textContent="Hantu";
+ sfxWrong(); showToast("Kamu ditikam impostor! Kini hantu — tugasan masih boleh disiapkan.");
+}
+function triggerSabotage(){
+ if(S.sabotage || S.ghost) return;
+ S.sabotage=true; imp.cd=0;
+ const mw=document.querySelector(".map-wrap"); if(mw) mw.classList.add("dark");
+ const sb=$("#sabBanner"); if(sb) sb.hidden=false;
+ initAudio(); tone(330,.2,"square",.08); tone(250,.25,"square",.08,.22); tone(330,.2,"square",.08,.45);
+ showToast("SABOTAJ! Lampu padam — selesaikan tugasan untuk baiki.");
+}
+function fixSabotage(){
+ if(!S.sabotage) return; S.sabotage=false;
+ const mw=document.querySelector(".map-wrap"); if(mw) mw.classList.remove("dark");
+ const sb=$("#sabBanner"); if(sb) sb.hidden=true;
+}
+function reportBody(i){
+ const b=bodies[i]; if(!b) return;
+ if(b.el) b.el.remove(); bodies.splice(i,1);
+ const crew=["#F5F557","#ED54BA","#38FEDC","#783DD8","#117F2D"];
+ document.querySelector("#meet-crew").innerHTML=crew.map(crewSvg).join("");
+ document.querySelector("#meet-desc").textContent="Mayat dijumpai! Laporan dihantar — impostor melarikan diri. Teruskan tugasan kamu.";
+ document.querySelector("#meetoverlay").hidden=false;
+ updateActionButtons(); initAudio(); tone(440,.15,"triangle",.09); tone(550,.15,"triangle",.09,.15);
+}
+/* joystick & keyboard */
+function joySet(e){
+ const joyEl=$("#joy"); const r=joyEl.getBoundingClientRect(); const cx=r.left+r.width/2, cy=r.top+r.height/2;
+ let dx=(e.clientX-cx)/(r.width/2), dy=(e.clientY-cy)/(r.height/2); const m=Math.hypot(dx,dy); if(m>1){dx/=m;dy/=m;}
+ joy.dx=dx; joy.dy=dy; joy.active=true; const kn=$("#joyKnob"); if(kn) kn.style.transform=`translate(${dx*27}px,${dy*27}px)`;
+}
+function joyEnd(e){
+ if(joyPid===null) return; if(e && e.pointerId!==undefined && e.pointerId!==joyPid) return;
+ joyPid=null; joy.active=false; joy.dx=0; joy.dy=0; const kn=$("#joyKnob"); if(kn) kn.style.transform="";
+}
+const joyEl=$("#joy");
+if(joyEl){
+ joyEl.addEventListener("pointerdown",e=>{ e.preventDefault(); e.stopPropagation(); joyPid=e.pointerId; try{joyEl.setPointerCapture(e.pointerId);}catch(err){} startLoop(); joySet(e); });
+ joyEl.addEventListener("pointermove",e=>{ if(joyPid===e.pointerId) joySet(e); });
+ joyEl.addEventListener("pointerup",joyEnd); joyEl.addEventListener("pointercancel",joyEnd);
+}
 window.addEventListener("keydown",e=>{
- if($("#screen-play").hidden || $("#taskoverlay").hidden===false) return;
- const step=6; let nx=P.x, ny=P.y, moved=false;
- if(e.key==="ArrowLeft"||e.key==="a"||e.key==="A"){ nx-=step; moved=true; }
- else if(e.key==="ArrowRight"||e.key==="d"||e.key==="D"){ nx+=step; moved=true; }
- else if(e.key==="ArrowUp"||e.key==="w"||e.key==="W"){ ny-=step; moved=true; }
- else if(e.key==="ArrowDown"||e.key==="s"||e.key==="S"){ ny+=step; moved=true; }
- if(moved){ e.preventDefault(); walkTo(nx,ny); }
+ if($("#screen-play").hidden || !$("#taskoverlay").hidden || !$("#meetoverlay").hidden) return;
+ if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","a","d","w","s","A","D","W","S"].includes(e.key)){ keys.add(e.key); e.preventDefault(); startLoop(); }
 });
+window.addEventListener("keyup",e=>{ keys.delete(e.key); });
+const tlEl=$("#tasklist"); if(tlEl) tlEl.addEventListener("click",e=>e.stopPropagation());
+$("#btnUse").addEventListener("click",e=>{ e.stopPropagation(); if(!$("#taskoverlay").hidden || !$("#meetoverlay").hidden) return; if(useReadyTask>=0) openTask(useReadyTask); else showToast("Dekati stesen tugasan berkelip dahulu, kemudian tekan GUNA."); });
+$("#btnReport").addEventListener("click",e=>{ e.stopPropagation(); if(reportReadyBody>=0) reportBody(reportReadyBody); });
+$("#btnMeetClose").addEventListener("click",()=>{ sfxTap(); const mo=$("#meetoverlay"); mo.hidden=true; updateActionButtons(); });
 
 /* ---------- tahap ---------- */
 function showStageIntro(ti){
@@ -455,7 +607,7 @@ function startTahap(ti){
  S.stage=ti;
  const t=TAHAP[ti];
  const pill=$("#stage-pill"); pill.style.background=t.color; pill.textContent=`Tahap ${ti+1} · ${t.name}`;
- showScreen("screen-play"); buildMap(); updateHud(); sfxUnlock();
+ showScreen("screen-play"); buildMap(); updateHud(); sfxUnlock(); startLoop(); updateActionButtons();
 }
 function showStageSummary(ti){
  const t=TAHAP[ti], mk=S.stageMarks[ti], cor=S.stageCorrect[ti], n=t.qs.length, last=ti===TAHAP.length-1;
@@ -479,7 +631,8 @@ function updateHud(){
 /* ---------- tugasan (overlay) ---------- */
 let pendingTask=null;
 function openTask(i){
- if($("#taskoverlay").hidden===false) return;
+ if(S.results[i]) return;
+ if($("#taskoverlay").hidden===false || !$("#meetoverlay").hidden) return;
  const f=FLAT[i]; S.activeTask=i; S.answered=false;
  S.stage=Math.max(S.stage, f.ti);
  const t=f.t;
@@ -510,6 +663,7 @@ function answerTask(sel){
  const i=S.activeTask, f=FLAT[i], q=f.q, ok=sel===q.ans;
  $$("#tw-opts .opt").forEach((b,bi)=>{ b.disabled=true; if(bi===q.ans) b.classList.add("correct"); else if(bi===sel) b.classList.add("wrong"); else b.classList.add("dim"); });
  S.results[i]={ok,sel}; S.done++;
+ if(S.sabotage) fixSabotage();
  if(ok){ S.marks+=10; S.stageMarks[f.ti]+=10; S.stageCorrect[f.ti]++; sfxCorrect(); } else sfxWrong();
  updateHud(); updateMapState();
  const res=$("#tw-res"); res.hidden=false; res.className="tw-res "+(ok?"ok":"bad"); res.innerHTML="";
@@ -529,6 +683,9 @@ function afterTask(i){
  if(f.qi===t.qs.length-1){ showStageSummary(f.ti); return; }
  // kembali ke kapal — aktifkan stesen seterusnya (dalam tahap sama)
  P.x=TASKPOS[i][0]; P.y=TASKPOS[i][1]; placePlayer(); updateHud(); updateMapState();
+ if(S.done===2 && !S.sab1){ S.sab1=true; triggerSabotage(); }
+ else if(S.done===5 && !S.sab2){ S.sab2=true; triggerSabotage(); }
+ startLoop(); updateActionButtons();
 }
 
 /* ---------- keputusan ---------- */
