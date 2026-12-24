@@ -991,26 +991,21 @@ function closeLightbox(){ const lb=document.getElementById("lightbox"); if(lb) l
 function nafiPermainan(i, fromTab){
  if(!nafiNotesDone()){ nafiLocked(i,"permainan"); return; }
  setTheme("Kata Nafi"); setTab(fromTab?"games":"topics");
- start("Ruang Permainan","","Kata Nafi");
+ start("Permainan","Tiga permainan interaktif Kata Nafi — setiap satu 3 soalan.","Kata Nafi");
  if(!fromTab) crumbs(["Menu utama",home],[groups[i].name,()=>group(i)],["Kata Nafi",()=>nafiMenu(i)]);
  const base="https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/";
- const wrap=add(app,"div","game-list theme-nafi");
- const head=add(wrap,"div","game-list-head");
- add(head,"span","game-list-dot");
- add(head,"h2","game-list-title","Kata Nafi");
- add(head,"span","game-list-count","3 permainan");
- const rows=add(wrap,"div","game-list-rows");
+ const wrap=add(app,"div","nafi-subs theme-nafi");
  const games=[
-  {t:"Kapal Kargo Nafi", d:"Tarik & lepas · 3 soalan", href:base+"kata-nafi-kapal-kargo.html?v=88", ico:SUB_ICON.kapal},
-  {t:"Telegram Nafi", d:"Isi tempat kosong · 3 soalan", href:base+"kata-nafi-telegram.html?v=88", ico:SUB_ICON.telegram},
-  {t:"Dacing Nafi", d:"Permainan asal · 3 soalan", href:base+"kata-nafi-bukan-dacing.html?v=88", ico:SUB_ICON.dacing}
+  {t:"Kapal Kargo Nafi", d:"Tarik & lepas · 3 soalan", href:base+"kata-nafi-kapal-kargo.html?v=89", ico:SUB_ICON.kapal},
+  {t:"Telegram Nafi", d:"Isi tempat kosong · 3 soalan", href:base+"kata-nafi-telegram.html?v=89", ico:SUB_ICON.telegram},
+  {t:"Dacing Nafi", d:"Permainan asal · 3 soalan", href:base+"kata-nafi-bukan-dacing.html?v=89", ico:SUB_ICON.dacing}
  ];
  games.forEach(g=>{
-  const a=document.createElement("a"); a.href=g.href; a.target="_blank"; a.rel="noopener"; a.className="game-row";
-  const ic=add(a,"span","game-row-ico"); ic.innerHTML=g.ico;
-  const tx=add(a,"span","game-row-tx"); add(tx,"strong","game-row-name",g.t); add(tx,"span","game-row-desc",g.d);
-  const ar=add(a,"span","game-row-arrow","↗"); ar.setAttribute("aria-hidden","true");
-  rows.append(a);
+  const a=document.createElement("a"); a.href=g.href; a.target="_blank"; a.rel="noopener"; a.className="nafi-subcard";
+  const ic=add(a,"span","nafi-subico"); ic.innerHTML=g.ico;
+  const copy=add(a,"span","nafi-subcopy"); add(copy,"strong","nafi-subname",g.t); add(copy,"span","nafi-subdesc",g.d);
+  const ar=add(a,"span","nafi-subarrow","↗"); ar.setAttribute("aria-hidden","true");
+  wrap.append(a);
  });
  if(!fromTab) button(app,"← Kembali ke Kata Nafi",()=>nafiMenu(i),"btn ghost nota-back");
 }
@@ -1021,7 +1016,7 @@ function nafiPentaksiran(i){
  crumbs(["Menu utama",home],[groups[i].name,()=>group(i)],["Kata Nafi",()=>nafiMenu(i)]);
  const base="https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/";
  const wrap=add(app,"div","nafi-subs theme-nafi");
- const a=document.createElement("a"); a.href=base+"kata-nafi-pentaksiran-tembak.html?v=88"; a.target="_blank"; a.rel="noopener"; a.className="nafi-subcard";
+ const a=document.createElement("a"); a.href=base+"kata-nafi-pentaksiran-tembak.html?v=89"; a.target="_blank"; a.rel="noopener"; a.className="nafi-subcard";
  const ic=add(a,"span","nafi-subico"); ic.innerHTML=SUB_ICON.tembak;
  const copy=add(a,"span","nafi-subcopy"); add(copy,"strong","nafi-subname","Tembak Nafi");
  const ar=add(a,"span","nafi-subarrow","↗"); ar.setAttribute("aria-hidden","true");
