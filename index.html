@@ -922,10 +922,7 @@ function nafiSoon(i,kind){
  start(isGame?"Permainan":"Pentaksiran", isGame?"Permainan Kata Nafi sedang dirancang. Akan datang.":"Pentaksiran Kata Nafi sedang dirancang. Akan datang.", "Kata Nafi");
  crumbs(["Menu utama",home],[groups[i].name,()=>group(i)],["Kata Nafi",()=>nafiMenu(i)]);
  const panel=add(app,"section","soon-panel");
- const ic=add(panel,"div","soon-ico");
- ic.innerHTML=isGame?SUB_ICON.permainan:SUB_ICON.pentaksiran;
  add(panel,"h2","",isGame?"Permainan akan datang":"Pentaksiran akan datang");
- add(panel,"p","",isGame?"Permainan Kata Nafi sedang dirancang semula. Sementara itu, baca Nota dahulu.":"Pentaksiran Kata Nafi sedang dirancang. Akan dikemas kini kemudian.");
  button(app,"← Kembali ke Kata Nafi",()=>nafiMenu(i),"btn ghost nota-back");
 }
 function readNafi(i,index){
@@ -1684,10 +1681,7 @@ function gamesTab(){
  setTheme(""); setTab("games");
  start("Permainan","Permainan sedang dirancang semula. Akan datang.","Permainan interaktif");
  const panel=add(app,"section","soon-panel");
- const ic=add(panel,"div","soon-ico");
- ic.innerHTML=SUB_ICON.permainan;
  add(panel,"h2","","Permainan akan datang");
- add(panel,"p","","Permainan Kata Nafi sedang dirancang semula. Sementara itu, buka tab Topik → Kata Nafi → Nota untuk membaca nota.");
 }
 function infoTab(){
  setTheme(""); setTab("info");
