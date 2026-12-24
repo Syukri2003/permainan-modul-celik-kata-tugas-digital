@@ -189,8 +189,7 @@ body{
 <header class="topbar">
   <div class="brand"><span class="bstar">★</span> Aplikasi Kata Tugas Digital <span class="b2">· BM Tingkatan 2</span></div>
   <div class="top-right">
-    <a class="menu-btn" href="https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/" title="Balik ke aplikasi">
-      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20h-6v-5.5H9V20H3z" fill="currentColor"/></svg><span>Menu</span></a>
+    <a class="menu-btn" href="https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/?p=permainan&v=71" title="Kembali ke menu Permainan"><span>← Kembali</span></a>
     <button id="btn-sound" class="icon-btn" type="button" aria-label="Tutup bunyi" title="Bunyi">
       <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="wave" d="M16 8.5c1.6 1.7 1.6 5.3 0 7M18.6 6c3 3 3 9 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="mute" d="M8 9l6 6M14 9l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"/></svg>
     </button>
@@ -205,8 +204,8 @@ body{
       <div class="hero-grid">
         <div>
           <h1>Kapal Kargo Nafi</h1>
-          <p>Piko memunggah kad ayat ke dalam kapal <b>BUKAN</b> atau <b>TIDAK</b>. Seret kad ke kapal yang betul — atau tekan kad kemudian tekan kapal.</p>
-          <div class="meta-pills"><span>3 soalan</span><span>12 kad</span><span>30 markah</span></div>
+          <p>Piko memunggah kad <b>frasa</b> ke dalam kapal <b>BUKAN</b> atau <b>TIDAK</b>. Seret kad ke kapal yang betul — atau tekan kad kemudian tekan kapal.</p>
+          <div class="meta-pills"><span>3 soalan</span><span>12 frasa</span><span>30 markah</span></div>
           <div class="hero-actions">
             <button id="btn-start" class="btn btn-play" type="button">▶ Mula Memunggah</button>
             <button id="btn-notes" class="btn ghost" type="button">Nota ringkas</button>
@@ -381,23 +380,23 @@ function sfxReveal(){ initAudio(); tone(440,.14,"sine",.09); tone(330,.2,"sine",
 
 /* ---------- Data ---------- */
 const ROUNDS = [
- { name:"Asas Bukan & Tidak", title:"Bukan & Tidak", tip:"Frasa nama/sendi nama → kapal BUKAN; frasa kerja/adjektif → kapal TIDAK.", cards:[
-   {t:"Buku itu ____ milik saya.", a:"bukan", why:"“milik saya” ialah frasa nama → bukan."},
-   {t:"Mereka ____ bermain bola sepak di padang.", a:"tidak", why:"“bermain bola sepak” ialah frasa kerja → tidak."},
-   {t:"Hadiah ini ____ untuk adik.", a:"bukan", why:"“untuk adik” ialah frasa sendi nama → bukan."},
-   {t:"Cuaca hari ini ____ sejuk.", a:"tidak", why:"“sejuk” ialah frasa adjektif → tidak."}
+ { name:"Frasa Nama & Frasa Kerja", title:"Bukan & Tidak", tip:"Frasa nama/sendi nama → “bukan”; frasa kerja/adjektif → “tidak”.", cards:[
+   {t:"milik saya", a:"bukan", why:"Frasa nama → “bukan milik saya”."},
+   {t:"bermain bola sepak", a:"tidak", why:"Frasa kerja → “tidak bermain bola sepak”."},
+   {t:"untuk adik", a:"bukan", why:"Frasa sendi nama → “bukan untuk adik”."},
+   {t:"sejuk", a:"tidak", why:"Frasa adjektif → “tidak sejuk”."}
  ]},
- { name:"Frasa Nama, Kerja & Adjektif", title:"Bukan & Tidak", tip:"Periksa frasa selepas tempat kosong: frasa nama/sendi → BUKAN; frasa kerja/adjektif → TIDAK.", cards:[
-   {t:"Rumah itu ____ rumah pusaka.", a:"bukan", why:"“rumah pusaka” ialah frasa nama → bukan."},
-   {t:"Adik ____ tidur pada waktu siang.", a:"tidak", why:"“tidur” ialah frasa kerja → tidak."},
-   {t:"Peserta itu ____ dari Sabah.", a:"bukan", why:"“dari Sabah” ialah frasa sendi nama → bukan."},
-   {t:"Laluan itu ____ licin.", a:"tidak", why:"“licin” ialah frasa adjektif → tidak."}
+ { name:"Frasa Nama, Kerja & Adjektif", title:"Bukan & Tidak", tip:"Periksa jenis frasa: frasa nama/sendi → BUKAN; frasa kerja/adjektif → TIDAK.", cards:[
+   {t:"rumah pusaka", a:"bukan", why:"Frasa nama → “bukan rumah pusaka”."},
+   {t:"tidur pada waktu siang", a:"tidak", why:"Frasa kerja → “tidak tidur pada waktu siang”."},
+   {t:"dari Sabah", a:"bukan", why:"Frasa sendi nama → “bukan dari Sabah”."},
+   {t:"licin", a:"tidak", why:"Frasa adjektif → “tidak licin”."}
  ]},
- { name:"Cabaran & Pengecualian", title:"Bukan & Tidak", tip:"Pengecualian: “bukan” boleh di hadapan frasa kerja/adjektif jika maksudnya pertentangan maklumat (cth. bukan … tetapi …).", cards:[
-   {t:"Dia ____ hendak belajar, tetapi hendak bermain sahaja.", a:"bukan", why:"Pengecualian: pertentangan maklumat (belajar ↔ bermain) → bukan."},
-   {t:"Murid itu ____ datang lewat walaupun dia keluar awal.", a:"tidak", why:"“datang lewat” ialah frasa kerja dan tiada pertentangan → tidak."},
-   {t:"Mak cik itu ____ penjual kuih, tetapi penjual nasi lemak.", a:"bukan", why:"Pengecualian: frasa nama + pertentangan maklumat (kuih ↔ nasi lemak) → bukan."},
-   {t:"Bandar itu ____ besar sangat.", a:"tidak", why:"“besar sangat” ialah frasa adjektif → tidak."}
+ { name:"Cabaran & Pengecualian", title:"Bukan & Tidak", tip:"Pengecualian: “bukan” boleh hadir jika maksudnya pertentangan maklumat (cth. bukan … tetapi …).", cards:[
+   {t:"hendak belajar, tetapi hendak bermain", a:"bukan", why:"Pengecualian: pertentangan maklumat (belajar ↔ bermain) → “bukan”."},
+   {t:"datang lewat walaupun keluar awal", a:"tidak", why:"Frasa kerja dan tiada pertentangan → “tidak”."},
+   {t:"penjual kuih, tetapi penjual nasi lemak", a:"bukan", why:"Pengecualian + frasa nama (kuih ↔ nasi lemak) → “bukan”."},
+   {t:"besar sangat", a:"tidak", why:"Frasa adjektif → “tidak besar sangat”."}
  ]}
 ];
 const BEST_KEY="piko_nafi_kapal_kargo_best_v1";
@@ -431,7 +430,7 @@ function renderRound(){
  $("#hud-phase").textContent=`Soalan ${S.idx+1} · ${R.name}`;
  $("#qcount").textContent=`Soalan ${S.idx+1} / ${ROUNDS.length}`;
  $("#qnum").textContent=`Soalan ${S.idx+1}`;
- $("#qtext").textContent="Seret kad ayat di bawah ke kapal BUKAN atau TIDAK.";
+ $("#qtext").textContent="Frasa mana boleh mengikuti “bukan” atau “tidak”? Seret kad ke kapal yang betul.";
  $("#cnt-bukan").textContent="0"; $("#cnt-tidak").textContent="0";
  $("#cargo-bukan").innerHTML=""; $("#cargo-tidak").innerHTML="";
  $("#ship-bukan").className="ship b"; $("#ship-tidak").className="ship t";
@@ -440,11 +439,8 @@ function renderRound(){
  updateHud();
 }
 function makeCard(item,i){
- const c=document.createElement("div"); c.className="card"; c.dataset.i=i; c.dataset.ans=item.a; c.setAttribute("role","button"); c.tabIndex=0; c.setAttribute("aria-label","Kad ayat: "+item.t.replace("____","kosong"));
- const parts=item.t.split("____");
- c.appendChild(document.createTextNode(parts[0]||""));
- const bl=document.createElement("span"); bl.className="blank"; bl.textContent="\u00a0"; c.appendChild(bl);
- c.appendChild(document.createTextNode(parts[1]||""));
+ const c=document.createElement("div"); c.className="card"; c.dataset.i=i; c.dataset.ans=item.a; c.setAttribute("role","button"); c.tabIndex=0; c.setAttribute("aria-label","Kad frasa: "+item.t);
+ c.textContent=item.t;
  c.addEventListener("pointerdown",e=>startDrag(e,c));
  c.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); selectCard(c); } });
  return c;

@@ -902,9 +902,9 @@ function nafiPermainan(i, fromTab){
  const base="https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/";
  const wrap=add(app,"div","nafi-subs theme-nafi");
  const games=[
-  {t:"Kapal Kargo Nafi", d:"Tarik & lepas · 3 soalan", href:base+"kata-nafi-kapal-kargo.html", ico:SUB_ICON.kapal},
-  {t:"Telegram Nafi", d:"Isi tempat kosong · 3 soalan", href:base+"kata-nafi-telegram.html", ico:SUB_ICON.telegram},
-  {t:"Dacing Nafi", d:"Permainan asal · 3 soalan", href:base+"kata-nafi-bukan-dacing.html", ico:SUB_ICON.dacing}
+  {t:"Kapal Kargo Nafi", d:"Tarik & lepas · 3 soalan", href:base+"kata-nafi-kapal-kargo.html?v=71", ico:SUB_ICON.kapal},
+  {t:"Telegram Nafi", d:"Isi tempat kosong · 3 soalan", href:base+"kata-nafi-telegram.html?v=71", ico:SUB_ICON.telegram},
+  {t:"Dacing Nafi", d:"Permainan asal · 3 soalan", href:base+"kata-nafi-bukan-dacing.html?v=71", ico:SUB_ICON.dacing}
  ];
  games.forEach(g=>{
   const a=document.createElement("a"); a.href=g.href; a.target="_blank"; a.rel="noopener"; a.className="nafi-subcard";
@@ -1722,5 +1722,9 @@ function initTabs(){
  });
 }
 const bl=document.querySelector(".brand-logo"); if(bl) bl.src=LOGO; const fav=document.createElement("link"); fav.rel="icon"; fav.href=LOGO; document.head.append(fav);
-document.querySelector("#home").onclick=home;initTabs();home();
+document.querySelector("#home").onclick=home;initTabs();
+const __p=new URLSearchParams(location.search).get("p");
+if(__p==="permainan"){ nafiPermainan(2,true); }
+else if(__p==="notaNafi"){ nafiNota(2); }
+else { home(); }
 </script></html>
