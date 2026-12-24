@@ -382,22 +382,22 @@ function sfxReveal(){ initAudio(); tone(440,.14,"sine",.09); tone(330,.2,"sine",
 /* ---------- Data ---------- */
 const ROUNDS = [
  { name:"Asas Bukan & Tidak", title:"Bukan & Tidak", tip:"Frasa nama/sendi nama → kapal BUKAN; frasa kerja/adjektif → kapal TIDAK.", cards:[
-   {t:"Makanan itu ____ untuk Ratna.", a:"bukan", why:"“untuk Ratna” ialah frasa sendi nama → bukan."},
-   {t:"Bapanya ____ turun ke sawah hari ini.", a:"tidak", why:"“turun ke sawah” ialah frasa kerja → tidak."},
-   {t:"Projek itu ____ usaha saya.", a:"bukan", why:"“usaha saya” ialah frasa nama → bukan."},
-   {t:"Kenyataan itu ____ benar.", a:"tidak", why:"“benar” ialah frasa adjektif → tidak."}
+   {t:"Buku itu ____ milik saya.", a:"bukan", why:"“milik saya” ialah frasa nama → bukan."},
+   {t:"Mereka ____ bermain bola sepak di padang.", a:"tidak", why:"“bermain bola sepak” ialah frasa kerja → tidak."},
+   {t:"Hadiah ini ____ untuk adik.", a:"bukan", why:"“untuk adik” ialah frasa sendi nama → bukan."},
+   {t:"Cuaca hari ini ____ sejuk.", a:"tidak", why:"“sejuk” ialah frasa adjektif → tidak."}
  ]},
  { name:"Frasa Nama, Kerja & Adjektif", title:"Bukan & Tidak", tip:"Periksa frasa selepas tempat kosong: frasa nama/sendi → BUKAN; frasa kerja/adjektif → TIDAK.", cards:[
-   {t:"Kereta api itu ____ dari Ipoh.", a:"bukan", why:"“dari Ipoh” ialah frasa sendi nama → bukan."},
-   {t:"Saya ____ akan datang lagi.", a:"tidak", why:"“akan datang” ialah frasa kerja → tidak."},
-   {t:"Dia ____ guru saya.", a:"bukan", why:"“guru saya” ialah frasa nama → bukan."},
-   {t:"Bandar itu ____ besar sangat.", a:"tidak", why:"“besar sangat” ialah frasa adjektif → tidak."}
+   {t:"Rumah itu ____ rumah pusaka.", a:"bukan", why:"“rumah pusaka” ialah frasa nama → bukan."},
+   {t:"Adik ____ tidur pada waktu siang.", a:"tidak", why:"“tidur” ialah frasa kerja → tidak."},
+   {t:"Peserta itu ____ dari Sabah.", a:"bukan", why:"“dari Sabah” ialah frasa sendi nama → bukan."},
+   {t:"Laluan itu ____ licin.", a:"tidak", why:"“licin” ialah frasa adjektif → tidak."}
  ]},
  { name:"Cabaran & Pengecualian", title:"Bukan & Tidak", tip:"Pengecualian: “bukan” boleh di hadapan frasa kerja/adjektif jika maksudnya pertentangan maklumat (cth. bukan … tetapi …).", cards:[
    {t:"Dia ____ hendak belajar, tetapi hendak bermain sahaja.", a:"bukan", why:"Pengecualian: pertentangan maklumat (belajar ↔ bermain) → bukan."},
-   {t:"Mereka ____ bermain bola sepak di padang.", a:"tidak", why:"“bermain bola sepak” ialah frasa kerja → tidak."},
-   {t:"Buku itu ____ milik saya.", a:"bukan", why:"“milik saya” ialah frasa nama → bukan."},
-   {t:"Cuaca hari ini ____ sejuk.", a:"tidak", why:"“sejuk” ialah frasa adjektif → tidak."}
+   {t:"Murid itu ____ datang lewat walaupun dia keluar awal.", a:"tidak", why:"“datang lewat” ialah frasa kerja dan tiada pertentangan → tidak."},
+   {t:"Mak cik itu ____ penjual kuih, tetapi penjual nasi lemak.", a:"bukan", why:"Pengecualian: frasa nama + pertentangan maklumat (kuih ↔ nasi lemak) → bukan."},
+   {t:"Bandar itu ____ besar sangat.", a:"tidak", why:"“besar sangat” ialah frasa adjektif → tidak."}
  ]}
 ];
 const BEST_KEY="piko_nafi_kapal_kargo_best_v1";
