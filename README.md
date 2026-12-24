@@ -1,6 +1,6 @@
-# Permainan Modul Celik Kata Tugas Digital
+# Permainan Aplikasi Kata Tugas Digital
 
-Laman modul pembelajaran **Bahasa Melayu Tingkatan 2 — Celik Kata Tugas** bersama permainan mini.
+Laman modul pembelajaran **Bahasa Melayu Tingkatan 2 — Aplikasi Kata Tugas Digital** bersama permainan mini.
 
 - **Laman modul:** https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/
 - **Permainan mini:** lihat senarai di bawah — setiap topik satu permainan dengan konsep berbeza.
