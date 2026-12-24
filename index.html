@@ -546,6 +546,8 @@ h1,h2,h3,h4,strong,.btn,.group-name,.subtopic-name,.skill-card strong,.skill-car
 .lightbox-close{position:absolute;top:14px;right:14px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#2c1c45;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.25);z-index:2}
 .lightbox-close svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
 body.lightbox-open{overflow:hidden}
+
+a.nafi-subcard{color:#fff;text-decoration:none}
 </style>
 <div id="shell">
 <header><button id="home" class="brand-btn" aria-label="Ke halaman utama"><img class="brand-logo" alt="Logo Aplikasi Kata Tugas Digital" width="34" height="34"><span class="brand-tx"><strong>Aplikasi Kata Tugas Digital</strong><small>Bahasa Melayu · Tingkatan 2</small></span></button></header>
@@ -857,7 +859,10 @@ const SUB_ICON={
  nota:'<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="bkG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#0b7d5c"/></linearGradient></defs><rect x="8" y="6" width="32" height="36" rx="8" fill="#d9f7e8"/><rect x="13" y="6" width="27" height="36" rx="7" fill="url(#bkG)"/><path d="M8 12a6 6 0 0 1 6-6h4v36h-4a6 6 0 0 1-6-6z" fill="#06503b"/><rect x="20" y="13" width="15" height="4.6" rx="2.3" fill="#fff" opacity=".95"/><rect x="20" y="22" width="12" height="4.6" rx="2.3" fill="#fff" opacity=".8"/><rect x="20" y="31" width="9" height="4.6" rx="2.3" fill="#ffd23f"/></svg>',
  permainan:'<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="gpG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#5b21b6"/></linearGradient></defs><rect x="4" y="14" width="40" height="23" rx="11.5" fill="url(#gpG)"/><rect x="9" y="16" width="30" height="6" rx="3" fill="#fff" opacity=".22"/><path d="M14 21.5v8M10 25.5h8" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="32" cy="22.5" r="2.8" fill="#ffd23f"/><circle cx="37.5" cy="28" r="2.8" fill="#ff8fab"/><circle cx="24.5" cy="32.5" r="2.1" fill="#fff" opacity=".5"/></svg>',
  pentaksiran:'<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="clG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe066"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs><rect x="8" y="8" width="32" height="35" rx="8" fill="#fff7db"/><rect x="11" y="11" width="26" height="29" rx="6" fill="url(#clG)"/><rect x="16" y="4" width="16" height="9" rx="4.5" fill="#06503b"/><circle cx="18" cy="19" r="3.2" fill="#fff"/><path d="M16.5 19.2l1.3 1.3 2.1-2.6" stroke="#06503b" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="23.5" y="17.4" width="10" height="3.2" rx="1.6" fill="#fff" opacity=".9"/><circle cx="18" cy="27" r="3.2" fill="#fff"/><path d="M16.5 27.2l1.3 1.3 2.1-2.6" stroke="#06503b" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="23.5" y="25.4" width="10" height="3.2" rx="1.6" fill="#fff" opacity=".9"/><circle cx="18" cy="35" r="3.2" fill="#fff"/><rect x="23.5" y="33.4" width="7" height="3.2" rx="1.6" fill="#fff" opacity=".75"/></svg>'
-};
+,
+ kapal:'<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="kpG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient></defs><path d="M5 28h38l-7 11H12z" fill="url(#kpG)" stroke="#173a9e" stroke-width="2.4" stroke-linejoin="round"/><rect x="12" y="20" width="24" height="8" rx="2" fill="#bfdbfe" stroke="#173a9e" stroke-width="2.2"/><rect x="18" y="10" width="12" height="10" rx="2" fill="#e0f2ff" stroke="#173a9e" stroke-width="2"/><path d="M9 29c3.5 2.6 7 2.6 10.5 0s7-2.6 10.5 0 6.5 2.4 9.5 0" stroke="#dbeafe" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>',
+ telegram:'<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="tgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#0369a1"/></linearGradient></defs><circle cx="24" cy="24" r="19" fill="url(#tgG)"/><path d="M12 24.5l22-9-4 20-7-5.5-4 4-1-6.5z" fill="#fff"/><path d="M19 27.5L34 15.5" stroke="#bae6fd" stroke-width="1.8"/></svg>',
+ dacing:'<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="dcG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs><path d="M24 12v26M9 17h30" stroke="#8a5a00" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="10" r="4" fill="#fff" stroke="#8a5a00" stroke-width="2.4"/><path d="M9 18l-5 10h10zM39 18l-5 10h10z" fill="url(#dcG)" stroke="#8a5a00" stroke-width="2.2" stroke-linejoin="round"/><rect x="15" y="38" width="18" height="4.5" rx="2.2" fill="#8a5a00"/></svg>'};
 function nafiMenu(i){
  setTheme("Kata Nafi"); setTab("topics");
  start("Kata Nafi","Nota, Permainan dan Pentaksiran.","Jenis kata tugas");
@@ -869,7 +874,7 @@ function nafiMenu(i){
   {k:"pentaksiran", t:"Pentaksiran", ico:SUB_ICON.pentaksiran}
  ];
  subs.forEach(sb=>{
-  const go=()=>{ if(sb.k==="nota") nafiNota(i); else nafiSoon(i,sb.k); };
+  const go=()=>{ if(sb.k==="nota") nafiNota(i); else if(sb.k==="permainan") nafiPermainan(i); else nafiSoon(i,sb.k); };
   const card=button(wrap,"",go,"nafi-subcard");
   const ic=add(card,"span","nafi-subico"); ic.innerHTML=sb.ico;
   const copy=add(card,"span","nafi-subcopy");
@@ -890,6 +895,26 @@ function openLightbox(src, alt){
  lb.hidden=false; document.body.classList.add("lightbox-open");
 }
 function closeLightbox(){ const lb=document.getElementById("lightbox"); if(lb) lb.hidden=true; document.body.classList.remove("lightbox-open"); }
+function nafiPermainan(i, fromTab){
+ setTheme("Kata Nafi"); setTab(fromTab?"games":"topics");
+ start("Permainan","Tiga permainan interaktif Kata Nafi — setiap satu 3 soalan.","Kata Nafi");
+ if(!fromTab) crumbs(["Menu utama",home],[groups[i].name,()=>group(i)],["Kata Nafi",()=>nafiMenu(i)]);
+ const base="https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/";
+ const wrap=add(app,"div","nafi-subs theme-nafi");
+ const games=[
+  {t:"Kapal Kargo Nafi", d:"Tarik & lepas · 3 soalan", href:base+"kata-nafi-kapal-kargo.html", ico:SUB_ICON.kapal},
+  {t:"Telegram Nafi", d:"Isi tempat kosong · 3 soalan", href:base+"kata-nafi-telegram.html", ico:SUB_ICON.telegram},
+  {t:"Dacing Nafi", d:"Permainan asal · 3 soalan", href:base+"kata-nafi-bukan-dacing.html", ico:SUB_ICON.dacing}
+ ];
+ games.forEach(g=>{
+  const a=document.createElement("a"); a.href=g.href; a.target="_blank"; a.rel="noopener"; a.className="nafi-subcard";
+  const ic=add(a,"span","nafi-subico"); ic.innerHTML=g.ico;
+  const copy=add(a,"span","nafi-subcopy"); add(copy,"strong","nafi-subname",g.t); add(copy,"span","nafi-subdesc",g.d);
+  const ar=add(a,"span","nafi-subarrow","↗"); ar.setAttribute("aria-hidden","true");
+  wrap.append(a);
+ });
+ if(!fromTab) button(app,"← Kembali ke Kata Nafi",()=>nafiMenu(i),"btn ghost nota-back");
+}
 function nafiNota(i){
  setTheme("Kata Nafi"); setTab("topics");
  start("Nota Kata Nafi","Klik gambar untuk paparan penuh.","Nota");
@@ -1679,14 +1704,7 @@ function topicsTab(){
   g.topics.forEach(name=>topicCard(grid,gi,name));
  });
 }
-function gamesTab(){
- setTheme(""); setTab("games");
- start("Permainan","Permainan sedang dirancang semula. Akan datang.","Permainan interaktif");
- const panel=add(app,"section","soon-panel");
- const ic=add(panel,"div","soon-ico");
- ic.innerHTML=SUB_ICON.permainan;
- add(panel,"h2","","Permainan akan datang");
-}
+function gamesTab(){ nafiPermainan(2,true); }
 function infoTab(){
  setTheme(""); setTab("info");
  start("Info aplikasi","Cara guna aplikasi ini dan maklumat ringkas.","Info aplikasi");
