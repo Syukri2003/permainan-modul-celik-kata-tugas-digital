@@ -120,7 +120,7 @@ body{display:flex;flex-direction:column;min-height:100vh;font-family:var(--font-
 .explain .btn{margin-top:10px;width:100%}
 /* ====== FPS shoot screen ====== */
 #screen-shoot{position:relative}
-.arena{position:relative;margin-top:10px;border-radius:24px;overflow:hidden;border:3px solid #3f4f9c;box-shadow:0 12px 0 #060a1e,0 24px 46px rgba(0,0,0,.5);height:clamp(420px,108vw,560px);touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none;
+.arena{position:relative;margin-top:10px;border-radius:24px;overflow:hidden;border:3px solid #3f4f9c;box-shadow:0 12px 0 #060a1e,0 24px 46px rgba(0,0,0,.5);height:clamp(470px,116vw,620px);touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none;
   background:linear-gradient(180deg,#8fd3ff 0%,#cdeeff 33%,#f3d9a4 34%,#c98545 56%,#8a5a34 100%)}
 .arena .sun{position:absolute;right:9%;top:5%;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle,#fff6b0 0 46%,#ffd21f 47% 100%);box-shadow:0 0 0 10px #ffd21f33}
 .arena .bld{position:absolute;bottom:44%;border:3px solid #6b3a1e;border-radius:8px 8px 0 0}
@@ -139,8 +139,8 @@ body{display:flex;flex-direction:column;min-height:100vh;font-family:var(--font-
 @keyframes ehit{0%{transform:translateX(-50%) scale(1)}40%{transform:translateX(-50%) translateX(-8px) scale(1.04);filter:drop-shadow(0 0 16px #fff) drop-shadow(0 10px 6px #0009)}100%{transform:translateX(-50%)}}
 .arena .enemy.dead{animation:edead .7s cubic-bezier(.3,1.2,.4,1) forwards}
 @keyframes edead{0%{transform:translateX(-50%) rotate(0)}60%{transform:translateX(-50%) rotate(24deg) translateY(20px) scale(.92);opacity:.9}100%{transform:translateX(-50%) rotate(40deg) translateY(90px) scale(.7);opacity:0}}
-.ehp{position:absolute;left:50%;bottom:calc(22% + clamp(190px,52vw,260px));transform:translateX(-50%);z-index:5;width:min(74%,260px);background:#0d1330cc;border:2px solid #5d6fd0;border-radius:999px;padding:3px 6px;display:flex;align-items:center;gap:6px}
-.enemy.boss~.ehp{bottom:calc(17% + clamp(215px,54vw,285px))}
+.ehp{position:absolute;left:50%;bottom:calc(22% + clamp(185px,50vw,250px));transform:translateX(-50%);z-index:5;width:min(60%,190px);background:#0d1330cc;border:2px solid #5d6fd0;border-radius:999px;padding:2px 7px;display:flex;align-items:center;gap:5px}
+.enemy.boss~.ehp{bottom:calc(17% + clamp(210px,52vw,280px));width:min(60%,220px)}
 .ehp b{font-family:var(--font-head);font-size:.66rem;color:#ffd6d6;letter-spacing:.06em}
 .ehp .bar{flex:1;height:10px;border-radius:999px;background:#2a1020;overflow:hidden}
 .ehp .bar i{display:block;height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,#ff4b4b,#ff9a3c);transition:width .25s}
@@ -160,8 +160,8 @@ body{display:flex;flex-direction:column;min-height:100vh;font-family:var(--font-
 .gun{position:absolute;right:-4px;bottom:-6px;width:clamp(170px,44vw,250px);z-index:9;pointer-events:none;filter:drop-shadow(0 8px 6px #000a);transform-origin:80% 90%}
 .gun.recoil{animation:gunRec .18s ease}
 @keyframes gunRec{0%,100%{transform:none}40%{transform:translate(6px,-6px) rotate(-2deg)}}
-.gun svg{width:100%;height:auto;display:block}
-.aim{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;z-index:11;pointer-events:none;opacity:0;transition:opacity .15s}
+.gun svg{width:100%;height:auto;display:block;transform:scaleX(-1)}
+.aim{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;z-index:11;pointer-events:none;opacity:0;transition:opacity .15s}
 .aim.on{opacity:1}
 .aim svg{width:100%;height:100%;display:block}
 .flash{position:absolute;width:90px;height:90px;margin:-45px 0 0 -45px;z-index:10;pointer-events:none;opacity:0;background:radial-gradient(circle,#fff8c0 0 25%,#ffcf3f 32%,transparent 68%);border-radius:50%}
@@ -199,6 +199,41 @@ body{display:flex;flex-direction:column;min-height:100vh;font-family:var(--font-
 .brow i{font-style:normal;color:var(--yellow)}
 .done-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:10px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:260;max-width:92vw;background:#fff5c2;border:3px solid #a97c00;color:#4a2d00;font-weight:800;font-size:.9rem;line-height:1.4;padding:10px 15px;border-radius:16px;box-shadow:0 10px 26px rgba(0,0,0,.45)}
+
+/* ===== polish tambahan ===== */
+.hero-scene .sun{left:8%;right:auto;top:8%;width:52px;height:52px}
+.title-shade{background:linear-gradient(180deg,#07102ef2 0%,#0a143fd9 40%,#0a143f80 66%,#07102ef2 100%)}
+.hero-top{min-height:clamp(350px,86vw,430px);justify-content:center}
+.hero-piko{position:absolute;left:8px;bottom:6px;width:clamp(72px,18vw,104px);z-index:2;opacity:.96;filter:drop-shadow(0 8px 6px #000a);pointer-events:none}
+.hero-piko svg{width:100%;height:auto;display:block}
+.feature-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;width:100%;max-width:560px;margin:10px auto 0}
+.feat{background:#0b1433d9;border:1.5px solid #4a5cb5;border-radius:14px;padding:7px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;font-family:var(--font-head);font-weight:800;font-size:.66rem;line-height:1.25;color:#eaf0ff;text-align:center}
+.feat svg{width:26px;height:26px;display:block;color:var(--yellow)}
+.phase-steps{display:flex;justify-content:center;gap:6px;margin:0 0 10px;flex-wrap:wrap}
+.pstep{padding:4px 12px;border-radius:999px;border:1.5px solid #3d4f9c;font-family:var(--font-head);font-weight:800;font-size:.7rem;color:#9fb0e8;background:#0e1435}
+.pstep.on{background:var(--pc,#ffd21f);color:#2b1400;border-color:#fff}
+.pstep.done{background:#1d4d2c;color:#baf7c9;border-color:#5ff09a}
+.target-line{display:inline-flex;align-items:center;gap:8px;background:#0e1435;border:1.5px solid #3d4f9c;border-radius:999px;padding:5px 14px;font-family:var(--font-head);font-weight:800;font-size:.82rem;color:#fff;margin:0 0 8px}
+.target-line svg{width:20px;height:20px;color:var(--red)}
+.ammo-row .count{margin-left:auto;font-family:var(--font-head);font-weight:800;font-size:.8rem;color:var(--yellow);letter-spacing:.03em}
+.qpanel::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--yellow),var(--orange))}
+.quiz-hint{font-weight:800;font-size:.76rem;color:#cbd6ff;text-align:center;margin:-4px 2px 8px}
+.arena.shake{animation:scrShake .22s ease}
+@keyframes scrShake{0%,100%{transform:none}25%{transform:translate(3px,-2px)}50%{transform:translate(-3px,2px)}75%{transform:translate(2px,2px)}}
+.casing{position:absolute;width:10px;height:5px;border-radius:2px;background:linear-gradient(90deg,#ffe27a,#c98a00);z-index:10;pointer-events:none}
+.spark{position:absolute;border-radius:50%;z-index:11;pointer-events:none}
+.enemy svg{animation:enemyIdle 2.6s ease-in-out infinite}
+@keyframes enemyIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.enemy.boss svg{animation:enemyIdle 2.1s ease-in-out infinite;filter:drop-shadow(0 0 14px #ff4b4b99)}
+.aim.hot{filter:drop-shadow(0 0 9px #ff4b4b) drop-shadow(0 0 3px #fff)}
+.shotscreen-box{animation:popBox .26s cubic-bezier(.2,1.3,.4,1)}
+@keyframes popBox{from{transform:scale(.86)}to{transform:none}}
+.stat-row{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:8px 0 12px}
+.stat{background:#0e1435;border:1.5px solid #3d4f9c;border-radius:12px;padding:6px 10px;font-weight:800;font-size:.78rem;color:#e6ecff;line-height:1.3;text-align:center}
+.stat b{display:block;font-family:var(--font-head);font-size:1.05rem;color:var(--yellow)}
+.done-stats{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.done-stats .stat{min-width:88px}
+.confetti{position:fixed;top:-16px;width:9px;height:15px;z-index:300;pointer-events:none;border-radius:2px}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}}
 </style>
 </head>
@@ -258,7 +293,7 @@ body{display:flex;flex-direction:column;min-height:100vh;font-family:var(--font-
 <header class="topbar">
   <div class="brand"><span class="bstar">★</span> Aplikasi Kata Tugas Digital <span class="b2">· BM Tingkatan 2</span></div>
   <div class="top-right">
-    <a class="menu-btn" href="https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/?p=pentaksiran&v=78"><span>← Kembali</span></a>
+    <a class="menu-btn" href="https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/?p=pentaksiran&v=79"><span>← Kembali</span></a>
   </div>
 </header>
 
@@ -278,6 +313,11 @@ body{display:flex;flex-direction:column;min-height:100vh;font-family:var(--font-
         <div class="title-cta">
           <button id="btn-start" class="btn btn-fire" type="button">▶ Mula Misi</button>
         </div>
+        <div class="feature-strip">
+          <div class="feat"><svg viewBox="0 0 24 40" aria-hidden="true"><use href="#bullet"/></svg><span>1 jawapan = 1 peluru</span></div>
+          <div class="feat"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#crosshair"/></svg><span>Tembak musuh di arena</span></div>
+          <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18 12 4l9 14-4-2-5 6-5-6z" fill="currentColor"/></svg><span>Kalahkan BOS Raja Nafi</span></div>
+        </div>
       </div>
     </div>
     <p class="best-line" id="best-line"></p>
@@ -286,9 +326,11 @@ body{display:flex;flex-direction:column;min-height:100vh;font-family:var(--font-
   <!-- PHASE INTRO -->
   <section id="screen-phase" class="screen" hidden>
     <div class="phase-card" id="phase-card">
+      <div class="phase-steps" id="phase-steps"></div>
       <span class="phase-badge" id="phase-badge">FASA 1</span>
       <h2 id="phase-title">MUDAH</h2>
       <p id="phase-desc"></p>
+      <div class="target-line" id="phase-target"></div>
       <div class="phase-vs" id="phase-vs"></div>
       <div class="phase-bullets" id="phase-bullets"></div>
       <button id="btn-phase-go" class="btn btn-fire" type="button">Mula Fasa 1 ▸</button>
@@ -308,7 +350,9 @@ body{display:flex;flex-direction:column;min-height:100vh;font-family:var(--font-
       <span class="ammo-slot"><svg aria-hidden="true"><use href="#bullet"/></svg></span>
       <span class="ammo-slot"><svg aria-hidden="true"><use href="#bullet"/></svg></span>
       <span class="ammo-slot"><svg aria-hidden="true"><use href="#bullet"/></svg></span>
+      <span class="count" id="ammoCount">0 / 4</span>
     </div>
+    <p class="quiz-hint">Jawab betul = +1 peluru. Setiap peluru boleh digunakan untuk menembak musuh nanti!</p>
     <div class="qpanel">
       <div class="qhead"><span class="qtag" id="qtag">SOALAN 1</span><span class="qstage" id="qstage">Fasa 1 · Mudah</span></div>
       <div class="qtext" id="qtext"></div>
@@ -341,6 +385,7 @@ body{display:flex;flex-direction:column;min-height:100vh;font-family:var(--font-
         <div class="shotscreen-box" id="shootBox">
           <h3 id="shootBoxTitle">MUSUH DIKALAHKAN!</h3>
           <p id="shootBoxDesc"></p>
+          <div class="stat-row" id="shootStats" hidden></div>
           <button id="btn-shoot-next" class="btn btn-yellow" type="button">Teruskan ▸</button>
         </div>
       </div>
@@ -357,11 +402,12 @@ body{display:flex;flex-direction:column;min-height:100vh;font-family:var(--font-
       <div class="big-stars" id="big-stars"><span>★</span><span>★</span><span>★</span></div>
       <div class="big-score"><span id="final-score">0</span><small> / 100</small></div>
       <div class="final-sub" id="final-sub"></div>
+      <div class="done-stats" id="doneStats"></div>
       <div class="breakdown" id="breakdown"></div>
       <p class="best-line" id="best-line-done"></p>
       <div class="done-actions">
         <button id="btn-replay" class="btn btn-fire" type="button">Main lagi</button>
-        <a class="btn btn-ghost" href="https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/?p=pentaksiran&v=78">Kembali ke Pentaksiran</a>
+        <a class="btn btn-ghost" href="https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/?p=pentaksiran&v=79">Kembali ke Pentaksiran</a>
       </div>
     </div>
   </section>
@@ -411,11 +457,11 @@ const PERFASA=4;
 const BEST_KEY="piko_nafi_pentaksiran_tembak_best_v1";
 let S={phase:0,qi:0,correct:0,phaseCorrect:[0,0,0],answered:false,results:new Array(12).fill(null),best:null};
 /* shooting state */
-let SH={bullets:0,max:0,hp:0,maxhp:0,alive:false,over:false,busy:false};
+let SH={bullets:0,max:0,hp:0,maxhp:0,alive:false,over:false,busy:false,shots:0,hits:0};
 
 function loadBest(){ try{ S.best=JSON.parse(localStorage.getItem(BEST_KEY)||"null"); }catch(e){ S.best=null; } }
 function saveBest(m){ try{ localStorage.setItem(BEST_KEY,JSON.stringify({marks:m})); }catch(e){} }
-function resetState(){ S={phase:0,qi:0,correct:0,phaseCorrect:[0,0,0],answered:false,results:new Array(12).fill(null),best:S.best}; SH={bullets:0,max:0,hp:0,maxhp:0,alive:false,over:false,busy:false}; }
+function resetState(){ S={phase:0,qi:0,correct:0,phaseCorrect:[0,0,0],answered:false,results:new Array(12).fill(null),best:S.best}; SH={bullets:0,max:0,hp:0,maxhp:0,alive:false,over:false,busy:false,shots:0,hits:0}; }
 function showScreen(id){ ["screen-title","screen-phase","screen-quiz","screen-shoot","screen-done"].forEach(x=>{ $("#"+x).hidden=x!==id; }); window.scrollTo({top:0,behavior:"instant"}); }
 function renderBestTitle(){ const el=$("#best-line"); if(el) el.textContent=S.best?`Skor terbaik: ${S.best.marks}/100`:"Belum ada rekod — jadilah penembak terbaik!"; }
 function marksNow(){ return Math.round(S.correct/12*100); }
@@ -426,8 +472,9 @@ function showPhaseIntro(pi){
  const card=$("#phase-card"); card.style.setProperty("--pc",f.color);
  $("#phase-badge").textContent=`FASA ${pi+1} DARIPADA 3`;
  $("#phase-title").textContent=f.name.toUpperCase();
- const targetDesc = f.boss ? "Selepas 4 soalan, kamu akan menembak <b>BOS: Raja Nafi</b>!" : `Selepas 4 soalan, kamu akan menembak <b>${f.target}</b> di arena!`;
- $("#phase-desc").innerHTML=`${f.desc} ${targetDesc}`;
+ $("#phase-desc").innerHTML=f.desc;
+ const steps=$("#phase-steps"); if(steps){ steps.innerHTML=FASA.map((x,i)=>`<span class="pstep ${i<pi?"done":i===pi?"on":""}">${i<pi?"✓ ":""}Fasa ${i+1}</span>`).join(""); }
+ const tg=$("#phase-target"); if(tg){ tg.innerHTML=`<svg viewBox="0 0 48 48" aria-hidden="true"><use href="#crosshair"/></svg> Sasaran: <b>${f.target}</b> · HP ${f.boss?"BOS":"4"}`; }
  $("#phase-vs").innerHTML=`<svg viewBox="0 0 140 180" aria-hidden="true"><use href="#${f.boss?"bos":"musuh"}"/></svg><span class="vs">VS</span><svg viewBox="0 0 220 250" aria-hidden="true"><use href="#piko"/></svg>`;
  const bl=$("#phase-bullets"); bl.innerHTML="";
  for(let i=0;i<4;i++){ const d=document.createElement("span"); d.className="bullet-ico"; d.innerHTML='<svg viewBox="0 0 24 40" aria-hidden="true"><use href="#bullet"/></svg>'; bl.appendChild(d); }
@@ -464,6 +511,7 @@ function renderQuiz(){
  const ex=$("#explain"); ex.hidden=true; ex.innerHTML=""; ex.className="explain";
  const slots=$$("#ammo-row .ammo-slot");
  slots.forEach((s,i)=>s.classList.toggle("loaded", i < S.phaseCorrect[S.phase]));
+ const acEl=$("#ammoCount"); if(acEl) acEl.textContent=`${S.phaseCorrect[S.phase]} / 4`;
 }
 function answerQuiz(sel){
  if(S.answered) return; S.answered=true;
@@ -474,6 +522,7 @@ function answerQuiz(sel){
  if(ok){ S.correct++; S.phaseCorrect[S.phase]++; sfxLoad(); } else { sfxWrong(); }
  const slots=$$("#ammo-row .ammo-slot");
  slots.forEach((s,i)=>s.classList.toggle("loaded", i < S.phaseCorrect[S.phase]));
+ const acEl=$("#ammoCount"); if(acEl) acEl.textContent=`${S.phaseCorrect[S.phase]} / 4`;
  $("#quiz-marks").textContent=marksNow();
  const ex=$("#explain"); ex.hidden=false; ex.className="explain "+(ok?"ok":"bad"); ex.innerHTML="";
  const badge=document.createElement("span"); badge.className="ex-badge"; badge.textContent=ok?"+1 PELURU!":"PELURU TERSEKAT";
@@ -493,13 +542,14 @@ function nextQuiz(){
 function startShoot(){
  const f=FASA[S.phase];
  SH.bullets=S.phaseCorrect[S.phase];
- SH.max=SH.bullets; SH.hp=SH.bullets; SH.maxhp=SH.bullets; SH.alive=SH.bullets>0; SH.over=false; SH.busy=false;
+ SH.max=SH.bullets; SH.hp=SH.bullets; SH.maxhp=SH.bullets; SH.alive=SH.bullets>0; SH.over=false; SH.busy=false; SH.shots=0; SH.hits=0;
  const arena=$("#arena");
  arena.style.background = f.boss
    ? "linear-gradient(180deg,#3a1740 0%,#7a2350 36%,#c98545 37%,#8a5a34 58%,#5a2a20 100%)"
    : "linear-gradient(180deg,#8fd3ff 0%,#cdeeff 33%,#f3d9a4 34%,#c98545 56%,#8a5a34 100%)";
  const pill=$("#shoot-phase-pill"); pill.style.background=f.color; pill.textContent=`Fasa ${S.phase+1} · ${f.boss?"Arena BOS":"Arena Musuh"}`;
  $("#shoot-marks").textContent=marksNow();
+ const tgt=$("#shoot-ammo-label"); if(tgt) tgt.textContent=`Sasaran: ${f.target}`;
  $("#fps-stage").innerHTML=`FASA <b>${S.phase+1}</b> / 3`;
  $("#fps-target").innerHTML=(f.boss?"BOS":"MUSUH")+` <b>${S.phase+1}</b>`;
  const en=$("#enemy"); en.className="enemy"+(f.boss?" boss":"");
@@ -510,7 +560,7 @@ function startShoot(){
  // warna musuh fasa 2 (hue shift) & bos.
  en.style.filter = f.boss ? "drop-shadow(0 10px 8px #000a)" : (S.phase===1 ? "hue-rotate(210deg) saturate(1.3) drop-shadow(0 10px 6px #0009)" : "drop-shadow(0 10px 6px #0009)");
  $("#shootOverlay").hidden=true;
- const aim0=$("#aim"); const ar0=$("#arena").getBoundingClientRect(); aim0.classList.add("on"); aim0.style.left=(ar0.width/2)+"px"; aim0.style.top=(ar0.height*0.5)+"px";
+ $("#aim").classList.add("on");
  $("#shootHint").hidden=false;
  $("#shootHint").innerHTML = f.boss ? "Tekan/klik <b>BOS</b> untuk tembak! Setiap tembakan guna 1 peluru." : "Tekan/klik <b>musuh</b> untuk tembak! Setiap tembakan guna 1 peluru.";
  updateShootHud();
@@ -519,7 +569,6 @@ function startShoot(){
 }
 function updateShootHud(){
  $("#ammoNow").textContent=SH.bullets; $("#ammoMax").textContent=SH.max;
- $("#shoot-ammo-label").textContent=`Peluru: ${SH.bullets}`;
  const pct=SH.maxhp>0?Math.max(0,Math.round(SH.hp/SH.maxhp*100)):0;
  $("#ehpBar").style.width=pct+"%"; $("#ehpTxt").textContent=`${Math.max(SH.hp,0)}/${SH.maxhp}`;
  $("#ehp").style.display = SH.maxhp>0 ? "flex" : "none";
@@ -537,19 +586,42 @@ function shootAt(clientX,clientY){
  const len=Math.hypot(x-mx,y-my), ang=Math.atan2(y-my,x-mx)*180/Math.PI;
  const tr=$("#tracer"); tr.style.left=mx+"px"; tr.style.top=my+"px"; tr.style.width=len+"px"; tr.style.transform=`rotate(${ang}deg)`; tr.classList.remove("go"); void tr.offsetWidth; tr.classList.add("go");
  sfxShot();
- SH.bullets--; updateShootHud();
+ arena.classList.remove('shake'); void arena.offsetWidth; arena.classList.add('shake');
+ spawnCasing(ar.width-70, ar.height-92);
+ SH.bullets--; SH.shots++; updateShootHud();
  const en=$("#enemy"); const er=en.getBoundingClientRect();
  const pad=16;
  const hit = x+ar.left>=er.left-pad && x+ar.left<=er.right+pad && y+ar.top>=er.top-pad && y+ar.top<=er.bottom+pad;
  if(hit){
-  SH.hp--; sfxHit(); en.classList.remove("hit"); void en.offsetWidth; en.classList.add("hit");
-  floaty(x,y-20,"-1",false); hitMarker(x,y);
+  SH.hp--; SH.hits++; sfxHit(); en.classList.remove("hit"); void en.offsetWidth; en.classList.add("hit");
+  floaty(x,y-20,"-1",false); hitMarker(x,y); spawnSparks(x,y);
   updateShootHud();
   if(SH.hp<=0){ enemyDown(); return; }
  } else {
   floaty(x,y-16,"MELESET!",true); sfxWrong();
  }
  if(SH.bullets<=0){ endShoot(); }
+}
+function spawnCasing(x,y){
+ try{
+  const arena=$("#arena"); if(!arena||!arena.animate) return;
+  const c=document.createElement("div"); c.className="casing"; c.style.left=x+"px"; c.style.top=y+"px"; arena.appendChild(c);
+  const dx=40+Math.random()*30, dy=-(50+Math.random()*30);
+  const a=c.animate([{transform:"translate(0,0) rotate(0)",opacity:1},{transform:`translate(${dx}px,${dy}px) rotate(200deg)`,opacity:1,offset:.55},{transform:`translate(${dx+14}px,60px) rotate(420deg)`,opacity:0}],{duration:620,easing:"cubic-bezier(.2,.7,.4,1)"});
+  a.onfinish=()=>c.remove(); setTimeout(()=>{ if(c.isConnected) c.remove(); },800);
+ }catch(e){}
+}
+function spawnSparks(x,y){
+ try{
+  const arena=$("#arena"); if(!arena||!arena.animate) return;
+  const cols=["#ffd21f","#ff9a1f","#ff4b4b","#ffffff"];
+  for(let i=0;i<9;i++){
+   const sp=document.createElement("div"); sp.className="spark"; const r=5+Math.random()*6; sp.style.width=sp.style.height=r+"px"; sp.style.left=x+"px"; sp.style.top=y+"px"; sp.style.background=cols[i%cols.length]; arena.appendChild(sp);
+   const ang=Math.random()*Math.PI*2, dist=26+Math.random()*40;
+   const a=sp.animate([{transform:"translate(-50%,-50%) scale(1)",opacity:1},{transform:`translate(${Math.cos(ang)*dist-4}px,${Math.sin(ang)*dist-4}px) scale(.2)`,opacity:0}],{duration:420,delay:i*12,easing:"ease-out"});
+   a.onfinish=()=>sp.remove(); setTimeout(()=>{ if(sp.isConnected) sp.remove(); },700);
+  }
+ }catch(e){}
 }
 function floaty(x,y,txt,miss){
  const arena=$("#arena"); const d=document.createElement("div"); d.className="floaty"+(miss?" miss":""); d.textContent=txt; d.style.left=x+"px"; d.style.top=y+"px"; arena.appendChild(d); setTimeout(()=>d.remove(),750);
@@ -572,6 +644,9 @@ function showShootOverlay(kind){
  const title=$("#shootBoxTitle"), desc=$("#shootBoxDesc"), btn=$("#btn-shoot-next");
  const nextLabel = S.phase===2 ? "Lihat Keputusan ▸" : `Sambung ke Fasa ${S.phase+2} ▸`;
  box.className="shotscreen-box";
+ const stEl=$("#shootStats"); stEl.hidden=true; stEl.innerHTML="";
+ const acc = SH.shots>0 ? Math.round(SH.hits/SH.shots*100) : 0;
+ if(kind==="win"){ stEl.hidden=false; stEl.innerHTML=`<div class="stat">Tembakan<b>${SH.shots}</b></div><div class="stat">Tepat<b>${SH.hits} / ${SH.shots}</b></div><div class="stat">Ketepatan<b>${acc}%</b></div>`; }
  if(kind==="win"){
   box.classList.add("ok");
   title.textContent = f.boss ? "BOS DIKALAHKAN!" : "MUSUH DIKALAHKAN!";
@@ -605,6 +680,7 @@ arenaEl.addEventListener("pointermove",e=>{
  if($("#screen-shoot").hidden) return;
  const ar=arenaEl.getBoundingClientRect(); if(e.clientX<ar.left||e.clientX>ar.right||e.clientY<ar.top||e.clientY>ar.bottom) return;
  const aim=$("#aim"); aim.classList.add("on"); aim.style.left=(e.clientX-ar.left)+"px"; aim.style.top=(e.clientY-ar.top)+"px";
+ const en=$("#enemy"); if(en){ const er=en.getBoundingClientRect(); const hot = e.clientX>=er.left-16 && e.clientX<=er.right+16 && e.clientY>=er.top-16 && e.clientY<=er.bottom+16; aim.classList.toggle("hot",hot && SH.alive && !SH.over); }
 });
 arenaEl.addEventListener("pointerleave",()=>{ $("#aim").classList.remove("on"); });
 document.addEventListener("keydown",e=>{
@@ -627,11 +703,25 @@ function showDone(){
  const n=pct>=90?3:pct>=70?2:pct>=50?1:0;
  $$("#big-stars span").forEach((s,i)=>s.classList.toggle("on",i<n));
  $("#final-sub").textContent=`Jawapan betul: ${S.correct} / 12 soalan · ${S.correct} peluru digunakan`;
+ const dstat=$("#doneStats");
+ if(dstat){ dstat.innerHTML=`<div class="stat">Jawapan betul<b>${S.correct} / 12</b></div><div class="stat">Peluru ditembak<b>${S.correct}</b></div><div class="stat">Fasa sempurna<b>${S.phaseCorrect.filter(x=>x===4).length} / 3</b></div>`; }
  $("#breakdown").innerHTML=FASA.map((f,i)=>`<div class="brow"><span>Fasa ${i+1} · ${f.name} (4 soalan)</span><i>${S.phaseCorrect[i]} / 4 peluru</i></div>`).join("");
  const prev=S.best?S.best.marks:0, rec=pct>prev;
  if(rec){ saveBest(pct); S.best={marks:pct}; }
  $("#best-line-done").textContent = rec ? `Rekod baharu! Skor terbaik kamu: ${pct}/100` : `Skor terbaik kamu: ${prev}/100 · Skor misi ini: ${pct}/100`;
  showScreen("screen-done"); sfxWin();
+ if(pct>=60) confettiBurst();
+}
+function confettiBurst(){
+ try{
+  if(!document.body.animate) return;
+  const cols=["#ffd21f","#ff8a1f","#ff4b4b","#50ef39","#38fedc","#9a6bff"];
+  for(let i=0;i<26;i++){
+   const c=document.createElement("div"); c.className="confetti"; c.style.left=(Math.random()*100)+"vw"; c.style.background=cols[i%cols.length]; c.style.borderRadius=Math.random()>.5?"50%":"2px"; document.body.appendChild(c);
+   const a=c.animate([{transform:"translateY(0vh) rotate(0)",opacity:1},{transform:`translateY(${70+Math.random()*35}vh) rotate(${360+Math.random()*360}deg)`,opacity:0}],{duration:1600+Math.random()*900,delay:Math.random()*350,easing:"cubic-bezier(.2,.6,.4,1)"});
+   a.onfinish=()=>c.remove(); setTimeout(()=>{ if(c.isConnected) c.remove(); },3200);
+  }
+ }catch(e){}
 }
 
 /* events */
