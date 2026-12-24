@@ -23,7 +23,7 @@ html,body{margin:0;min-height:100%}
 body{
   display:flex;flex-direction:column;min-height:100vh;font-family:var(--font-body);color:var(--ink);overflow-x:hidden;
   -webkit-tap-highlight-color:transparent;
-  background:linear-gradient(180deg,#19c3da 0%,#5fe4f2 46%,#ffd7ec 78%,#ffb0d8 100%);
+  background:linear-gradient(180deg,#e6ddff 0%,#c9b6fb 42%,#a98cf2 78%,#8a6be4 100%);
   background-attachment:fixed;
 }
 .sweettrail{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
@@ -104,71 +104,67 @@ h1,h2,h3,.btn,.phase-name{font-family:var(--font-head)}
 
 /* ---------- papan permainan ---------- */
 .board{overflow:hidden;padding:0;width:100%;max-width:760px;margin:0 auto}
-.scene{position:relative;overflow:hidden;width:100%;height:clamp(470px,62vh,560px);
-  background:linear-gradient(180deg,#19c3d8 0%,#4fe0ee 30%,#9df3fb 52%,#ffd0e8 74%,#ff86c4 100%)}
-/* bukit gula-gula */
-.scene::before{content:"";position:absolute;left:-10%;right:-10%;bottom:0;height:58%;
-  background:
-   radial-gradient(46% 62% at 12% 100%, #ff5fa8 0 60%, transparent 61%),
-   radial-gradient(50% 74% at 38% 100%, #ff79b8 0 60%, transparent 61%),
-   radial-gradient(44% 58% at 64% 100%, #f04f9c 0 60%, transparent 61%),
-   radial-gradient(52% 70% at 92% 100%, #ff8cc6 0 60%, transparent 61%),
-   radial-gradient(70% 52% at 50% 104%, #d9368c 0 60%, transparent 61%)}
-.scene::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(180deg,transparent, rgba(140,20,86,.34))}
-.deco{position:absolute;z-index:1;font-size:clamp(30px,6vw,46px);filter:drop-shadow(0 5px 4px rgba(110,10,70,.28));animation:bob 6s ease-in-out infinite;pointer-events:none}
-.d1{left:3%;top:38%}.d2{right:3%;top:34%;animation-delay:-2s}.d3{left:8%;bottom:24%;font-size:clamp(24px,5vw,36px);animation-delay:-1s}.d4{right:9%;bottom:26%;font-size:clamp(24px,5vw,36px);animation-delay:-3s}.d5{left:44%;top:6%;font-size:clamp(20px,4vw,28px);animation-delay:-1.5s}
-
-/* papan skor gaya gula-gula */
-.scorebox{position:absolute;left:10px;top:10px;z-index:5;display:flex;flex-direction:column;gap:6px;pointer-events:none}
-.skor,.rekod{font-family:var(--font-head);font-weight:800;line-height:1;color:#fff;padding:8px 16px 9px;border-radius:14px;text-shadow:0 2px 0 rgba(120,10,70,.45);min-width:112px;
-  transform:rotate(-2deg)}
-.skor{background:linear-gradient(180deg,#ff7cb8,#f0388f);border:3px solid #fff;box-shadow:0 5px 0 rgba(140,20,86,.4)}
-.rekod{background:linear-gradient(180deg,#5fd8ea,#1fa9c2);border:3px solid #fff;box-shadow:0 5px 0 rgba(10,90,110,.4);transform:rotate(1.5deg)}
-.skor small,.rekod small{display:block;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;opacity:.95;margin-bottom:2px}
-.skor b,.rekod b{font-size:1.7rem}
-
-/* soalan */
-.qwrap{position:absolute;z-index:5;left:50%;top:12px;transform:translateX(-50%);width:min(66%,500px);text-align:center;pointer-events:none}
-.qnum{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 8px;border-radius:999px;background:#fff;color:#22306b;font-family:var(--font-head);font-weight:800;font-size:.94rem;box-shadow:0 3px 0 rgba(30,40,90,.28);margin-bottom:4px}
-.qtext{font-family:var(--font-head);font-weight:800;font-size:clamp(1.02rem,2.8vw,1.34rem);line-height:1.35;color:#fff;
-  text-shadow:0 3px 0 rgba(22,52,110,.55),0 0 14px rgba(10,70,110,.35)}
-.blank{display:inline-block;min-width:64px;border-bottom:4px dashed #ffe95e;color:#ffe95e;text-align:center;letter-spacing:2px;animation:blink 1.4s ease-in-out infinite}
-@keyframes blink{50%{opacity:.55}}
-
-/* jubin jawapan */
-.tiles{position:absolute;z-index:6;left:0;right:0;top:33%;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:clamp(8px,1.6vw,14px);padding:0 14px}
-.tile{position:relative;font-family:var(--font-head);font-weight:800;font-size:clamp(.94rem,2.5vw,1.16rem);line-height:1.2;color:#22306b;background:linear-gradient(180deg,#ffffff,#f1f4ff);
-  border:3px solid #fff;border-radius:20px;padding:12px 16px;min-width:clamp(72px,15vw,104px);max-width:min(44%,240px);cursor:pointer;
-  box-shadow:0 7px 0 #c3cdf0,0 14px 18px rgba(40,20,90,.24);transition:transform .14s,box-shadow .14s,filter .2s,opacity .3s;animation:floaty 4.4s ease-in-out infinite;overflow:hidden}
-.tile:nth-child(1){animation-delay:-.4s}.tile:nth-child(2){animation-delay:-1.6s}.tile:nth-child(3){animation-delay:-2.6s}.tile:nth-child(4){animation-delay:-3.4s}
-@keyframes floaty{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-9px) rotate(1.2deg)}}
-.tile:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 10px 0 #c3cdf0,0 18px 22px rgba(40,20,90,.26)}
-.tile:active{transform:translateY(3px) scale(.98)}
-.tile.bad{animation:shake .4s;background:linear-gradient(180deg,#ffd7d9,#ffb3b8);color:#8f252b;box-shadow:0 7px 0 #cf8f94;filter:grayscale(.2);opacity:.55;cursor:default}
-@keyframes shake{20%{transform:translateX(-7px) rotate(-3deg)}45%{transform:translateX(7px) rotate(3deg)}70%{transform:translateX(-4px)}85%{transform:translateX(4px)}}
-.tile.good{animation:none;background:linear-gradient(180deg,#d6ffe8,#8ef0be);color:#0c5a3a;box-shadow:0 7px 0 #3dbb84,0 0 0 5px rgba(255,255,255,.75),0 0 26px 6px rgba(140,255,200,.7);transform:translateY(-4px) scale(1.05)}
-.tile.reveal{animation:revealPulse .8s ease-in-out infinite alternate;background:linear-gradient(180deg,#fff0b8,#ffd95e);color:#5a3b00;box-shadow:0 7px 0 #c99200,0 0 0 5px rgba(255,255,255,.85),0 0 26px 8px rgba(255,220,110,.75)}
-@keyframes revealPulse{from{transform:translateY(-2px) scale(1.02)}to{transform:translateY(-6px) scale(1.08)}}
-.ripple{position:absolute;border-radius:50%;background:rgba(120,140,220,.4);transform:translate(-50%,-50%) scale(0);pointer-events:none;animation:rip .55s ease-out forwards}
+.scene{position:relative;overflow:hidden;width:100%;height:clamp(530px,74vh,620px);
+  background:linear-gradient(180deg,#3f7be0 0%,#79b4f6 36%,#cfe8ff 64%,#eef7ff 100%)}
+.scene::before{content:"";position:absolute;left:-8%;right:-8%;bottom:74px;height:30%;
+  background:radial-gradient(42% 62% at 12% 100%, #6fc08a 0 60%, transparent 61%),radial-gradient(48% 72% at 40% 100%, #4fae76 0 60%, transparent 61%),radial-gradient(44% 64% at 70% 100%, #63ba82 0 60%, transparent 61%),radial-gradient(40% 58% at 97% 100%, #3d9a68 0 60%, transparent 61%)}
+.scene::after{content:"";position:absolute;left:0;right:0;bottom:0;height:74px;z-index:1;
+  background:linear-gradient(180deg,#6d3fd0 0%,#45268f 100%);border-top:5px solid #ffd23f}
+.skydecor{position:absolute;inset:0;pointer-events:none}
+.skydecor i{position:absolute;display:block;border-radius:999px;background:#fff}
+.skydecor i:nth-child(1){width:78px;height:25px;left:5%;top:9%;opacity:.72}
+.skydecor i:nth-child(2){width:50px;height:18px;right:7%;top:15%;opacity:.58}
+.skydecor i:nth-child(3){width:34px;height:14px;left:26%;top:6%;opacity:.5}
+.skydecor i:nth-child(4){width:9px;height:9px;right:20%;top:27%;background:#ffe27a;border-radius:3px;transform:rotate(20deg);opacity:.9}
+.scorebox{position:absolute;left:10px;top:8px;z-index:8;display:flex;gap:6px;pointer-events:none}
+.skor,.rekod{font-family:var(--font-head);font-weight:800;line-height:1;color:#fff;padding:5px 12px 6px;border-radius:13px;text-shadow:0 2px 0 rgba(30,20,90,.45);min-width:88px;border:3px solid #fff;transform:rotate(-1.5deg)}
+.skor{background:linear-gradient(180deg,#8a5fe8,#5b2fb8);box-shadow:0 4px 0 rgba(40,20,90,.4)}
+.rekod{background:linear-gradient(180deg,#25b3c6,#0e7a8c);box-shadow:0 4px 0 rgba(10,70,90,.4);transform:rotate(1.2deg)}
+.skor small,.rekod small{display:block;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;opacity:.95;margin-bottom:1px}
+.skor b,.rekod b{font-size:1.28rem}
+.play-col{position:absolute;z-index:6;left:0;right:0;top:0;bottom:0;padding:8px 12px 92px;display:flex;flex-direction:column;gap:8px}
+.qcard{background:linear-gradient(180deg,#fffef8,#fff3cf);border:3px solid #fff;border-radius:20px;box-shadow:0 7px 0 #b9993a,0 14px 22px rgba(30,20,80,.26);padding:10px 14px 12px;text-align:center}
+.st-sign{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-head);font-weight:800;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:#5a3600;background:#ffd23f;border:2px solid #fff;border-radius:999px;padding:2px 12px;margin-bottom:5px;box-shadow:0 3px 0 #b58300}
+.qtext{font-family:var(--font-head);font-weight:800;font-size:clamp(.98rem,2.8vw,1.2rem);line-height:1.42;color:#2a2456}
+.blank{display:inline-block;min-width:64px;border-bottom:4px dashed #b45309;color:#b45309;letter-spacing:2px;animation:blink 1.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.5}}
+.tickets{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:2px}
+.tile{position:relative;font-family:var(--font-head);font-weight:800;font-size:clamp(.84rem,2.5vw,.98rem);line-height:1.25;color:#3a2a10;text-align:left;
+  background:linear-gradient(180deg,#fffef8,#ffeec2);border:2.5px dashed #c9a64b;border-radius:14px;padding:10px 10px 10px 24px;cursor:pointer;
+  box-shadow:0 5px 0 #c9a64b,0 10px 16px rgba(40,20,90,.16);transition:transform .12s,box-shadow .12s,filter .2s,opacity .25s;overflow:hidden}
+.tile::before{content:"";position:absolute;left:7px;top:50%;width:9px;height:9px;margin-top:-5px;border-radius:50%;border:2px solid #c9a64b;background:#fffdf5}
+.tile:hover{transform:translateY(-2px);box-shadow:0 7px 0 #c9a64b,0 13px 18px rgba(40,20,90,.2)}
+.tile:active{transform:translateY(2px);box-shadow:0 3px 0 #c9a64b}
+.tile.bad{animation:shake .4s;background:linear-gradient(180deg,#ffd7d9,#ffb3b8);border-color:#cf8f94;color:#8f252b;box-shadow:0 5px 0 #cf8f94;filter:grayscale(.2);opacity:.55;cursor:default}
+@keyframes shake{20%{transform:translateX(-7px) rotate(-2deg)}45%{transform:translateX(7px) rotate(2deg)}70%{transform:translateX(-4px)}85%{transform:translateX(4px)}}
+.tile.good{animation:none;background:linear-gradient(180deg,#d6ffe8,#8ef0be);border-color:#3dbb84;color:#0c5a3a;box-shadow:0 5px 0 #3dbb84,0 0 0 4px rgba(255,255,255,.75),0 0 22px 5px rgba(140,255,200,.65);transform:translateY(-2px)}
+.tile.reveal{animation:revealPulse .8s ease-in-out infinite alternate;background:linear-gradient(180deg,#fff0b8,#ffd95e);border-color:#c99200;color:#5a3b00;box-shadow:0 5px 0 #c99200,0 0 0 4px rgba(255,255,255,.85),0 0 22px 7px rgba(255,220,110,.7)}
+@keyframes revealPulse{from{transform:translateY(-1px) scale(1.01)}to{transform:translateY(-4px) scale(1.05)}}
+.ripple{position:absolute;border-radius:50%;background:rgba(180,140,40,.28);transform:translate(-50%,-50%) scale(0);pointer-events:none;animation:rip .55s ease-out forwards}
 @keyframes rip{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
-
-/* menara susunan */
-.stackwrap{position:absolute;z-index:5;left:50%;bottom:74px;transform:translateX(-50%);width:min(74%,540px);pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:3px}
-.stacklab{display:inline-flex;align-items:center;gap:5px;font-family:var(--font-head);font-weight:800;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:rgba(34,34,104,.6);padding:3px 10px;border-radius:999px}
-.stack{display:flex;flex-wrap:wrap-reverse;justify-content:center;align-content:flex-end;gap:3px;width:100%;min-height:30px;max-height:96px;overflow:hidden}
-.stk{font-family:var(--font-head);font-weight:800;font-size:12px;line-height:1;color:#2a2f66;background:var(--kb,#ffe27a);border-radius:8px;padding:0 7px;height:28px;min-width:36px;max-width:86px;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-  box-shadow:inset 0 -3px 0 rgba(0,0,0,.12),0 2px 0 rgba(60,20,90,.2);animation:dropIn .34s cubic-bezier(.2,1.5,.4,1) both}
-@keyframes dropIn{from{transform:translateY(-46px) rotate(-7deg) scale(1.1);opacity:0}to{transform:translateY(0) rotate(0) scale(1);opacity:1}}
-
-/* jenama bawah */
-.branding{position:absolute;z-index:4;left:0;right:0;bottom:4px;display:flex;align-items:flex-end;justify-content:center;gap:6px;pointer-events:none}
-.stack-title{font-family:var(--font-head);font-weight:800;font-size:clamp(1.9rem,6.6vw,2.9rem);letter-spacing:.02em;line-height:1;color:#4b2bd4;
-  -webkit-text-stroke:7px #fff;paint-order:stroke fill;text-shadow:0 5px 0 rgba(40,10,90,.35);transform:rotate(-2deg)}
-.stack-piko{width:clamp(46px,8vw,64px);height:auto;filter:drop-shadow(0 4px 0 rgba(40,10,90,.25));animation:bob 2.8s ease-in-out infinite}
-
-.floaty{position:absolute;z-index:9;font-family:var(--font-head);font-weight:800;font-size:1.4rem;color:#fff;text-shadow:0 3px 0 rgba(120,10,70,.6),0 0 12px rgba(255,255,255,.7);pointer-events:none;animation:floatyTxt 1s ease-out forwards;white-space:nowrap;transform:translate(-50%,0)}
-@keyframes floatyTxt{to{transform:translate(-50%,-68px) scale(1.15);opacity:0}}
-
+.hintbar{align-self:center;font-family:var(--font-head);font-weight:800;font-size:.72rem;color:#3a2a52;background:#ffffffd9;border-radius:999px;padding:4px 12px;box-shadow:0 3px 0 rgba(40,20,80,.16)}
+.rail{position:absolute;left:0;right:0;bottom:82px;height:13px;z-index:2;background:repeating-linear-gradient(90deg,#7c5a3a 0 14px,#a67c4a 14px 19px);border-top:3px solid #cfdcee}
+.train{display:flex;align-items:flex-end;justify-content:flex-end;gap:3px;margin-top:auto;min-height:76px;position:relative;z-index:6;transition:transform .35s ease}
+.train.go{transform:translateX(14px)}
+.wagons{display:flex;align-items:flex-end;justify-content:flex-end;gap:0;overflow:hidden;flex:1 1 auto;min-width:0;height:48px;padding-top:14px}
+.coupler{flex:none;width:4px;height:5px;margin-bottom:12px;background:#2c1470;border-radius:2px}
+.wagon{flex:none;width:27px;height:32px;margin-bottom:12px;border-radius:8px 8px 4px 4px;background:var(--wb,#8a5fe8);border:2px solid #fff;
+  box-shadow:inset 0 -4px 0 rgba(0,0,0,.14),0 4px 0 rgba(30,10,70,.3);color:#2a1d0a;font-family:var(--font-head);font-weight:800;font-size:.62rem;
+  display:grid;place-items:center;position:relative;animation:couple .42s cubic-bezier(.2,1.5,.4,1) both;overflow:visible}
+.wagon::before,.wagon::after{content:"";position:absolute;bottom:-10px;width:10px;height:10px;border-radius:50%;background:#2c1470;border:2.5px solid #ffd23f}
+.wagon::before{left:1px}.wagon::after{right:1px}
+@keyframes couple{from{transform:translateX(52px) scale(.7);opacity:0}to{transform:none;opacity:1}}
+.loco{width:120px;height:86px;flex:none;position:relative;filter:drop-shadow(0 5px 3px rgba(30,10,70,.3))}
+.loco::before{content:"";position:absolute;left:-5px;bottom:20px;width:9px;height:5px;border-radius:2px;background:#2c1470}
+.loco>svg{width:100%;height:100%;display:block;overflow:visible}
+.train.go .loco{animation:locoBob .4s ease}
+@keyframes locoBob{40%{transform:translateY(-4px) rotate(-1.5deg)}}
+.smoke{position:absolute;right:30px;top:-4px;width:0;height:0;pointer-events:none}
+.smoke i{position:absolute;left:0;top:0;display:block;width:13px;height:13px;border-radius:50%;background:#ffffffe6;box-shadow:0 2px 0 rgba(60,40,120,.18);opacity:0;animation:puff 2.2s ease-out infinite}
+.smoke i:nth-child(2){animation-delay:.7s}.smoke i:nth-child(3){animation-delay:1.4s}
+@keyframes puff{0%{transform:translate(0,0) scale(.5);opacity:0}18%{opacity:.95}100%{transform:translate(-18px,-40px) scale(1.7);opacity:0}}
+.track-title{position:absolute;z-index:3;left:12px;bottom:16px;font-family:var(--font-head);font-weight:800;font-size:.68rem;letter-spacing:.14em;color:#ffe9a8;text-transform:uppercase}
+@media(max-width:420px){.play-col{padding:6px 10px 84px;gap:6px}.loco{width:100px;height:72px}.wagon{width:23px;height:28px;margin-bottom:11px}.coupler{width:3px}.qtext{font-size:.94rem}.tile{padding:9px 8px 9px 21px}}
 /* ---------- maklum balas ---------- */
 .fb{margin:0;border-radius:0;padding:14px 18px 16px;display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;border-top:3px solid #efe9ff;animation:scrin .3s cubic-bezier(.2,1.3,.4,1) both}
 .fb.ok{background:linear-gradient(180deg,#ecfff5,#d2f8e3)}
@@ -332,29 +328,50 @@ h1,h2,h3,.btn,.phase-name{font-family:var(--font-head)}
 
   <section id="screen-play" class="screen" hidden>
     <div class="hud">
-      <span class="hud-phase" id="hud-phase">Fasa 1 · PARTIKEL</span>
-      <span class="qcount" id="qcount">Soalan 1 / 10</span>
-      <div class="hud-right"><span class="streak-chip" id="streak" hidden>🔥 <span id="streak-n">2</span></span></div>
-      <div class="dots" id="dots" role="progressbar" aria-label="Kemajuan misi" aria-valuemin="0" aria-valuemax="14" aria-valuenow="0"></div>
+      <span class="hud-phase" id="hud-phase">Fasa 1 · FRASA NAMA</span>
+      <span class="qcount" id="qcount">Stesen 1 / 10</span>
+      <div class="hud-right"><span class="streak-chip" id="streak" hidden>STREAK ×<span id="streak-n">2</span></span></div>
+      <div class="dots" id="dots" role="progressbar" aria-label="Kemajuan misi" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"></div>
     </div>
     <div class="card board" id="board">
       <div class="scene" id="scene">
-        <span class="deco d1" aria-hidden="true">🍭</span><span class="deco d2" aria-hidden="true">🍬</span>
-        <span class="deco d3" aria-hidden="true">🍫</span><span class="deco d4" aria-hidden="true">🧁</span><span class="deco d5" aria-hidden="true">🍩</span>
+        <div class="skydecor" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
         <div class="scorebox" aria-live="polite">
           <div class="skor"><small>SKOR</small><b id="skor">0</b></div>
           <div class="rekod"><small>REKOD</small><b id="rekod">0</b></div>
         </div>
-        <div class="qwrap"><div class="qnum" id="qnum">1</div><div class="qtext" id="qtext"></div></div>
-        <div class="tiles" id="tiles"></div>
-        <div class="stackwrap">
-          <span class="stacklab">▲ Kereta Api Frasa</span>
-          <div class="stack" id="stack" aria-hidden="true"></div>
+        <div class="play-col">
+          <div class="qcard" id="qcard">
+            <span class="st-sign" id="qnum">Stesen 1</span>
+            <div class="qtext" id="qtext"></div>
+          </div>
+          <div class="tickets" id="tiles"></div>
+          <span class="hintbar">Tap tiket jawapan — gerabak bercantum dengan lokomotif!</span>
+          <div class="train" id="train">
+            <div class="wagons" id="stack" aria-hidden="true"></div>
+            <div class="loco">
+              <span class="smoke" aria-hidden="true"><i></i><i></i><i></i></span>
+              <svg viewBox="0 0 140 96" role="img" aria-label="Lokomotif Piko">
+                <rect x="4" y="64" width="130" height="9" rx="4.5" fill="#2c1470"/>
+                <path d="M123 64 L140 78 L123 78 Z" fill="#ffd23f"/>
+                <rect x="30" y="30" width="78" height="36" rx="15" fill="#6d38d6" stroke="#3a1a86" stroke-width="3"/>
+                <circle cx="106" cy="48" r="18" fill="#7b48e6" stroke="#3a1a86" stroke-width="3"/>
+                <circle cx="120" cy="43" r="5.5" fill="#ffd23f" stroke="#a36a00" stroke-width="2"/>
+                <rect x="8" y="12" width="42" height="56" rx="9" fill="#4c1d95" stroke="#2c1470" stroke-width="3"/>
+                <rect x="13" y="17" width="32" height="28" rx="7" fill="#dff3ff"/>
+                <svg x="16" y="19" width="26" height="26" viewBox="0 0 220 250" preserveAspectRatio="xMidYMid slice"><use href="#piko"/></svg>
+                <rect x="82" y="12" width="16" height="20" rx="4" fill="#3a1a86"/>
+                <rect x="77" y="8" width="26" height="8" rx="4" fill="#ffd23f"/>
+                <circle cx="66" cy="29" r="8" fill="#ffd23f" stroke="#a36a00" stroke-width="2"/>
+                <circle cx="24" cy="78" r="13" fill="#2c1470" stroke="#1a0b45" stroke-width="2"/><circle cx="24" cy="78" r="6" fill="#ffd23f"/>
+                <circle cx="58" cy="78" r="13" fill="#2c1470" stroke="#1a0b45" stroke-width="2"/><circle cx="58" cy="78" r="6" fill="#ffd23f"/>
+                <circle cx="106" cy="78" r="13" fill="#2c1470" stroke="#1a0b45" stroke-width="2"/><circle cx="106" cy="78" r="6" fill="#ffd23f"/>
+              </svg>
+            </div>
+          </div>
         </div>
-        <div class="branding" aria-hidden="true">
-          <span class="stack-title">GERABAK IALAH!</span>
-          <svg class="stack-piko" viewBox="0 0 220 250"><use href="#piko"/></svg>
-        </div>
+        <div class="rail" aria-hidden="true"></div>
+        <span class="track-title" aria-hidden="true">Kereta Api Frasa · Ialah</span>
       </div>
       <div id="fb" class="fb" hidden></div>
     </div>
@@ -638,12 +655,12 @@ function renderQ(){
   const q = QS[S.idx];
   S.wrong = 0; S.locked = false; hideToast();
   const fb = $("#fb"); fb.hidden = true; fb.innerHTML = ""; fb.className = "fb";
-  $("#qnum").textContent = S.idx + 1;
+  $("#qnum").textContent = "Stesen " + (S.idx + 1);
   const qt = $("#qtext"); qt.innerHTML = "";
   const parts = q.text.split("___");
   qt.appendChild(document.createTextNode(parts[0]));
   if (parts.length > 1){ qt.appendChild(el("span", "blank", "?")); qt.appendChild(document.createTextNode(parts[1])); }
-  $("#qcount").textContent = `Soalan ${S.idx + 1} / ${TOTAL}`;
+  $("#qcount").textContent = `Stesen ${S.idx + 1} / ${TOTAL}`;
   $("#hud-phase").textContent = `Fasa ${q.ph + 1} · ${PHASES[q.ph].name}`;
 
   const tiles = $("#tiles"); tiles.innerHTML = "";
@@ -658,13 +675,15 @@ function renderQ(){
 
 /* ---- tambah jubin ke menara ---- */
 function addStackTile(txt){
-  const st = $("#stack"), mini = el("span", "stk", (txt.length > 10 ? "✓" : txt));
-  mini.style.setProperty("--kb", STK_COLS[S.stackCount % STK_COLS.length]);
-  st.appendChild(mini);
-  if (st.children.length > 24) st.removeChild(st.firstChild);
+  const st = $("#stack"), wg = el("span", "wagon", txt.length > 6 ? "✓" : txt);
+  wg.style.setProperty("--wb", STK_COLS[S.stackCount % STK_COLS.length]);
+  st.appendChild(el("span", "coupler"));
+  st.appendChild(wg);
+  if (st.querySelectorAll(".wagon").length > 12){ st.removeChild(st.firstChild); st.removeChild(st.firstChild); }
   S.stackCount++;
+  const tr = $("#train"); tr.classList.add("go"); setTimeout(() => tr.classList.remove("go"), 430);
 }
-function clearStack(){ $("#stack").innerHTML = ""; S.stackCount = 0; }
+function clearStack(){ const st = $("#stack"); if (st) st.innerHTML = ""; const tr = $("#train"); if (tr) tr.classList.remove("go"); S.stackCount = 0; }
 
 /* ---- jawapan ---- */
 const PRAISE = ["TEPAT!", "MANTAP!", "HEBAT!", "BINGO!", "CEKAP!"];
