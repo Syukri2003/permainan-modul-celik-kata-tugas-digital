@@ -299,7 +299,7 @@ h1,h2,h3,.btn,.phase-name{font-family:var(--font-head)}
         <div class="qstrip">
           <span class="st-sign" id="qnum">Lorong 1</span>
           <div class="qtext" id="qtext"></div>
-          <div class="hintline">Tekan kiri / kanan (atau kekunci ← →) untuk tukar lorong</div>
+          <div class="hintline">Baca dulu, kemudian tekan kiri / kanan (atau kekunci ← →) untuk tukar lorong</div>
         </div>
         <button id="btn-pause" class="pausepill" type="button">❚❚ Pause</button>
       </div>
@@ -535,7 +535,7 @@ function updateHud(){
   $("#rekod").textContent = Math.max(S.best ? S.best.marks : 0, S.marks);
   const dots = document.querySelectorAll("#dots .dot");
   for (let i = 0; i < dots.length; i++){ const el = dots[i]; el.className = "dot"; const r = S.results[i]; if (r) el.classList.add(r.ok ? "done" : "miss"); if (i === S.idx && !$("#screen-play").hidden && !S.locked) el.classList.add("now"); }
-  const st = $("#streak"); if (S.streak >= 2 && !$("#screen-play").hidden){ st.hidden = false; $("#streak-n").textContent = S.streak; } else st.hidden = true;
+  const st = $("#streak"); if (S.streak >= 1 && !$("#screen-play").hidden){ st.hidden = false; $("#streak-n").textContent = S.streak; } else st.hidden = true;
   $("#dots").setAttribute("aria-valuenow", String(S.results.filter(Boolean).length));
 }
 function renderBestTitle(){ const el = $("#best-line"); if (el) el.textContent = S.best ? `Rekod terbaik: ${S.best.marks}/100 · ${S.best.stars}/30 bintang` : "Belum ada rekod."; }
@@ -590,7 +590,7 @@ const cv = $("#road"), g2 = cv ? cv.getContext("2d") : null;
 let W = 0, H = 0, DPR = 1;
 const RAINBOW = ["#ff4d6d", "#ff9f1c", "#ffd23f", "#45d6a0", "#3b82f6", "#8b5cf6", "#ec4899"];
 const LANE = { left: -0.5, right: 0.5 };
-const ROAD = { t: 0, gateT: 0.2, gateOn: false, evaluated: false, lane: -0.5, laneTo: -0.5, paused: false, shake: 0, last: 0 };
+const ROAD = { t: 0, gateT: 0.5, gateOn: false, evaluated: false, lane: -0.5, laneTo: -0.5, paused: false, shake: 0, last: 0, hold: 0 };
 const PRAISE = ["TEPAT!", "MANTAP!", "HEBAT!", "BINGO!", "CEKAP!"];
 let praiseIdx = 0;
 
@@ -635,7 +635,7 @@ function choose(side){
   ROAD.laneTo = side === 0 ? LANE.left : LANE.right;
   sfxTap();
 }
-function startGate(){ ROAD.gateT = 0.16; ROAD.gateOn = true; ROAD.evaluated = false; }
+function startGate(){ ROAD.gateT = 0.5; ROAD.gateOn = true; ROAD.evaluated = false; ROAD.hold = 1.0; }
 
 function gateReached(){
   const q = QS[S.idx];
@@ -809,8 +809,11 @@ function roadFrame(now){
       ROAD.lane += (ROAD.laneTo - ROAD.lane) * Math.min(1, dt * 10);
       if (ROAD.shake > 0) ROAD.shake = Math.max(0, ROAD.shake - dt * 3);
       if (ROAD.gateOn && !S.locked){
-        ROAD.gateT += dt * 0.34;
-        if (ROAD.gateT >= 0.985 && !ROAD.evaluated){ ROAD.evaluated = true; ROAD.gateOn = false; gateReached(); }
+        if (ROAD.hold > 0) ROAD.hold = Math.max(0, ROAD.hold - dt);
+        else {
+          ROAD.gateT += dt * 0.1;
+          if (ROAD.gateT >= 0.985 && !ROAD.evaluated){ ROAD.evaluated = true; ROAD.gateOn = false; gateReached(); }
+        }
       }
     }
     g2.clearRect(0, 0, W, H);

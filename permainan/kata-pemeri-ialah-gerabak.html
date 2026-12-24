@@ -633,7 +633,7 @@ function updateHud(){
   $("#rekod").textContent = Math.max(S.best ? S.best.marks : 0, S.marks);
   const dots = document.querySelectorAll("#dots .dot");
   for (let i = 0; i < dots.length; i++){ const el = dots[i]; el.className = "dot"; const r = S.results[i]; if (r) el.classList.add(r.ok ? "done" : "miss"); if (i === S.idx && !$("#screen-play").hidden && !S.locked) el.classList.add("now"); }
-  const st = $("#streak"); if (S.streak >= 2 && !$("#screen-play").hidden){ st.hidden = false; $("#streak-n").textContent = S.streak; } else st.hidden = true;
+  const st = $("#streak"); if (S.streak >= 1 && !$("#screen-play").hidden){ st.hidden = false; $("#streak-n").textContent = S.streak; } else st.hidden = true;
   $("#dots").setAttribute("aria-valuenow", String(S.results.filter(Boolean).length));
 }
 function renderBestTitle(){ const el = $("#best-line"); if (el) el.textContent = S.best ? `Rekod terbaik: ${S.best.marks}/100 · ${S.best.stars}/30 bintang` : "Belum ada rekod."; }
