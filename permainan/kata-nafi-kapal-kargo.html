@@ -74,8 +74,8 @@ body{
 .seascape .sun{position:absolute;right:18px;top:14px;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle,#fff3a8 0 45%,#ffd23f 46% 100%);box-shadow:0 0 0 10px #ffd23f33}
 .seascape .cl{position:absolute;background:#ffffffe0;border-radius:999px}
 .cl.c1{width:80px;height:24px;left:8%;top:18px}.cl.c2{width:52px;height:18px;left:34%;top:36px;opacity:.85}.cl.c3{width:66px;height:20px;right:26%;top:22px;opacity:.8}
-.ships{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px;z-index:2;max-width:820px;margin:0 auto}
-.ship{position:relative;border-radius:22px;padding:12px 10px 8px;background:#ffffff26;border:3px dashed #ffffff8c;cursor:pointer;transition:background .15s,border-color .15s,transform .15s;outline:none;user-select:none}
+.ships{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px;z-index:2;max-width:820px;margin:0 auto;padding-top:6px}
+.ship{position:relative;border-radius:22px;padding:12px 10px 30px;background:#ffffff26;border:3px dashed #ffffff8c;cursor:pointer;transition:background .15s,border-color .15s,transform .15s;outline:none;user-select:none}
 .ship:focus-visible{border-color:#ffd23f;background:#ffffff45}
 .ship.over,.ship.hover{background:#ffffff52;border-color:#fff;transform:translateY(-3px)}
 .ship.good{animation:shipCheer .5s ease}
@@ -83,9 +83,9 @@ body{
 @keyframes shipCheer{35%{transform:translateY(-8px) rotate(-1.6deg)}70%{transform:translateY(0) rotate(1.2deg)}}
 @keyframes shipShake{20%{transform:translateX(-7px)}45%{transform:translateX(7px)}70%{transform:translateX(-4px)}85%{transform:translateX(4px)}}
 .ship-flag{position:absolute;left:50%;top:-13px;transform:translateX(-50%);font-family:var(--font-head);font-weight:800;font-size:.9rem;letter-spacing:.06em;color:#fff;background:var(--f,#2563eb);border:3px solid #fff;border-radius:999px;padding:3px 16px;box-shadow:0 4px 0 rgba(0,0,0,.22);white-space:nowrap;z-index:3}
-.ship .hull{display:block;width:100%;height:auto;margin-top:8px;filter:drop-shadow(0 6px 4px rgba(10,40,60,.28))}
-.ship.t={--f:#c2410c}
-.ship .cargo{position:absolute;left:14%;right:14%;bottom:34%;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;z-index:2;pointer-events:none}
+.ship .hull{display:block;width:100%;max-width:300px;height:auto;margin:6px auto 0;filter:drop-shadow(0 8px 5px rgba(10,40,60,.28))}
+.ship.t{--f:#c2410c}
+.ship .cargo{position:absolute;left:0;right:0;bottom:2px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;z-index:4;pointer-events:none}
 .cargo-chip{width:24px;height:24px;border-radius:8px;background:#fff;color:#0b7d5c;display:grid;place-items:center;font-family:var(--font-head);font-weight:800;font-size:.82rem;box-shadow:0 3px 0 rgba(0,0,0,.18);animation:pop .3s cubic-bezier(.2,1.5,.4,1) both}
 @keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
 .ship-count{position:absolute;right:10px;top:-11px;font-family:var(--font-head);font-weight:800;font-size:.72rem;background:#fff;color:#06503b;border-radius:999px;padding:3px 9px;box-shadow:0 3px 0 rgba(0,0,0,.16);z-index:3}
@@ -233,26 +233,82 @@ body{
         <div class="ships">
           <div class="ship b" id="ship-bukan" data-ans="bukan" role="button" tabindex="0" aria-label="Kapal BUKAN">
             <span class="ship-flag">BUKAN</span>
-            <span class="ship-count"><span id="cnt-bukan">0</span>/4</span>
+            <span class="ship-count"><span id="cnt-bukan">0</span>/2</span>
             <div class="cargo" id="cargo-bukan"></div>
-            <svg class="hull" viewBox="0 0 200 100" aria-hidden="true">
-              <path d="M10 46 H190 L168 86 H32 Z" fill="#2563eb" stroke="#173a9e" stroke-width="4" stroke-linejoin="round"/>
-              <rect x="34" y="30" width="132" height="18" rx="5" fill="#3b82f6" stroke="#173a9e" stroke-width="4"/>
-              <rect x="70" y="8" width="60" height="24" rx="6" fill="#e0f2ff" stroke="#173a9e" stroke-width="4"/>
-              <circle cx="84" cy="20" r="5" fill="#173a9e"/><circle cx="100" cy="20" r="5" fill="#173a9e"/><circle cx="116" cy="20" r="5" fill="#173a9e"/>
-              <path d="M10 46 H190" stroke="#ffffff" stroke-width="4" opacity=".7"/>
+            <svg class="hull" viewBox="0 0 240 150" aria-hidden="true">
+              <defs>
+                <linearGradient id="hullB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>
+                <linearGradient id="deckB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#bfdbfe"/></linearGradient>
+                <linearGradient id="cabB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#bfdbfe"/></linearGradient>
+              </defs>
+              <g fill="#ffffff"><circle cx="176" cy="30" r="7" opacity=".9"/><circle cx="188" cy="19" r="10" opacity=".82"/><circle cx="202" cy="9" r="6" opacity=".62"/></g>
+              <rect x="158" y="46" width="26" height="42" rx="7" fill="#1e40af" stroke="#173a9e" stroke-width="3"/>
+              <rect x="154" y="42" width="34" height="11" rx="5.5" fill="#ffd23f" stroke="#a16207" stroke-width="3"/>
+              <rect x="164" y="60" width="14" height="5" rx="2.5" fill="#ffffff" opacity=".45"/>
+              <rect x="22" y="42" width="52" height="64" rx="10" fill="url(#cabB)" stroke="#1e3a8a" stroke-width="3.5"/>
+              <rect x="16" y="34" width="64" height="13" rx="6.5" fill="#3b82f6" stroke="#173a9e" stroke-width="3"/>
+              <circle cx="34" cy="66" r="7" fill="#bfdbfe" stroke="#1e3a8a" stroke-width="2.5"/>
+              <circle cx="50" cy="66" r="7" fill="#bfdbfe" stroke="#1e3a8a" stroke-width="2.5"/>
+              <circle cx="66" cy="66" r="7" fill="#bfdbfe" stroke="#1e3a8a" stroke-width="2.5"/>
+              <rect x="34" y="84" width="32" height="7" rx="3.5" fill="#3b82f6" opacity=".55"/>
+              <rect x="82" y="68" width="32" height="25" rx="4" fill="#34d399" stroke="#065f46" stroke-width="2.6"/>
+              <rect x="116" y="68" width="32" height="25" rx="4" fill="#fbbf24" stroke="#92400e" stroke-width="2.6"/>
+              <rect x="150" y="68" width="28" height="25" rx="4" fill="#f472b6" stroke="#9d174d" stroke-width="2.6"/>
+              <rect x="98" y="43" width="32" height="24" rx="4" fill="#60a5fa" stroke="#1e3a8a" stroke-width="2.6"/>
+              <rect x="132" y="43" width="30" height="24" rx="4" fill="#fb923c" stroke="#9a3412" stroke-width="2.6"/>
+              <g stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".55">
+                <path d="M90 74v13M99 74v13M108 74v13M124 74v13M133 74v13M142 74v13M158 74v13M166 74v13M174 74v13"/>
+                <path d="M106 49v12M115 49v12M124 49v12M140 49v12M149 49v12M158 49v12"/>
+              </g>
+              <rect x="10" y="92" width="220" height="17" rx="7" fill="url(#deckB)" stroke="#1e3a8a" stroke-width="3.5"/>
+              <path d="M6 109 H234 L216 137 Q212 143 204 143 H36 Q28 143 24 137 Z" fill="url(#hullB)" stroke="#173a9e" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M24 118 H216" stroke="#ffffff" stroke-width="4" opacity=".5"/>
+              <circle cx="52" cy="128" r="5" fill="#e0f2ff" stroke="#173a9e" stroke-width="2"/>
+              <circle cx="86" cy="128" r="5" fill="#e0f2ff" stroke="#173a9e" stroke-width="2"/>
+              <circle cx="120" cy="128" r="5" fill="#e0f2ff" stroke="#173a9e" stroke-width="2"/>
+              <circle cx="154" cy="128" r="5" fill="#e0f2ff" stroke="#173a9e" stroke-width="2"/>
+              <circle cx="188" cy="128" r="5" fill="#e0f2ff" stroke="#173a9e" stroke-width="2"/>
+              <path d="M4 138 q10 8 24 2 M212 140 q14 6 24 -4" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/>
             </svg>
           </div>
           <div class="ship t" id="ship-tidak" data-ans="tidak" role="button" tabindex="0" aria-label="Kapal TIDAK">
             <span class="ship-flag">TIDAK</span>
-            <span class="ship-count"><span id="cnt-tidak">0</span>/4</span>
+            <span class="ship-count"><span id="cnt-tidak">0</span>/2</span>
             <div class="cargo" id="cargo-tidak"></div>
-            <svg class="hull" viewBox="0 0 200 100" aria-hidden="true">
-              <path d="M10 46 H190 L168 86 H32 Z" fill="#c2410c" stroke="#8a2c06" stroke-width="4" stroke-linejoin="round"/>
-              <rect x="34" y="30" width="132" height="18" rx="5" fill="#f97316" stroke="#8a2c06" stroke-width="4"/>
-              <rect x="70" y="8" width="60" height="24" rx="6" fill="#ffedd5" stroke="#8a2c06" stroke-width="4"/>
-              <circle cx="84" cy="20" r="5" fill="#8a2c06"/><circle cx="100" cy="20" r="5" fill="#8a2c06"/><circle cx="116" cy="20" r="5" fill="#8a2c06"/>
-              <path d="M10 46 H190" stroke="#ffffff" stroke-width="4" opacity=".7"/>
+            <svg class="hull" viewBox="0 0 240 150" aria-hidden="true">
+              <defs>
+                <linearGradient id="hullO" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fb923c"/><stop offset="1" stop-color="#c2410c"/></linearGradient>
+                <linearGradient id="deckO" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#fed7aa"/></linearGradient>
+                <linearGradient id="cabO" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#fed7aa"/></linearGradient>
+              </defs>
+              <g fill="#ffffff"><circle cx="176" cy="30" r="7" opacity=".9"/><circle cx="188" cy="19" r="10" opacity=".82"/><circle cx="202" cy="9" r="6" opacity=".62"/></g>
+              <rect x="158" y="46" width="26" height="42" rx="7" fill="#9a3412" stroke="#7c2d12" stroke-width="3"/>
+              <rect x="154" y="42" width="34" height="11" rx="5.5" fill="#ffd23f" stroke="#a16207" stroke-width="3"/>
+              <rect x="164" y="60" width="14" height="5" rx="2.5" fill="#ffffff" opacity=".45"/>
+              <rect x="22" y="42" width="52" height="64" rx="10" fill="url(#cabO)" stroke="#8a2c06" stroke-width="3.5"/>
+              <rect x="16" y="34" width="64" height="13" rx="6.5" fill="#f97316" stroke="#8a2c06" stroke-width="3"/>
+              <circle cx="34" cy="66" r="7" fill="#fed7aa" stroke="#8a2c06" stroke-width="2.5"/>
+              <circle cx="50" cy="66" r="7" fill="#fed7aa" stroke="#8a2c06" stroke-width="2.5"/>
+              <circle cx="66" cy="66" r="7" fill="#fed7aa" stroke="#8a2c06" stroke-width="2.5"/>
+              <rect x="34" y="84" width="32" height="7" rx="3.5" fill="#f97316" opacity=".55"/>
+              <rect x="82" y="68" width="32" height="25" rx="4" fill="#34d399" stroke="#065f46" stroke-width="2.6"/>
+              <rect x="116" y="68" width="32" height="25" rx="4" fill="#fbbf24" stroke="#92400e" stroke-width="2.6"/>
+              <rect x="150" y="68" width="28" height="25" rx="4" fill="#f472b6" stroke="#9d174d" stroke-width="2.6"/>
+              <rect x="98" y="43" width="32" height="24" rx="4" fill="#60a5fa" stroke="#1e3a8a" stroke-width="2.6"/>
+              <rect x="132" y="43" width="30" height="24" rx="4" fill="#fb923c" stroke="#9a3412" stroke-width="2.6"/>
+              <g stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".55">
+                <path d="M90 74v13M99 74v13M108 74v13M124 74v13M133 74v13M142 74v13M158 74v13M166 74v13M174 74v13"/>
+                <path d="M106 49v12M115 49v12M124 49v12M140 49v12M149 49v12M158 49v12"/>
+              </g>
+              <rect x="10" y="92" width="220" height="17" rx="7" fill="url(#deckO)" stroke="#8a2c06" stroke-width="3.5"/>
+              <path d="M6 109 H234 L216 137 Q212 143 204 143 H36 Q28 143 24 137 Z" fill="url(#hullO)" stroke="#8a2c06" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M24 118 H216" stroke="#ffffff" stroke-width="4" opacity=".5"/>
+              <circle cx="52" cy="128" r="5" fill="#ffedd5" stroke="#8a2c06" stroke-width="2"/>
+              <circle cx="86" cy="128" r="5" fill="#ffedd5" stroke="#8a2c06" stroke-width="2"/>
+              <circle cx="120" cy="128" r="5" fill="#ffedd5" stroke="#8a2c06" stroke-width="2"/>
+              <circle cx="154" cy="128" r="5" fill="#ffedd5" stroke="#8a2c06" stroke-width="2"/>
+              <circle cx="188" cy="128" r="5" fill="#ffedd5" stroke="#8a2c06" stroke-width="2"/>
+              <path d="M4 138 q10 8 24 2 M212 140 q14 6 24 -4" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/>
             </svg>
           </div>
         </div>
@@ -323,19 +379,19 @@ function sfxReveal(){ initAudio(); tone(440,.14,"sine",.09); tone(330,.2,"sine",
 
 /* ---------- Data ---------- */
 const ROUNDS = [
- { name:"Frasa Nama & Frasa Sendi Nama", title:"Kapal BUKAN", tip:"Frasa nama dan frasa sendi nama menafikan dengan “bukan”.", cards:[
+ { name:"Asas Bukan & Tidak", title:"Bukan & Tidak", tip:"Frasa nama/sendi nama → kapal BUKAN; frasa kerja/adjektif → kapal TIDAK.", cards:[
    {t:"Makanan itu ____ untuk Ratna.", a:"bukan", why:"“untuk Ratna” ialah frasa sendi nama → bukan."},
-   {t:"Projek itu ____ usaha saya.", a:"bukan", why:"“usaha saya” ialah frasa nama → bukan."},
-   {t:"Kereta api itu ____ dari Ipoh.", a:"bukan", why:"“dari Ipoh” ialah frasa sendi nama → bukan."},
-   {t:"Dia ____ guru saya.", a:"bukan", why:"“guru saya” ialah frasa nama → bukan."}
- ]},
- { name:"Frasa Kerja & Frasa Adjektif", title:"Kapal TIDAK", tip:"Frasa kerja dan frasa adjektif menafikan dengan “tidak”.", cards:[
    {t:"Bapanya ____ turun ke sawah hari ini.", a:"tidak", why:"“turun ke sawah” ialah frasa kerja → tidak."},
+   {t:"Projek itu ____ usaha saya.", a:"bukan", why:"“usaha saya” ialah frasa nama → bukan."},
+   {t:"Kenyataan itu ____ benar.", a:"tidak", why:"“benar” ialah frasa adjektif → tidak."}
+ ]},
+ { name:"Frasa Nama, Kerja & Adjektif", title:"Bukan & Tidak", tip:"Periksa frasa selepas tempat kosong: frasa nama/sendi → BUKAN; frasa kerja/adjektif → TIDAK.", cards:[
+   {t:"Kereta api itu ____ dari Ipoh.", a:"bukan", why:"“dari Ipoh” ialah frasa sendi nama → bukan."},
    {t:"Saya ____ akan datang lagi.", a:"tidak", why:"“akan datang” ialah frasa kerja → tidak."},
-   {t:"Kenyataan itu ____ benar.", a:"tidak", why:"“benar” ialah frasa adjektif → tidak."},
+   {t:"Dia ____ guru saya.", a:"bukan", why:"“guru saya” ialah frasa nama → bukan."},
    {t:"Bandar itu ____ besar sangat.", a:"tidak", why:"“besar sangat” ialah frasa adjektif → tidak."}
  ]},
- { name:"Cabaran Campuran", title:"Campuran", tip:"Periksa frasa selepas tempat kosong. Ada juga pengecualian “bukan … tetapi …”!", cards:[
+ { name:"Cabaran & Pengecualian", title:"Bukan & Tidak", tip:"Pengecualian: “bukan” boleh di hadapan frasa kerja/adjektif jika maksudnya pertentangan maklumat (cth. bukan … tetapi …).", cards:[
    {t:"Dia ____ hendak belajar, tetapi hendak bermain sahaja.", a:"bukan", why:"Pengecualian: pertentangan maklumat (belajar ↔ bermain) → bukan."},
    {t:"Mereka ____ bermain bola sepak di padang.", a:"tidak", why:"“bermain bola sepak” ialah frasa kerja → tidak."},
    {t:"Buku itu ____ milik saya.", a:"bukan", why:"“milik saya” ialah frasa nama → bukan."},
