@@ -425,7 +425,7 @@ h1,h2,h3,h4,strong,.btn,.group-name,.subtopic-name,.skill-card strong,.skill-car
 #shell header{position:sticky;top:0;z-index:55;background:#ffffffe0;backdrop-filter:blur(14px);padding:11px 14px;border-radius:0 0 22px 22px;margin-bottom:8px}
 #shell header strong{font-family:"Baloo 2","Nunito",sans-serif;font-size:1.06rem;color:#3a1a86}
 #home{padding:8px 15px;font-size:.86rem}
-#tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:min(calc(100% - 28px),808px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:#fffffff5;border:1px solid color-mix(in srgb,var(--tc2) 22%,#fff);border-radius:28px;padding:8px;box-shadow:0 16px 38px rgba(40,20,80,.24);z-index:80}
+#tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:min(calc(100% - 28px),808px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:#fffffff5;border:1px solid color-mix(in srgb,var(--tc2) 22%,#fff);border-radius:28px;padding:8px;box-shadow:0 16px 38px rgba(40,20,80,.24);z-index:80}
 #tabbar button{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 4px;border-radius:20px;font:inherit;font-weight:800;font-size:.72rem;color:#5b5670;cursor:pointer;font-family:"Baloo 2","Nunito",sans-serif}
 #tabbar button .ti{font-size:1.28rem;line-height:1.05}
 #tabbar button.on{background:linear-gradient(180deg,var(--tc2),var(--tc1));color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.18)}
@@ -501,16 +501,31 @@ h1,h2,h3,h4,strong,.btn,.group-name,.subtopic-name,.skill-card strong,.skill-car
 .game-row .soon-badge{flex:none;font-family:var(--font-head);font-weight:800;font-size:.64rem;letter-spacing:.05em;text-transform:uppercase;background:#ece6f7;color:#5b4b7a;border-radius:999px;padding:5px 11px;white-space:nowrap}
 .dash-sug .sug-soon{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 13px;font-weight:700;color:#8a7ba6}
 .dash-sug .sug-soon small{font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;font-weight:800;color:#8a7ba6}
+
+/* Tab Nota: kad ikon sahaja; gambar nota muncul selepas klik */
+.nota-combo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.nota-card{background:#fff;border-radius:26px;padding:16px;box-shadow:0 10px 26px rgba(20,10,60,.12);border:2px solid color-mix(in srgb,var(--c2,#12897c) 24%,#fff)}
+.nota-card-head{display:flex;flex-direction:column;gap:1px;margin-bottom:10px}
+.nota-step{font-family:var(--font-head);font-weight:800;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--c2,#0b7057)}
+.nota-card-head h2{font-family:var(--font-head);font-size:1.55rem;margin:0;color:#211733}
+.nota-card-head p{margin:0;font-weight:700;color:#5b5670;font-size:.9rem}
+.nota-card img{display:block;width:100%;height:auto;border-radius:18px}
+.nota-back{display:block;margin:20px auto 0}
+.soon-panel{text-align:center;padding:46px 24px;background:linear-gradient(160deg,#fff,color-mix(in srgb,var(--c2,#7138c9) 10%,#fff));border:1.5px solid color-mix(in srgb,var(--c2,#7138c9) 20%,#fff);border-radius:26px;margin-top:18px}
+.soon-ico{width:86px;height:86px;margin:0 auto 14px;border-radius:24px;background:linear-gradient(160deg,#5b2fb8,#8a5fe8);display:grid;place-items:center;color:#fff;box-shadow:0 8px 0 rgba(40,20,80,.18)}
+.soon-ico svg{width:42px;height:42px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.soon-panel h2{font-family:var(--font-head);font-size:1.45rem;margin:0 0 6px;color:#2c1c45}
+.soon-panel p{margin:0;font-weight:700;color:#5b5670;max-width:460px;margin-inline:auto}
+@media(max-width:760px){.nota-combo{grid-template-columns:1fr}}
 </style>
 <div id="shell">
 <header><button id="home" class="brand-btn" aria-label="Ke halaman utama"><img class="brand-logo" alt="Logo Aplikasi Kata Tugas Digital" width="34" height="34"><span class="brand-tx"><strong>Aplikasi Kata Tugas Digital</strong><small>Bahasa Melayu · Tingkatan 2</small></span></button></header>
 <main id="app"></main>
 <footer>Bahasa Melayu Tingkatan 2 · Aplikasi pembelajaran</footer>
 <nav id="tabbar" aria-label="Navigasi aplikasi">
- <button data-tab="home" class="on"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg></span>Utama</button>
- <button data-tab="topics"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5z"/></svg></span>Topik</button>
- <button data-tab="games"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6.5" width="19" height="11" rx="5.5"/><path d="M7.5 10v4M5.5 12h4"/><circle cx="16" cy="11" r=".9" fill="currentColor"/><circle cx="18.5" cy="13.3" r=".9" fill="currentColor"/></svg></span>Permainan</button>
- <button data-tab="info"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".9" fill="currentColor"/></svg></span>Info</button>
+ <button data-tab="nota" class="on"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5z"/></svg></span>Nota</button>
+ <button data-tab="permainan"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6.5" width="19" height="11" rx="5.5"/><path d="M7.5 10v4M5.5 12h4"/><circle cx="16" cy="11" r=".9" fill="currentColor"/><circle cx="18.5" cy="13.3" r=".9" fill="currentColor"/></svg></span>Permainan</button>
+ <button data-tab="pentaksiran"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4.5V3h6v1.5"/><path d="M8.5 12.6l2.4 2.4 4.6-5.2"/></svg></span>Pentaksiran</button>
 </nav>
 </div>
 
@@ -1601,6 +1616,62 @@ const GAME_LIST=[
  {k:"Pemeri Adalah",t:"Misi Pemeri: Terowong Adalah",d:"Kata Pemeri Adalah · Frasa Adjektif & Sendi Nama · 10 soalan",href:"https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/kata-pemeri-adalah-terowong.html",need:["pemeri:adalah"],go:()=>topic(2,"Kata Pemeri")}
 ];
 function setTab(name){document.querySelectorAll("#tabbar button").forEach(b=>b.classList.toggle("on",b.dataset.tab===name));}
+function notaCard(grid,i,name){
+ const soon=!isActiveTopic(name);
+ const hasIcon=Object.hasOwn(topicIcons,name)||Object.hasOwn(illustratedNotes,name);
+ const cls="tile subtopic-card"+(hasIcon?" topic-card":"")+(TOPIC_COLORS[name]?" tc-color":"")+(soon?" soon":" enabled");
+ const card=soon?add(grid,"article",cls):button(grid,"",()=>notaNafi(i),cls);
+ if(TOPIC_COLORS[name]){ card.style.setProperty("--c1",TOPIC_COLORS[name][0]); card.style.setProperty("--c2",TOPIC_COLORS[name][1]); }
+ if(hasIcon||illustratedNotes[name]){
+  const icon=add(card,"img","topic-icon");
+  icon.src=topicIcons[name]||illustratedNotes[name];icon.alt="";icon.width=300;icon.height=300;
+ }
+ add(card,"strong","subtopic-name",name);
+ if(soon){ add(card,"span","soon-badge","Akan datang"); }
+ else { const arrow=add(card,"span","subtopic-arrow","→"); arrow.setAttribute("aria-hidden","true"); }
+}
+function notaTab(){
+ setTheme(""); setTab("nota");
+ start("Nota","Kata Nafi tersedia sekarang — nota Bukan dan Tidak digabungkan. Tekan kad untuk baca nota; topik lain akan datang.","Nota kata tugas");
+ const grid=add(app,"section","grid");
+ const order=["Kata Nafi"];
+ groups.forEach((g,gi)=>(g.topics||[]).forEach(n=>{ if(n!=="Kata Nafi") order.push(n); }));
+ const gi=2;
+ order.forEach(name=>notaCard(grid,gi,name));
+}
+function notaNafi(i){
+ setTheme("Kata Nafi"); setTab("nota");
+ start("Kata Nafi","Nota digabungkan: BUKAN dan TIDAK.","Nota kata tugas");
+ crumbs(["Nota",notaTab]);
+ const wrap=add(app,"div","nota-combo theme-nafi");
+ const notes=[
+  {key:"Kata Nafi Bukan", word:"Bukan", desc:"Menafikan frasa nama dan frasa sendi nama.", alt:"Infografik Kata Nafi (bukan): menafikan frasa nama dan frasa sendi nama berserta contoh ayat."},
+  {key:"Kata Nafi Tidak", word:"Tidak", desc:"Menafikan frasa kerja dan frasa adjektif.", alt:"Infografik Kata Nafi (tidak): menafikan frasa kerja dan frasa adjektif berserta contoh ayat."}
+ ];
+ notes.forEach(n=>{
+  const sec=add(wrap,"section","nota-card");
+  const head=add(sec,"div","nota-card-head");
+  add(head,"span","nota-step","Nota · Kata Nafi");
+  add(head,"h2","",n.word);
+  add(head,"p","",n.desc);
+  if(bantuPosters[n.key]){
+   const fig=add(sec,"figure","bantu-poster nota-fig");
+   const im=add(fig,"img"); im.src=bantuPosters[n.key]; im.alt=n.alt;
+  }
+ });
+ button(app,"← Kembali ke Nota",notaTab,"btn ghost nota-back");
+}
+function soonTab(tab){
+ setTheme(""); setTab(tab);
+ const meta = tab==="permainan"
+  ? {title:"Permainan", desc:"Permainan sedang dirancang semula. Akan datang.", kick:"Permainan interaktif", h:"Permainan akan datang", p:"Kami sedang merancang permainan baharu untuk Kata Nafi. Sementara itu, buka tab Nota untuk membaca nota Bukan dan Tidak.", ico:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6.5" width="19" height="11" rx="5.5"/><path d="M7.5 10v4M5.5 12h4"/><circle cx="16" cy="11" r=".9" fill="currentColor"/><circle cx="18.5" cy="13.3" r=".9" fill="currentColor"/></svg>'}
+  : {title:"Pentaksiran", desc:"Pentaksiran sedang dirancang. Akan datang.", kick:"Pentaksiran", h:"Pentaksiran akan datang", p:"Kami sedang merancang pentaksiran baharu untuk Kata Nafi. Akan dikemas kini kemudian.", ico:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4.5V3h6v1.5"/><path d="M8.5 12.6l2.4 2.4 4.6-5.2"/></svg>'};
+ start(meta.title,meta.desc,meta.kick);
+ const panel=add(app,"section","soon-panel");
+ const ic=add(panel,"div","soon-ico"); ic.innerHTML=meta.ico;
+ add(panel,"h2","",meta.h);
+ add(panel,"p","",meta.p);
+}
 function topicsTab(){
  setTheme(""); setTab("topics");
  start("Semua topik","Kata Nafi tersedia sekarang. Semua topik lain akan datang.","Topik kata tugas");
@@ -1652,9 +1723,9 @@ function infoTab(){
 function initTabs(){
  document.querySelectorAll("#tabbar button").forEach(b=>b.onclick=()=>{
   const t=b.dataset.tab;
-  if(t==="home") home(); else if(t==="topics") topicsTab(); else if(t==="games") gamesTab(); else infoTab();
+  if(t==="nota") notaTab(); else if(t==="permainan") soonTab("permainan"); else soonTab("pentaksiran");
  });
 }
 const bl=document.querySelector(".brand-logo"); if(bl) bl.src=LOGO; const fav=document.createElement("link"); fav.rel="icon"; fav.href=LOGO; document.head.append(fav);
-document.querySelector("#home").onclick=home;initTabs();home();
+document.querySelector("#home").onclick=notaTab;initTabs();notaTab();
 </script></html>
