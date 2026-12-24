@@ -147,6 +147,8 @@ body{
 .notes-actions{display:flex;justify-content:flex-end;margin-top:10px}
 .x-btn{position:absolute;right:14px;top:14px;width:38px;height:38px;border-radius:50%;border:0;background:#06503b;color:#fff;font-size:1rem;cursor:pointer}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}}
+
+@media(max-width:520px){.brand{font-size:.66rem;padding:7px 10px;letter-spacing:.02em}.brand .b2{display:none}}
 </style>
 </head>
 <body>
@@ -319,7 +321,7 @@ body{
         <p class="qtext" id="qtext"></p>
       </div>
       <div class="tray" id="tray"></div>
-      <span class="hint" id="hint">Seret kad ayat ke kapal BUKAN atau TIDAK</span>
+      <span class="hint" id="hint">Seret kad ke kapal — atau tekan kad kemudian tekan kapal</span>
     </div>
     <div id="fb" class="fb" hidden></div>
   </section>
@@ -441,7 +443,7 @@ function makeCard(item,i){
  const c=document.createElement("div"); c.className="card"; c.dataset.i=i; c.dataset.ans=item.a; c.setAttribute("role","button"); c.tabIndex=0; c.setAttribute("aria-label","Kad ayat: "+item.t.replace("____","kosong"));
  const parts=item.t.split("____");
  c.appendChild(document.createTextNode(parts[0]||""));
- const bl=document.createElement("span"); bl.className="blank"; bl.textContent="____"; c.appendChild(bl);
+ const bl=document.createElement("span"); bl.className="blank"; bl.textContent="\u00a0"; c.appendChild(bl);
  c.appendChild(document.createTextNode(parts[1]||""));
  c.addEventListener("pointerdown",e=>startDrag(e,c));
  c.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); selectCard(c); } });
@@ -573,8 +575,8 @@ function showDone(){
 }
 
 /* events */
-$("#btn-start").addEventListener("click",()=>{ initAudio(); sfxTap(); resetState(); buildDots(); renderRound(); showScreen("screen-play"); });
-$("#btn-replay").addEventListener("click",()=>{ sfxTap(); resetState(); buildDots(); renderRound(); showScreen("screen-play"); });
+$("#btn-start").addEventListener("click",()=>{ initAudio(); sfxTap(); resetState(); buildDots(); showScreen("screen-play"); renderRound(); });
+$("#btn-replay").addEventListener("click",()=>{ sfxTap(); resetState(); buildDots(); showScreen("screen-play"); renderRound(); });
 $("#btn-notes").addEventListener("click",()=>{ sfxTap(); $("#notes").hidden=false; });
 $("#btn-notes-done").addEventListener("click",()=>{ sfxTap(); $("#notes").hidden=true; });
 $("#btn-notes-close").addEventListener("click",()=>{ $("#notes").hidden=true; });

@@ -135,6 +135,8 @@ body{
 .notes-actions{display:flex;justify-content:flex-end;margin-top:10px}
 .x-btn{position:absolute;right:14px;top:14px;width:38px;height:38px;border-radius:50%;border:0;background:#06503b;color:#fff;font-size:1rem;cursor:pointer}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}}
+
+@media(max-width:520px){.brand{font-size:.66rem;padding:7px 10px;letter-spacing:.02em}.brand .b2{display:none}}
 </style>
 </head>
 <body>
@@ -230,10 +232,10 @@ body{
         </div>
         <div class="answer-area">
           <div class="answer-row" id="answer-row">
-            <input id="answer" type="text" inputmode="text" enterkeyhint="done" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="12" placeholder="Taip jawapan di sini…" aria-label="Taip bukan atau tidak">
+            <input id="answer" type="text" inputmode="text" enterkeyhint="done" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="12" placeholder="bukan / tidak" aria-label="Taip bukan atau tidak">
             <button id="btn-send" type="button">Hantar</button>
           </div>
-          <span class="hint">Taip: <b>bukan</b> atau <b>tidak</b>, kemudian tekan Hantar</span>
+          <span class="hint">Taip: <b>bukan</b> atau <b>tidak</b> — tekan Hantar atau Enter</span>
         </div>
       </div>
     </div>
@@ -328,9 +330,9 @@ function renderQ(){
  const msg=$("#msg"); msg.innerHTML="";
  const parts=q.text.split("____");
  msg.appendChild(document.createTextNode(parts[0]||""));
- const bl=document.createElement("span"); bl.className="blank"; bl.id="blank"; bl.textContent="____"; msg.appendChild(bl);
+ const bl=document.createElement("span"); bl.className="blank"; bl.id="blank"; bl.textContent="\u00a0"; msg.appendChild(bl);
  msg.appendChild(document.createTextNode(parts[1]||""));
- const inp=$("#answer"); inp.value=""; inp.disabled=false; inp.placeholder="Taip: bukan atau tidak";
+ const inp=$("#answer"); inp.value=""; inp.disabled=false; inp.placeholder="bukan / tidak";
  const row=$("#answer-row"); row.classList.remove("shake");
  updateHud();
  setTimeout(()=>{ try{ inp.focus({preventScroll:true}); }catch(e){ inp.focus(); } },80);
@@ -400,8 +402,8 @@ function showDone(){
 /* events */
 $("#btn-send").addEventListener("click",submit);
 $("#answer").addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); submit(); } });
-$("#btn-start").addEventListener("click",()=>{ initAudio(); sfxTap(); resetState(); buildDots(); renderQ(); showScreen("screen-play"); });
-$("#btn-replay").addEventListener("click",()=>{ sfxTap(); resetState(); buildDots(); renderQ(); showScreen("screen-play"); });
+$("#btn-start").addEventListener("click",()=>{ initAudio(); sfxTap(); resetState(); buildDots(); showScreen("screen-play"); renderQ(); });
+$("#btn-replay").addEventListener("click",()=>{ sfxTap(); resetState(); buildDots(); showScreen("screen-play"); renderQ(); });
 $("#btn-notes").addEventListener("click",()=>{ sfxTap(); $("#notes").hidden=false; });
 $("#btn-notes-done").addEventListener("click",()=>{ sfxTap(); $("#notes").hidden=true; });
 $("#btn-notes-close").addEventListener("click",()=>{ $("#notes").hidden=true; });
