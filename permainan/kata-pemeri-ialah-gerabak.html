@@ -190,6 +190,11 @@ h1,h2,h3,.btn,.phase-name{font-family:var(--font-head)}
 .fb.bad .fb-gain{color:#8f252b}
 .fb-why{font-weight:700;font-size:.95rem;line-height:1.5;color:var(--ink2);margin-top:2px}
 .fb .btn{align-self:center;flex:0 0 auto}
+#fb.fb{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:min(calc(100vw - 20px),720px);z-index:145;margin:0;border-radius:22px;border:3px solid #fff;box-shadow:0 9px 0 rgba(30,10,70,.28),0 18px 40px rgba(20,10,60,.35);padding:14px 18px 16px;animation:fbSlide .28s cubic-bezier(.2,1.25,.4,1) both}
+#fb.fb[hidden]{display:none}
+.fb-auto{font-family:var(--font-head);font-weight:700;font-size:.72rem;color:#6b5a8a;margin-top:5px}
+@keyframes fbSlide{from{opacity:0;transform:translate(-50%,26px)}to{opacity:1;transform:translate(-50%,0)}}
+@media(max-width:560px){#fb.fb{flex-direction:column;align-items:stretch;gap:8px;padding:12px 14px 14px;bottom:10px}#fb.fb .fb-body{flex:0 0 auto}#fb.fb .btn{width:100%;justify-content:center}}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:30;display:flex;gap:8px;align-items:center;max-width:92vw;background:#fff;border:3px solid var(--red);border-left-width:8px;color:#7a1b20;font-weight:800;font-size:.94rem;line-height:1.4;padding:11px 16px;border-radius:16px;box-shadow:0 6px 0 rgba(169,42,47,.3),0 16px 24px rgba(0,0,0,.18);animation:toastIn .3s cubic-bezier(.2,1.4,.4,1)}
 @keyframes toastIn{from{opacity:0;transform:translate(-50%,16px)}}
 
@@ -686,6 +691,7 @@ function el(tag, cls, txt){ const e = document.createElement(tag); if (cls) e.cl
 
 function renderQ(){
   const q = QS[S.idx];
+  fbOpen = false; clearTimeout(fbTimer);
   S.wrong = 0; S.locked = false; hideToast();
   const fb = $("#fb"); fb.hidden = true; fb.innerHTML = ""; fb.className = "fb";
   $("#qnum").textContent = "Stesen " + (S.idx + 1);
@@ -725,6 +731,7 @@ function clearStack(){ const st = $("#stack"); if (st) st.innerHTML = ""; const 
 /* ---- jawapan ---- */
 const PRAISE = ["TEPAT!", "MANTAP!", "HEBAT!", "BINGO!", "CEKAP!"];
 let praiseIdx = 0;
+let fbTimer = null, fbOpen = false;
 function pickTile(q, i, node){
   if (S.locked || node.classList.contains("bad")) return;
   if (i === q.ans){ node.classList.add("good"); burst(node); resolveCorrect(node); return; }
@@ -773,12 +780,15 @@ function showFb(good, q, mk, st, wrongCount){
   body.appendChild(el("div", "fb-gain", good ? `+${mk} markah · ${"⭐".repeat(st)}` : "+0 markah"));
   body.appendChild(el("div", "fb-why", q.why));
   const btn = el("button", "btn btn-primary", nextLabel()); btn.type = "button"; btn.id = "btn-next";
-  btn.addEventListener("click", nextQ);
+  btn.addEventListener("click", advanceFb);
+  body.appendChild(el("div", "fb-auto", "Auto ke soalan seterusnya…"));
   fb.appendChild(badge); fb.appendChild(body); fb.appendChild(btn);
-  fb.scrollIntoView({ block: "nearest", behavior: "smooth" });
-  setTimeout(() => { try { btn.focus({ preventScroll: true }); } catch (e){ btn.focus(); } }, 60);
+  fbOpen = true; clearTimeout(fbTimer);
+  fbTimer = setTimeout(advanceFb, 4500);
 }
+function advanceFb(){ if (!fbOpen) return; fbOpen = false; clearTimeout(fbTimer); nextQ(); }
 function nextQ(){
+  fbOpen = false; clearTimeout(fbTimer);
   sfxTap(); hideToast();
   const q = QS[S.idx];
   if (S.idx === TOTAL - 1){ showDone(); return; }
