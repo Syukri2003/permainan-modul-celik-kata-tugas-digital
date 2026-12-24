@@ -192,8 +192,8 @@ body{
       <div class="hero-grid">
         <div>
           <h1>Telegram Nafi</h1>
-          <p>Piko menerima telegram tergantung. <b>Taip</b> perkataan <b>bukan</b> atau <b>tidak</b> untuk melengkapkan ayat yang betul.</p>
-          <div class="meta-pills"><span>3 soalan</span><span>Taip jawapan</span><span>30 markah</span></div>
+          <p>Piko menerima telegram tergantung. <b>Taip</b> perkataan <b>bukan</b> atau <b>tidak</b> untuk melengkapkan ayat. Level <b>sederhana</b> — <b>3 soalan sahaja</b>.</p>
+          <div class="meta-pills"><span>Level sederhana</span><span>3 soalan</span><span>Isi tempat kosong</span><span>30 markah</span></div>
           <div class="hero-actions">
             <button id="btn-start" class="btn btn-play" type="button">▶ Mula Menjawab</button>
             <button id="btn-notes" class="btn ghost" type="button">Nota ringkas</button>
@@ -297,7 +297,7 @@ function sfxWin(){ initAudio(); [523,659,784,1047].forEach((f,i)=>tone(f,.22,"tr
 const QS=[
  { label:"Frasa Sendi Nama", text:"Makanan itu ____ untuk Ratna.", ans:"bukan", why:"“untuk Ratna” ialah frasa sendi nama → gunakan “bukan”." },
  { label:"Frasa Kerja", text:"Bapanya ____ turun ke sawah hari ini.", ans:"tidak", why:"“turun ke sawah” ialah frasa kerja → gunakan “tidak”." },
- { label:"Frasa Nama", text:"Projek itu ____ usaha saya.", ans:"bukan", why:"“usaha saya” ialah frasa nama → gunakan “bukan”." }
+ { label:"Pengecualian", text:"Dia ____ hendak belajar, tetapi hendak bermain sahaja.", ans:"bukan", why:"Pengecualian: pertentangan maklumat (belajar ↔ bermain) → gunakan “bukan”." }
 ];
 const BEST_KEY="piko_nafi_telegram_best_v1";
 let S={idx:0,marks:0,stars:0,streak:0,maxStreak:0,wrong:0,results:[],locked:false,best:null};

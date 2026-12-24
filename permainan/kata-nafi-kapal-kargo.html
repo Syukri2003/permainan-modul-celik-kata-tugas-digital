@@ -204,8 +204,8 @@ body{
       <div class="hero-grid">
         <div>
           <h1>Kapal Kargo Nafi</h1>
-          <p>Piko memunggah kad <b>frasa</b> ke dalam kapal <b>BUKAN</b> atau <b>TIDAK</b>. Seret kad ke kapal yang betul — atau tekan kad kemudian tekan kapal.</p>
-          <div class="meta-pills"><span>3 soalan</span><span>12 frasa</span><span>30 markah</span></div>
+          <p>Piko memunggah kad <b>frasa</b> ke dalam kapal <b>BUKAN</b> atau <b>TIDAK</b>. Level <b>mudah</b> — <b>3 soalan sahaja</b>. Seret kad ke kapal yang betul (atau tekan kad kemudian tekan kapal).</p>
+          <div class="meta-pills"><span>Level mudah</span><span>3 soalan</span><span>3 frasa</span><span>30 markah</span></div>
           <div class="hero-actions">
             <button id="btn-start" class="btn btn-play" type="button">▶ Mula Memunggah</button>
             <button id="btn-notes" class="btn ghost" type="button">Nota ringkas</button>
@@ -234,7 +234,7 @@ body{
         <div class="ships">
           <div class="ship b" id="ship-bukan" data-ans="bukan" role="button" tabindex="0" aria-label="Kapal BUKAN">
             <span class="ship-flag">BUKAN</span>
-            <span class="ship-count"><span id="cnt-bukan">0</span>/2</span>
+            <span class="ship-count"><span id="cnt-bukan">0</span>/1</span>
             <div class="cargo" id="cargo-bukan"></div>
             <svg class="hull" viewBox="0 0 240 150" aria-hidden="true">
               <defs>
@@ -274,7 +274,7 @@ body{
           </div>
           <div class="ship t" id="ship-tidak" data-ans="tidak" role="button" tabindex="0" aria-label="Kapal TIDAK">
             <span class="ship-flag">TIDAK</span>
-            <span class="ship-count"><span id="cnt-tidak">0</span>/2</span>
+            <span class="ship-count"><span id="cnt-tidak">0</span>/1</span>
             <div class="cargo" id="cargo-tidak"></div>
             <svg class="hull" viewBox="0 0 240 150" aria-hidden="true">
               <defs>
@@ -380,23 +380,14 @@ function sfxReveal(){ initAudio(); tone(440,.14,"sine",.09); tone(330,.2,"sine",
 
 /* ---------- Data ---------- */
 const ROUNDS = [
- { name:"Frasa Nama & Frasa Kerja", title:"Bukan & Tidak", tip:"Frasa nama/sendi nama → “bukan”; frasa kerja/adjektif → “tidak”.", cards:[
-   {t:"milik saya", a:"bukan", why:"Frasa nama → “bukan milik saya”."},
-   {t:"bermain bola sepak", a:"tidak", why:"Frasa kerja → “tidak bermain bola sepak”."},
-   {t:"untuk adik", a:"bukan", why:"Frasa sendi nama → “bukan untuk adik”."},
+ { name:"Frasa Nama", title:"Bukan", tip:"Frasa nama menafikan dengan “bukan”. Contoh: bukan milik saya.", cards:[
+   {t:"milik saya", a:"bukan", why:"Frasa nama → “bukan milik saya”."}
+ ]},
+ { name:"Frasa Adjektif", title:"Tidak", tip:"Frasa adjektif menafikan dengan “tidak”. Contoh: tidak sejuk.", cards:[
    {t:"sejuk", a:"tidak", why:"Frasa adjektif → “tidak sejuk”."}
  ]},
- { name:"Frasa Nama, Kerja & Adjektif", title:"Bukan & Tidak", tip:"Periksa jenis frasa: frasa nama/sendi → BUKAN; frasa kerja/adjektif → TIDAK.", cards:[
-   {t:"rumah pusaka", a:"bukan", why:"Frasa nama → “bukan rumah pusaka”."},
-   {t:"tidur pada waktu siang", a:"tidak", why:"Frasa kerja → “tidak tidur pada waktu siang”."},
-   {t:"dari Sabah", a:"bukan", why:"Frasa sendi nama → “bukan dari Sabah”."},
-   {t:"licin", a:"tidak", why:"Frasa adjektif → “tidak licin”."}
- ]},
- { name:"Cabaran & Pengecualian", title:"Bukan & Tidak", tip:"Pengecualian: “bukan” boleh hadir jika maksudnya pertentangan maklumat (cth. bukan … tetapi …).", cards:[
-   {t:"hendak belajar, tetapi hendak bermain", a:"bukan", why:"Pengecualian: pertentangan maklumat (belajar ↔ bermain) → “bukan”."},
-   {t:"datang lewat walaupun keluar awal", a:"tidak", why:"Frasa kerja dan tiada pertentangan → “tidak”."},
-   {t:"penjual kuih, tetapi penjual nasi lemak", a:"bukan", why:"Pengecualian + frasa nama (kuih ↔ nasi lemak) → “bukan”."},
-   {t:"besar sangat", a:"tidak", why:"Frasa adjektif → “tidak besar sangat”."}
+ { name:"Frasa Sendi Nama", title:"Bukan", tip:"Frasa sendi nama menafikan dengan “bukan”. Contoh: bukan untuk adik.", cards:[
+   {t:"untuk adik", a:"bukan", why:"Frasa sendi nama → “bukan untuk adik”."}
  ]}
 ];
 const BEST_KEY="piko_nafi_kapal_kargo_best_v1";
@@ -511,9 +502,7 @@ function tryPlace(card,ship){
  const want=ship.dataset.ans, ans=card.dataset.ans;
  if(S.locked || !card.isConnected) return;
  if(ans===want){
-  const who=want; const cargo=who==="bukan"?$("#cargo-bukan"):$("#cargo-tidak");
-  const chip=document.createElement("span"); chip.className="cargo-chip"; chip.textContent="✓"; cargo.appendChild(chip);
-  const cntEl=who==="bukan"?$("#cnt-bukan"):$("#cnt-tidak"); cntEl.textContent=cargo.children.length;
+  addCargoChip(want);
   ship.classList.add("good"); setTimeout(()=>ship.classList.remove("good"),520);
   card.remove(); S.placed++; sfxCorrect();
   if(S.placed>=ROUNDS[S.idx].cards.length){ finishRound(); }
@@ -523,14 +512,30 @@ function tryPlace(card,ship){
   ship.classList.add("bad"); setTimeout(()=>ship.classList.remove("bad"),480);
   card.classList.add("shake"); setTimeout(()=>card.classList.remove("shake"),440);
   sfxWrong();
+  if(S.roundWrong>=2){ revealRound(); return; }
   showToast(ans==="bukan" ? "Kad ini frasa nama/sendi nama — guna kapal BUKAN." : "Kad ini frasa kerja/adjektif — guna kapal TIDAK.");
  }
+}
+function addCargoChip(who){
+ const cargo=who==="bukan"?$("#cargo-bukan"):$("#cargo-tidak");
+ const chip=document.createElement("span"); chip.className="cargo-chip"; chip.textContent="✓"; cargo.appendChild(chip);
+ const cntEl=who==="bukan"?$("#cnt-bukan"):$("#cnt-tidak"); cntEl.textContent=cargo.children.length;
+}
+function revealRound(){
+ S.locked=true;
+ const R=ROUNDS[S.idx], q=R.cards[0], ans=q.a;
+ const card=document.querySelector(".card"); if(card && card.isConnected){ card.remove(); S.placed++; }
+ const ship=document.querySelector(ans==="bukan"?"#ship-bukan":"#ship-tidak");
+ if(ship){ addCargoChip(ans); ship.classList.add("good"); }
+ S.results[S.idx]={ok:false,marks:0,stars:0};
+ S.streak=0; updateHud();
+ showFb(false,0,0,"Jawapan: “"+ans+"”. "+R.tip);
 }
 function finishRound(){
  S.locked=true;
  const R=ROUNDS[S.idx], w=S.roundWrong;
- const mk = w===0?10 : w<=2?7 : 4;
- const st = w===0?3 : w<=2?2 : 1;
+ const mk = w===0?10 : 7;
+ const st = w===0?3 : 2;
  S.marks+=mk; S.stars+=st; S.results[S.idx]={ok:true,marks:mk,stars:st,marksWrong:w};
  if(w===0){ S.streak++; S.maxStreak=Math.max(S.maxStreak,S.streak); } else S.streak=0;
  updateHud();
