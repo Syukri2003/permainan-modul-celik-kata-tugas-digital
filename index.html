@@ -862,7 +862,8 @@ const SUB_ICON={
 ,
  kapal:'<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="kpG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient></defs><path d="M5 28h38l-7 11H12z" fill="url(#kpG)" stroke="#173a9e" stroke-width="2.4" stroke-linejoin="round"/><rect x="12" y="20" width="24" height="8" rx="2" fill="#bfdbfe" stroke="#173a9e" stroke-width="2.2"/><rect x="18" y="10" width="12" height="10" rx="2" fill="#e0f2ff" stroke="#173a9e" stroke-width="2"/><path d="M9 29c3.5 2.6 7 2.6 10.5 0s7-2.6 10.5 0 6.5 2.4 9.5 0" stroke="#dbeafe" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>',
  telegram:'<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="tgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#0369a1"/></linearGradient></defs><circle cx="24" cy="24" r="19" fill="url(#tgG)"/><path d="M12 24.5l22-9-4 20-7-5.5-4 4-1-6.5z" fill="#fff"/><path d="M19 27.5L34 15.5" stroke="#bae6fd" stroke-width="1.8"/></svg>',
- dacing:'<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="dcG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs><path d="M24 12v26M9 17h30" stroke="#8a5a00" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="10" r="4" fill="#fff" stroke="#8a5a00" stroke-width="2.4"/><path d="M9 18l-5 10h10zM39 18l-5 10h10z" fill="url(#dcG)" stroke="#8a5a00" stroke-width="2.2" stroke-linejoin="round"/><rect x="15" y="38" width="18" height="4.5" rx="2.2" fill="#8a5a00"/></svg>'};
+ dacing:'<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="dcG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs><path d="M24 12v26M9 17h30" stroke="#8a5a00" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="10" r="4" fill="#fff" stroke="#8a5a00" stroke-width="2.4"/><path d="M9 18l-5 10h10zM39 18l-5 10h10z" fill="url(#dcG)" stroke="#8a5a00" stroke-width="2.2" stroke-linejoin="round"/><rect x="15" y="38" width="18" height="4.5" rx="2.2" fill="#8a5a00"/></svg>',
+ crew:'<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="18" width="11" height="17" rx="5.5" fill="#c51111"/><path d="M24 6c-8 0-14 6-14 15v12c0 4 3 7 6 7h2c2 0 3-2 3-4v-4h6v4c0 2 1 4 3 4h2c3 0 6-3 6-7V21c0-9-6-15-14-15z" fill="#e03a3a"/><path d="M19 19c0-4 4-7 8-7 5 0 10 3 10 8 0 4-5 7-10 7-4 0-8-3-8-8z" fill="#bfeaff" stroke="#10233a" stroke-width="2.2"/><path d="M23 17c2-2 5-3 8-2" stroke="#ffffff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>'};
 function nafiMenu(i){
  setTheme("Kata Nafi"); setTab("topics");
  start("Kata Nafi","Nota, Permainan dan Pentaksiran.","Jenis kata tugas");
@@ -874,7 +875,7 @@ function nafiMenu(i){
   {k:"pentaksiran", t:"Pentaksiran", ico:SUB_ICON.pentaksiran}
  ];
  subs.forEach(sb=>{
-  const go=()=>{ if(sb.k==="nota") nafiNota(i); else if(sb.k==="permainan") nafiPermainan(i); else nafiSoon(i,sb.k); };
+  const go=()=>{ if(sb.k==="nota") nafiNota(i); else if(sb.k==="permainan") nafiPermainan(i); else if(sb.k==="pentaksiran") nafiPentaksiran(i); else nafiSoon(i,sb.k); };
   const card=button(wrap,"",go,"nafi-subcard");
   const ic=add(card,"span","nafi-subico"); ic.innerHTML=sb.ico;
   const copy=add(card,"span","nafi-subcopy");
@@ -914,6 +915,19 @@ function nafiPermainan(i, fromTab){
   wrap.append(a);
  });
  if(!fromTab) button(app,"← Kembali ke Kata Nafi",()=>nafiMenu(i),"btn ghost nota-back");
+}
+function nafiPentaksiran(i){
+ setTheme("Kata Nafi"); setTab("topics");
+ start("Pentaksiran","10 soalan Kata Nafi dalam konsep Among Us — 3 tahap: Mudah, Sederhana, Sukar.","Kata Nafi");
+ crumbs(["Menu utama",home],[groups[i].name,()=>group(i)],["Kata Nafi",()=>nafiMenu(i)]);
+ const base="https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/";
+ const wrap=add(app,"div","nafi-subs theme-nafi");
+ const a=document.createElement("a"); a.href=base+"kata-nafi-pentaksiran-amongus.html?v=75"; a.target="_blank"; a.rel="noopener"; a.className="nafi-subcard";
+ const ic=add(a,"span","nafi-subico"); ic.innerHTML=SUB_ICON.crew;
+ const copy=add(a,"span","nafi-subcopy"); add(copy,"strong","nafi-subname","Suspek Nafi"); add(copy,"span","nafi-subdesc","Konsep Among Us · 10 soalan · 3 tahap · 100 markah");
+ const ar=add(a,"span","nafi-subarrow","↗"); ar.setAttribute("aria-hidden","true");
+ wrap.append(a);
+ button(app,"← Kembali ke Kata Nafi",()=>nafiMenu(i),"btn ghost nota-back");
 }
 function nafiNota(i){
  setTheme("Kata Nafi"); setTab("topics");
@@ -1725,6 +1739,7 @@ const bl=document.querySelector(".brand-logo"); if(bl) bl.src=LOGO; const fav=do
 document.querySelector("#home").onclick=home;initTabs();
 const __p=new URLSearchParams(location.search).get("p");
 if(__p==="permainan"){ nafiPermainan(2,true); }
+else if(__p==="pentaksiran"){ nafiPentaksiran(2); }
 else if(__p==="notaNafi"){ nafiNota(2); }
 else { home(); }
 </script></html>
