@@ -517,7 +517,7 @@ h1,h2,h3,h4,strong,.btn,.group-name,.subtopic-name,.skill-card strong,.skill-car
 .nafi-subcard .soon-badge{margin-top:5px;font-size:.6rem;padding:4px 9px;background:#ffffff2e;color:#fff;border:1.5px solid #ffffff70;box-shadow:none}
 .nafi-subarrow{width:30px;height:30px;border-radius:50%;background:#fff;color:var(--c1,#06503b);display:grid;place-items:center;font-weight:800;font-family:var(--font-head);box-shadow:0 3px 0 rgba(0,0,0,.18)}
 /* Halaman nota Kata Nafi (2 poster) */
-.nota-combo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.nota-combo{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin-top:18px;max-width:860px;margin-inline:auto}
 .nota-card{background:#fff;border-radius:26px;padding:16px;box-shadow:0 10px 26px rgba(20,10,60,.12);border:2px solid color-mix(in srgb,var(--c2,#12897c) 24%,#fff)}
 .nota-card-head{display:flex;flex-direction:column;gap:1px;margin-bottom:10px}
 .nota-step{font-family:var(--font-head);font-weight:800;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--c2,#0b7057)}
@@ -531,7 +531,19 @@ h1,h2,h3,h4,strong,.btn,.group-name,.subtopic-name,.skill-card strong,.skill-car
 .soon-ico svg{width:58px;height:58px;display:block}
 .soon-panel h2{font-family:var(--font-head);font-size:1.45rem;margin:0 0 6px;color:#2c1c45}
 .soon-panel p{margin:0;font-weight:700;color:#5b5670;max-width:480px;margin-inline:auto}
-@media(max-width:820px){.nafi-subs{grid-template-columns:1fr}.nota-combo{grid-template-columns:1fr}}
+@media(max-width:820px){.nafi-subs{grid-template-columns:1fr}}
+
+/* Paparan penuh nota (klik gambar) */
+.nota-hint{font-weight:700;font-size:.82rem;color:#5b5670;margin:0 0 8px}
+.nota-card .nota-fig{cursor:zoom-in;margin:0}
+.nota-card .nota-fig img{transition:transform .18s ease}
+.nota-card .nota-fig:hover img{transform:scale(1.012)}
+.lightbox{position:fixed;inset:0;z-index:220;background:rgba(12,8,30,.88);display:flex;align-items:center;justify-content:center;padding:12px;cursor:zoom-out}
+.lightbox[hidden]{display:none}
+.lightbox-img{max-width:96vw;max-height:92vh;width:auto;height:auto;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.55);background:#fff;cursor:default}
+.lightbox-close{position:absolute;top:14px;right:14px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#2c1c45;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.25);z-index:2}
+.lightbox-close svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+body.lightbox-open{overflow:hidden}
 </style>
 <div id="shell">
 <header><button id="home" class="brand-btn" aria-label="Ke halaman utama"><img class="brand-logo" alt="Logo Aplikasi Kata Tugas Digital" width="34" height="34"><span class="brand-tx"><strong>Aplikasi Kata Tugas Digital</strong><small>Bahasa Melayu · Tingkatan 2</small></span></button></header>
@@ -846,29 +858,39 @@ const SUB_ICON={
 };
 function nafiMenu(i){
  setTheme("Kata Nafi"); setTab("topics");
- start("Kata Nafi","Pilih subtopik: Nota, Permainan atau Pentaksiran.","Jenis kata tugas");
+ start("Kata Nafi","Nota, Permainan dan Pentaksiran.","Jenis kata tugas");
  crumbs(["Menu utama",home],[groups[i].name,()=>group(i)]);
  const wrap=add(app,"div","nafi-subs theme-nafi");
  const subs=[
-  {k:"nota", t:"Nota", d:"Nota Bukan dan Tidak digabungkan.", soon:false, ico:SUB_ICON.nota},
-  {k:"permainan", t:"Permainan", d:"Sedang dirancang.", soon:true, ico:SUB_ICON.permainan},
-  {k:"pentaksiran", t:"Pentaksiran", d:"Sedang dirancang.", soon:true, ico:SUB_ICON.pentaksiran}
+  {k:"nota", t:"Nota", ico:SUB_ICON.nota},
+  {k:"permainan", t:"Permainan", ico:SUB_ICON.permainan},
+  {k:"pentaksiran", t:"Pentaksiran", ico:SUB_ICON.pentaksiran}
  ];
  subs.forEach(sb=>{
-  const cls="nafi-subcard"+(sb.soon?" soon":"");
   const go=()=>{ if(sb.k==="nota") nafiNota(i); else nafiSoon(i,sb.k); };
-  const card=button(wrap,"",go,cls);
+  const card=button(wrap,"",go,"nafi-subcard");
   const ic=add(card,"span","nafi-subico"); ic.innerHTML=sb.ico;
   const copy=add(card,"span","nafi-subcopy");
   add(copy,"strong","nafi-subname",sb.t);
-  add(copy,"span","nafi-subdesc",sb.d);
-  if(sb.soon) add(copy,"span","soon-badge","Akan datang");
   const ar=add(card,"span","nafi-subarrow","→"); ar.setAttribute("aria-hidden","true");
  });
 }
+function openLightbox(src, alt){
+ let lb=document.getElementById("lightbox");
+ if(!lb){
+  lb=document.createElement("div"); lb.id="lightbox"; lb.className="lightbox"; lb.hidden=true;
+  lb.innerHTML='<button class="lightbox-close" type="button" aria-label="Tutup paparan penuh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><img class="lightbox-img" alt="">';
+  document.body.append(lb);
+  lb.addEventListener("click", e=>{ if(e.target===lb || e.target.closest(".lightbox-close")) closeLightbox(); });
+  document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeLightbox(); });
+ }
+ const im=lb.querySelector(".lightbox-img"); im.src=src; im.alt=alt||"";
+ lb.hidden=false; document.body.classList.add("lightbox-open");
+}
+function closeLightbox(){ const lb=document.getElementById("lightbox"); if(lb) lb.hidden=true; document.body.classList.remove("lightbox-open"); }
 function nafiNota(i){
  setTheme("Kata Nafi"); setTab("topics");
- start("Nota Kata Nafi","Nota Bukan dan Tidak digabungkan.","Nota");
+ start("Nota Kata Nafi","Klik gambar untuk paparan penuh.","Nota");
  crumbs(["Menu utama",home],[groups[i].name,()=>group(i)],["Kata Nafi",()=>nafiMenu(i)]);
  const wrap=add(app,"div","nota-combo theme-nafi");
  const notes=[
@@ -883,7 +905,11 @@ function nafiNota(i){
   add(head,"p","",n.desc);
   if(bantuPosters[n.key]){
    const fig=add(sec,"figure","bantu-poster nota-fig");
+   fig.style.cursor="zoom-in"; fig.title="Klik untuk paparan penuh"; fig.setAttribute("role","button"); fig.tabIndex=0;
    const im=add(fig,"img"); im.src=bantuPosters[n.key]; im.alt=n.alt;
+   const open=()=>openLightbox(bantuPosters[n.key], n.alt);
+   fig.onclick=open;
+   fig.onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); open(); } };
   }
  });
  button(app,"← Kembali ke Kata Nafi",()=>nafiMenu(i),"btn ghost nota-back");
