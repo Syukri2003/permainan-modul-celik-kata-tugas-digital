@@ -612,6 +612,18 @@ a.nafi-subcard{color:#fff;text-decoration:none}
 .game-row-arrow{width:32px;height:32px;border-radius:50%;background:#e7f7ef;color:#0b7d5c;display:grid;place-items:center;font-weight:800;font-family:var(--font-head);font-size:.95rem;border:1.5px solid #c3ebd6}
 .inner-hero p:empty{display:none}
 @media(max-width:520px){.game-row{grid-template-columns:44px minmax(0,1fr) 30px;gap:10px;padding:10px 8px}.game-row-ico{width:44px;height:44px}.game-row-ico svg{width:29px;height:29px}.game-row-name{font-size:.95rem}.game-row-arrow{width:30px;height:30px}}
+
+/* ===== Nota selesai -> buka permainan & pentaksiran ===== */
+.nafi-subcard.lock{filter:saturate(.45) brightness(.9);box-shadow:0 9px 0 rgba(0,0,0,.12),0 14px 20px rgba(20,10,60,.12)}
+.nafi-subcard.lock:hover{transform:translateY(-2px);filter:saturate(.52) brightness(.95)}
+.nafi-subcard.lock .nafi-subdesc{font-size:.72rem;opacity:.92}
+.nafi-subarrow svg{width:16px;height:16px;display:block}
+.nota-finish{max-width:860px;margin:20px auto 0;text-align:center}
+.nota-finish .buttons{justify-content:center;flex-wrap:wrap;margin-top:10px}
+.nota-done{font-weight:800;color:#146c3c;background:#e6f7ec;border:1.5px solid #bfe4cd;border-radius:14px;padding:11px 14px;display:inline-block}
+.nafi-lockbox{text-align:center;margin-top:18px;padding:40px 22px}
+.nafi-lockbox .soon-ico{margin-bottom:12px}
+.nafi-lockbox .buttons{justify-content:center;flex-wrap:wrap;margin-top:14px}
 </style>
 <div id="shell">
 <header><button id="home" class="brand-btn" aria-label="Ke halaman utama"><img class="brand-logo" alt="Logo Aplikasi Kata Tugas Digital" width="34" height="34"><span class="brand-tx"><strong>Aplikasi Kata Tugas Digital</strong><small>Bahasa Melayu · Tingkatan 2</small></span></button></header>
@@ -730,6 +742,7 @@ let readStore={};
 try{ readStore=JSON.parse(localStorage.getItem(READ_KEY)||"{}")||{}; }catch(e){ readStore={}; }
 function isRead(id){ return !!readStore[id]; }
 function markRead(id){ if(readStore[id]) return; readStore[id]=1; try{ localStorage.setItem(READ_KEY,JSON.stringify(readStore)); }catch(e){} }
+function nafiNotesDone(){ return isRead("nafi:nota") || (isRead("nafi:bukan") && isRead("nafi:tidak")); }
 function setTheme(name){ const c=TOPIC_COLORS[name]||GROUP_COLORS[name]; const el=document.documentElement; if(c){ app.style.setProperty("--tc1",c[0]); app.style.setProperty("--tc2",c[1]); el.style.setProperty("--tc1",c[0]); el.style.setProperty("--tc2",c[1]); } else { app.style.removeProperty("--tc1"); app.style.removeProperty("--tc2"); el.style.removeProperty("--tc1"); el.style.removeProperty("--tc2"); } }
 function topicCard(grid,i,name){
  const soon=!isActiveTopic(name);
@@ -935,19 +948,31 @@ function nafiMenu(i){
  setTheme("Kata Nafi"); setTab("topics");
  start("Kata Nafi","Nota, Permainan dan Pentaksiran.","Jenis kata tugas");
  crumbs(["Menu utama",home],[groups[i].name,()=>group(i)]);
+ const done=nafiNotesDone();
  const wrap=add(app,"div","nafi-subs theme-nafi");
+ const lockSvg='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
  const subs=[
   {k:"nota", t:"Nota", ico:SUB_ICON.nota},
   {k:"permainan", t:"Permainan", ico:SUB_ICON.permainan},
   {k:"pentaksiran", t:"Pentaksiran", ico:SUB_ICON.pentaksiran}
  ];
  subs.forEach(sb=>{
-  const go=()=>{ if(sb.k==="nota") nafiNota(i); else if(sb.k==="permainan") nafiPermainan(i); else if(sb.k==="pentaksiran") nafiPentaksiran(i); else nafiSoon(i,sb.k); };
-  const card=button(wrap,"",go,"nafi-subcard");
+  const locked=sb.k!=="nota" && !done;
+  const go=()=>{
+   if(sb.k==="nota") nafiNota(i);
+   else if(locked) nafiLocked(i,sb.k);
+   else if(sb.k==="permainan") nafiPermainan(i);
+   else if(sb.k==="pentaksiran") nafiPentaksiran(i);
+   else nafiSoon(i,sb.k);
+  };
+  const card=button(wrap,"",go,"nafi-subcard"+(locked?" lock":""));
   const ic=add(card,"span","nafi-subico"); ic.innerHTML=sb.ico;
   const copy=add(card,"span","nafi-subcopy");
   add(copy,"strong","nafi-subname",sb.t);
-  const ar=add(card,"span","nafi-subarrow","→"); ar.setAttribute("aria-hidden","true");
+  if(locked) add(copy,"span","nafi-subdesc","Baca nota dahulu");
+  const ar=add(card,"span","nafi-subarrow");
+  if(locked) ar.innerHTML=lockSvg; else ar.textContent="→";
+  ar.setAttribute("aria-hidden","true");
  });
 }
 function openLightbox(src, alt){
@@ -964,6 +989,7 @@ function openLightbox(src, alt){
 }
 function closeLightbox(){ const lb=document.getElementById("lightbox"); if(lb) lb.hidden=true; document.body.classList.remove("lightbox-open"); }
 function nafiPermainan(i, fromTab){
+ if(!nafiNotesDone()){ nafiLocked(i,"permainan"); return; }
  setTheme("Kata Nafi"); setTab(fromTab?"games":"topics");
  start("Ruang Permainan","","Kata Nafi");
  if(!fromTab) crumbs(["Menu utama",home],[groups[i].name,()=>group(i)],["Kata Nafi",()=>nafiMenu(i)]);
@@ -975,9 +1001,9 @@ function nafiPermainan(i, fromTab){
  add(head,"span","game-list-count","3 permainan");
  const rows=add(wrap,"div","game-list-rows");
  const games=[
-  {t:"Kapal Kargo Nafi", d:"Tarik & lepas · 3 soalan", href:base+"kata-nafi-kapal-kargo.html?v=74", ico:SUB_ICON.kapal},
-  {t:"Telegram Nafi", d:"Isi tempat kosong · 3 soalan", href:base+"kata-nafi-telegram.html?v=74", ico:SUB_ICON.telegram},
-  {t:"Dacing Nafi", d:"Permainan asal · 3 soalan", href:base+"kata-nafi-bukan-dacing.html?v=74", ico:SUB_ICON.dacing}
+  {t:"Kapal Kargo Nafi", d:"Tarik & lepas · 3 soalan", href:base+"kata-nafi-kapal-kargo.html?v=88", ico:SUB_ICON.kapal},
+  {t:"Telegram Nafi", d:"Isi tempat kosong · 3 soalan", href:base+"kata-nafi-telegram.html?v=88", ico:SUB_ICON.telegram},
+  {t:"Dacing Nafi", d:"Permainan asal · 3 soalan", href:base+"kata-nafi-bukan-dacing.html?v=88", ico:SUB_ICON.dacing}
  ];
  games.forEach(g=>{
   const a=document.createElement("a"); a.href=g.href; a.target="_blank"; a.rel="noopener"; a.className="game-row";
@@ -989,12 +1015,13 @@ function nafiPermainan(i, fromTab){
  if(!fromTab) button(app,"← Kembali ke Kata Nafi",()=>nafiMenu(i),"btn ghost nota-back");
 }
 function nafiPentaksiran(i){
+ if(!nafiNotesDone()){ nafiLocked(i,"pentaksiran"); return; }
  setTheme("Kata Nafi"); setTab("topics");
  start("Pentaksiran","12 soalan Kata Nafi · 3 fasa","Kata Nafi");
  crumbs(["Menu utama",home],[groups[i].name,()=>group(i)],["Kata Nafi",()=>nafiMenu(i)]);
  const base="https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/";
  const wrap=add(app,"div","nafi-subs theme-nafi");
- const a=document.createElement("a"); a.href=base+"kata-nafi-pentaksiran-tembak.html?v=79"; a.target="_blank"; a.rel="noopener"; a.className="nafi-subcard";
+ const a=document.createElement("a"); a.href=base+"kata-nafi-pentaksiran-tembak.html?v=88"; a.target="_blank"; a.rel="noopener"; a.className="nafi-subcard";
  const ic=add(a,"span","nafi-subico"); ic.innerHTML=SUB_ICON.tembak;
  const copy=add(a,"span","nafi-subcopy"); add(copy,"strong","nafi-subname","Tembak Nafi");
  const ar=add(a,"span","nafi-subarrow","↗"); ar.setAttribute("aria-hidden","true");
@@ -1025,7 +1052,37 @@ function nafiNota(i){
    fig.onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); open(); } };
   }
  });
+ const fin=add(app,"div","nota-finish");
+ const paintFinish=()=>{
+  fin.replaceChildren();
+  if(nafiNotesDone()){
+   add(fin,"div","nota-done","✓ Nota selesai dibaca — Permainan dan Pentaksiran telah dibuka.");
+   const acts=add(fin,"div","buttons");
+   button(acts,"Buka Permainan →",()=>nafiPermainan(i),"btn btn-read");
+   button(acts,"Buka Pentaksiran →",()=>nafiPentaksiran(i),"btn ghost");
+  }else{
+   button(fin,"✓ Selesai baca nota — buka permainan & pentaksiran",()=>{
+    markRead("nafi:bukan"); markRead("nafi:tidak"); markRead("nafi:nota");
+    paintFinish();
+   },"btn btn-read");
+  }
+ };
+ paintFinish();
  button(app,"← Kembali ke Kata Nafi",()=>nafiMenu(i),"btn ghost nota-back");
+}
+function nafiLocked(i,kind){
+ setTheme("Kata Nafi"); setTab("topics");
+ const isGame=kind==="permainan";
+ start(isGame?"Permainan Dikunci":"Pentaksiran Dikunci","","Kata Nafi");
+ crumbs(["Menu utama",home],[groups[i].name,()=>group(i)],["Kata Nafi",()=>nafiMenu(i)]);
+ const box=add(app,"section","panel lock-box nafi-lockbox");
+ const ic=add(box,"div","soon-ico");
+ ic.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" style="width:46px;height:46px;color:#5b4a78"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+ add(box,"h2","",isGame?"Permainan dikunci":"Pentaksiran dikunci");
+ add(box,"p","","Selesaikan bacaan Nota Kata Nafi dahulu. Selepas tekan “Selesai baca nota”, "+(isGame?"permainan":"pentaksiran")+" ini akan dibuka.");
+ const acts=add(box,"div","buttons");
+ button(acts,"Baca Nota →",()=>nafiNota(i),"btn btn-read");
+ button(acts,"← Kembali ke Kata Nafi",()=>nafiMenu(i),"btn ghost");
 }
 function nafiSoon(i,kind){
  setTheme("Kata Nafi"); setTab("topics");
