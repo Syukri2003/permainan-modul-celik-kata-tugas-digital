@@ -94,7 +94,7 @@ body{
 .qnum{display:inline-flex;font-family:var(--font-head);font-weight:800;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:#5a3600;background:#ffd23f;border:2px solid #fff;border-radius:999px;padding:2px 12px;box-shadow:0 3px 0 #b58300;margin-bottom:4px}
 .qtext{font-family:var(--font-head);font-weight:800;font-size:clamp(.95rem,2.6vw,1.1rem);color:#123a31;margin:2px 0 0}
 /* tray cards */
-.tray{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:10px 12px 4px;background:#fffdf7;position:relative;z-index:4;max-width:820px;margin:0 auto}
+.tray{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;padding:10px 12px 4px;background:#fffdf7;position:relative;z-index:4;max-width:820px;margin:0 auto}
 .card{position:relative;font-family:var(--font-head);font-weight:800;font-size:clamp(.82rem,2.2vw,.95rem);line-height:1.35;color:#1c2f2a;text-align:left;background:linear-gradient(180deg,#ffffff,#eefbf4);border:2.5px solid #a9d9c5;border-radius:16px;padding:11px 12px;cursor:grab;box-shadow:0 5px 0 #a9d9c5,0 10px 16px rgba(10,40,30,.12);touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .12s,box-shadow .12s,opacity .2s}
 .card:hover{transform:translateY(-2px);box-shadow:0 7px 0 #a9d9c5,0 12px 18px rgba(10,40,30,.16)}
 .card.sel{border-color:#0b7d5c;background:linear-gradient(180deg,#fffbe0,#fff1a8);box-shadow:0 5px 0 #c99a00,0 0 0 3px #ffd23f}
@@ -204,8 +204,8 @@ body{
       <div class="hero-grid">
         <div>
           <h1>Kapal Kargo Nafi</h1>
-          <p>Piko memunggah kad <b>frasa</b> ke dalam kapal <b>BUKAN</b> atau <b>TIDAK</b>. Level <b>mudah</b> — <b>3 soalan sahaja</b>. Seret kad ke kapal yang betul (atau tekan kad kemudian tekan kapal).</p>
-          <div class="meta-pills"><span>Level mudah</span><span>3 soalan</span><span>3 frasa</span><span>30 markah</span></div>
+          <p>Piko memunggah kad <b>frasa</b> ke dalam kapal <b>BUKAN</b> atau <b>TIDAK</b>. Level <b>mudah</b> — <b>3 soalan sahaja</b>. Setiap soalan: <b>kelaskan 3 frasa</b> ke kapal BUKAN atau TIDAK (seret kad, atau tekan kad kemudian tekan kapal).</p>
+          <div class="meta-pills"><span>Level mudah</span><span>3 soalan</span><span>9 frasa</span><span>30 markah</span></div>
           <div class="hero-actions">
             <button id="btn-start" class="btn btn-play" type="button">▶ Mula Memunggah</button>
             <button id="btn-notes" class="btn ghost" type="button">Nota ringkas</button>
@@ -234,7 +234,7 @@ body{
         <div class="ships">
           <div class="ship b" id="ship-bukan" data-ans="bukan" role="button" tabindex="0" aria-label="Kapal BUKAN">
             <span class="ship-flag">BUKAN</span>
-            <span class="ship-count"><span id="cnt-bukan">0</span>/1</span>
+            <span class="ship-count"><span id="cnt-bukan">0</span>/<span id="tot-bukan">2</span></span>
             <div class="cargo" id="cargo-bukan"></div>
             <svg class="hull" viewBox="0 0 240 150" aria-hidden="true">
               <defs>
@@ -274,7 +274,7 @@ body{
           </div>
           <div class="ship t" id="ship-tidak" data-ans="tidak" role="button" tabindex="0" aria-label="Kapal TIDAK">
             <span class="ship-flag">TIDAK</span>
-            <span class="ship-count"><span id="cnt-tidak">0</span>/1</span>
+            <span class="ship-count"><span id="cnt-tidak">0</span>/<span id="tot-tidak">1</span></span>
             <div class="cargo" id="cargo-tidak"></div>
             <svg class="hull" viewBox="0 0 240 150" aria-hidden="true">
               <defs>
@@ -380,14 +380,20 @@ function sfxReveal(){ initAudio(); tone(440,.14,"sine",.09); tone(330,.2,"sine",
 
 /* ---------- Data ---------- */
 const ROUNDS = [
- { name:"Frasa Nama", title:"Bukan", tip:"Frasa nama menafikan dengan “bukan”. Contoh: bukan milik saya.", cards:[
-   {t:"milik saya", a:"bukan", why:"Frasa nama → “bukan milik saya”."}
- ]},
- { name:"Frasa Adjektif", title:"Tidak", tip:"Frasa adjektif menafikan dengan “tidak”. Contoh: tidak sejuk.", cards:[
-   {t:"sejuk", a:"tidak", why:"Frasa adjektif → “tidak sejuk”."}
- ]},
- { name:"Frasa Sendi Nama", title:"Bukan", tip:"Frasa sendi nama menafikan dengan “bukan”. Contoh: bukan untuk adik.", cards:[
+ { name:"Asas Frasa", title:"Bukan & Tidak", tip:"Frasa nama/sendi nama → BUKAN; frasa adjektif → TIDAK.", cards:[
+   {t:"milik saya", a:"bukan", why:"Frasa nama → “bukan milik saya”."},
+   {t:"sejuk", a:"tidak", why:"Frasa adjektif → “tidak sejuk”."},
    {t:"untuk adik", a:"bukan", why:"Frasa sendi nama → “bukan untuk adik”."}
+ ]},
+ { name:"Frasa Kerja & Adjektif", title:"Bukan & Tidak", tip:"Frasa kerja dan frasa adjektif → TIDAK; frasa sendi nama → BUKAN.", cards:[
+   {t:"bermain bola sepak", a:"tidak", why:"Frasa kerja → “tidak bermain bola sepak”."},
+   {t:"licin", a:"tidak", why:"Frasa adjektif → “tidak licin”."},
+   {t:"dari Sabah", a:"bukan", why:"Frasa sendi nama → “bukan dari Sabah”."}
+ ]},
+ { name:"Cabaran Frasa", title:"Bukan & Tidak", tip:"Kenal pasti jenis frasa: frasa nama/sendi → BUKAN; frasa kerja/adjektif → TIDAK.", cards:[
+   {t:"rumah pusaka", a:"bukan", why:"Frasa nama → “bukan rumah pusaka”."},
+   {t:"bangun awal", a:"tidak", why:"Frasa kerja → “tidak bangun awal”."},
+   {t:"besar sangat", a:"tidak", why:"Frasa adjektif → “tidak besar sangat”."}
  ]}
 ];
 const BEST_KEY="piko_nafi_kapal_kargo_best_v1";
@@ -421,7 +427,9 @@ function renderRound(){
  $("#hud-phase").textContent=`Soalan ${S.idx+1} · ${R.name}`;
  $("#qcount").textContent=`Soalan ${S.idx+1} / ${ROUNDS.length}`;
  $("#qnum").textContent=`Soalan ${S.idx+1}`;
- $("#qtext").textContent="Frasa mana boleh mengikuti “bukan” atau “tidak”? Seret kad ke kapal yang betul.";
+ $("#qtext").textContent="Kelaskan frasa berikut — seret ke kapal BUKAN atau TIDAK.";
+ const nb=R.cards.filter(c=>c.a==="bukan").length;
+ $("#tot-bukan").textContent=nb; $("#tot-tidak").textContent=R.cards.length-nb;
  $("#cnt-bukan").textContent="0"; $("#cnt-tidak").textContent="0";
  $("#cargo-bukan").innerHTML=""; $("#cargo-tidak").innerHTML="";
  $("#ship-bukan").className="ship b"; $("#ship-tidak").className="ship t";
@@ -512,7 +520,6 @@ function tryPlace(card,ship){
   ship.classList.add("bad"); setTimeout(()=>ship.classList.remove("bad"),480);
   card.classList.add("shake"); setTimeout(()=>card.classList.remove("shake"),440);
   sfxWrong();
-  if(S.roundWrong>=2){ revealRound(); return; }
   showToast(ans==="bukan" ? "Kad ini frasa nama/sendi nama — guna kapal BUKAN." : "Kad ini frasa kerja/adjektif — guna kapal TIDAK.");
  }
 }
@@ -521,21 +528,11 @@ function addCargoChip(who){
  const chip=document.createElement("span"); chip.className="cargo-chip"; chip.textContent="✓"; cargo.appendChild(chip);
  const cntEl=who==="bukan"?$("#cnt-bukan"):$("#cnt-tidak"); cntEl.textContent=cargo.children.length;
 }
-function revealRound(){
- S.locked=true;
- const R=ROUNDS[S.idx], q=R.cards[0], ans=q.a;
- const card=document.querySelector(".card"); if(card && card.isConnected){ card.remove(); S.placed++; }
- const ship=document.querySelector(ans==="bukan"?"#ship-bukan":"#ship-tidak");
- if(ship){ addCargoChip(ans); ship.classList.add("good"); }
- S.results[S.idx]={ok:false,marks:0,stars:0};
- S.streak=0; updateHud();
- showFb(false,0,0,"Jawapan: “"+ans+"”. "+R.tip);
-}
 function finishRound(){
  S.locked=true;
  const R=ROUNDS[S.idx], w=S.roundWrong;
- const mk = w===0?10 : 7;
- const st = w===0?3 : 2;
+ const mk = w===0?10 : w<=2?7 : 4;
+ const st = w===0?3 : w<=2?2 : 1;
  S.marks+=mk; S.stars+=st; S.results[S.idx]={ok:true,marks:mk,stars:st,marksWrong:w};
  if(w===0){ S.streak++; S.maxStreak=Math.max(S.maxStreak,S.streak); } else S.streak=0;
  updateHud();
