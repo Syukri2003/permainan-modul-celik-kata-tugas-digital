@@ -708,7 +708,7 @@ function home(){
  });
  inp.addEventListener("blur",()=>setTimeout(()=>{sug.hidden=true;},160));
  const pills=add(app.querySelector(".hero-copy"),"div","hero-pills");
- [["book","1 topik"],["game","2 permainan"],["star","200 markah"]].forEach(([k,t])=>{const sp=add(pills,"span","");sp.innerHTML=ICON[k]+"<b>"+t+"</b>";});
+ [["book","1 topik"],["game","3 permainan"],["star","200 markah"]].forEach(([k,t])=>{const sp=add(pills,"span","");sp.innerHTML=ICON[k]+"<b>"+t+"</b>";});
  button(app.querySelector(".hero-copy"),"Teroka kata tugas ↓",()=>{
    const section=document.getElementById("groupTitle");
    section.focus();
@@ -996,9 +996,9 @@ function nafiPermainan(i, fromTab){
  const base="https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/";
  const wrap=add(app,"div","nafi-subs theme-nafi");
  const games=[
-  {t:"Kapal Kargo Nafi", d:"Tarik & lepas · 3 soalan", href:base+"kata-nafi-kapal-kargo.html?v=89", ico:SUB_ICON.kapal},
-  {t:"Telegram Nafi", d:"Isi tempat kosong · 3 soalan", href:base+"kata-nafi-telegram.html?v=89", ico:SUB_ICON.telegram},
-  {t:"Dacing Nafi", d:"Permainan asal · 3 soalan", href:base+"kata-nafi-bukan-dacing.html?v=89", ico:SUB_ICON.dacing}
+  {t:"Kapal Kargo Nafi", d:"Tarik & lepas · 3 soalan", href:base+"kata-nafi-kapal-kargo.html?v=90", ico:SUB_ICON.kapal},
+  {t:"Telegram Nafi", d:"Isi tempat kosong · 3 soalan", href:base+"kata-nafi-telegram.html?v=90", ico:SUB_ICON.telegram},
+  {t:"Dacing Nafi", d:"Permainan asal · 3 soalan", href:base+"kata-nafi-bukan-dacing.html?v=90", ico:SUB_ICON.dacing}
  ];
  games.forEach(g=>{
   const a=document.createElement("a"); a.href=g.href; a.target="_blank"; a.rel="noopener"; a.className="nafi-subcard";
@@ -1016,7 +1016,7 @@ function nafiPentaksiran(i){
  crumbs(["Menu utama",home],[groups[i].name,()=>group(i)],["Kata Nafi",()=>nafiMenu(i)]);
  const base="https://syukri2003.github.io/permainan-modul-celik-kata-tugas-digital/permainan/";
  const wrap=add(app,"div","nafi-subs theme-nafi");
- const a=document.createElement("a"); a.href=base+"kata-nafi-pentaksiran-tembak.html?v=89"; a.target="_blank"; a.rel="noopener"; a.className="nafi-subcard";
+ const a=document.createElement("a"); a.href=base+"kata-nafi-pentaksiran-tembak.html?v=90"; a.target="_blank"; a.rel="noopener"; a.className="nafi-subcard";
  const ic=add(a,"span","nafi-subico"); ic.innerHTML=SUB_ICON.tembak;
  const copy=add(a,"span","nafi-subcopy"); add(copy,"strong","nafi-subname","Tembak Nafi");
  const ar=add(a,"span","nafi-subarrow","↗"); ar.setAttribute("aria-hidden","true");
@@ -1851,7 +1851,7 @@ function infoTab(){
  add(p,"h2","","Tentang aplikasi");
  add(p,"p","","Aplikasi Kata Tugas Digital ialah aplikasi pembelajaran Bahasa Melayu Tingkatan 2. Kata Nafi tersedia sekarang; topik dan permainan lain akan datang.");
  const ul=add(p,"ul","info-list");
- ["1 topik tersedia sekarang: Kata Nafi · 2 permainan","11 topik keseluruhan — topik lain akan datang","Setiap permainan: 10 soalan, 3 fasa, 100 markah","Baca nota dahulu — permainan terbuka selepas nota ditanda baca","Rekod terbaik disimpan dalam setiap permainan"].forEach(t=>add(ul,"li","",t));
+ ["1 topik tersedia sekarang: Kata Nafi · 3 permainan","11 topik keseluruhan — topik lain akan datang","Setiap permainan: 10 soalan, 3 fasa, 100 markah","Baca nota dahulu — permainan terbuka selepas nota ditanda baca","Rekod terbaik disimpan dalam setiap permainan"].forEach(t=>add(ul,"li","",t));
 }
 function initTabs(){
  document.querySelectorAll("#tabbar button").forEach(b=>b.onclick=()=>{
